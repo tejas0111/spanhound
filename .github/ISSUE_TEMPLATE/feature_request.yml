@@ -1,0 +1,53 @@
+name: Feature request
+description: Suggest an idea, a new detector, or an improvement.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Describe the problem first - the best features here start from a real trace that was hard to diagnose.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: What is hard or impossible today?
+      placeholder: When an agent ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should Spanhound do? If this is a detector, what pattern would it catch and what evidence would it cite?
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Trace ingestion
+        - Detectors
+        - Demo / replay
+        - API / web console
+        - CLI
+        - Telemetry / Sentry
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can open a pull request for this.
+        - label: I can provide a trace or fixture that reproduces this.
+        - label: I can write the test.

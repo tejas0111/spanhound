@@ -1,0 +1,73 @@
+name: Bug report
+description: Something is broken, a detector misfires, or the docs are wrong.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Before pasting anything, redact API keys, prompts, customer data and other sensitive content from traces and logs. Security issues should go through the private channel in SECURITY.md, not this form.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+      placeholder: Running `npm run demo` prints ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. npm ci
+        2. npm run demo
+        3. ...
+      render: bash
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: 0.1.0, or the git SHA
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Trace ingestion
+        - Detectors
+        - Demo / replay
+        - API / web console
+        - CLI
+        - Telemetry / Sentry
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Node 22.14, Linux, Docker, ...
+    validations:
+      required: false
+  - type: textarea
+    id: trace
+    attributes:
+      label: Minimal trace or input (redacted)
+      description: A small span JSON, or a link to a gist. Never paste secrets or customer data.
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Stack traces or terminal output, redacted.
+      render: shell
+    validations:
+      required: false

@@ -40,8 +40,8 @@ export function createInvestigationTools(graph: RunGraph): AgentTool[] {
         const attributes: Record<string, string> = {};
         for (const [key, value] of Object.entries(span.attributes)) {
           attributes[key] =
-            typeof value === "string" && value.length > 800
-              ? `${value.slice(0, 800)}… [clipped ${value.length - 800} chars]`
+            typeof value === "string" && value.length > 300
+              ? `${value.slice(0, 300)}… [clipped ${value.length - 300} chars]`
               : String(value);
         }
         return {
@@ -144,14 +144,16 @@ export function createInvestigationTools(graph: RunGraph): AgentTool[] {
       description: "Run all pathology detectors and return the ranked findings with evidence span ids.",
       signature: "no arguments",
       async execute() {
-        return findings.map((finding) => ({
+        return findings.slice(0, 5).map((finding) => ({
           id: finding.id,
           detector: finding.detector,
           severity: finding.severity,
           score: Math.round(finding.score),
           title: finding.title,
-          explanation: finding.explanation,
-          evidence: finding.evidence.map((e) => ({ spanId: e.spanId, quote: e.quote })),
+          explanation: clip(finding.explanation, 260),
+          evidence: finding.evidence
+            .slice(0, 3)
+            .map((e) => ({ spanId: e.spanId, quote: clip(e.quote, 100) })),
         }));
       },
     },
@@ -173,6 +175,8 @@ export interface InvestigatorOptions {
   modelName: string;
   provider: string;
   maxSteps?: number;
+  /** Cap on tool observations kept in the conversation history. */
+  maxObservationChars?: number;
 }
 
 export async function runInvestigator(options: InvestigatorOptions): Promise<Investigation> {
@@ -185,6 +189,9 @@ export async function runInvestigator(options: InvestigatorOptions): Promise<Inv
     task: `Investigate this agent run.\nAgent: ${options.graph.patient}\nTask: ${options.graph.task}\nModel calls: ${options.graph.modelCalls.length}\nTool calls: ${options.graph.toolCalls.length}\nInput tokens: ${options.graph.usage.inputTokens}\nOutput tokens: ${options.graph.usage.outputTokens}\nFinal answer: ${clip(options.graph.finalAnswer, 300)}`,
     tools: createInvestigationTools(options.graph),
     maxSteps: options.maxSteps ?? 8,
+    ...(options.maxObservationChars !== undefined
+      ? { maxObservationChars: options.maxObservationChars }
+      : {}),
     rules: RULES,
   });
   return { agent, narrative: agent.finalText };

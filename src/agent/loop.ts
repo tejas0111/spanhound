@@ -23,6 +23,8 @@ export interface AgentLoopOptions {
   tools: AgentTool[];
   maxSteps?: number;
   maxTokens?: number;
+  /** Clip each tool observation stored in the conversation history (not the span). */
+  maxObservationChars?: number;
   rules?: string[];
   systemPrompt?: string;
   temperature?: number;
@@ -170,9 +172,15 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
         }
 
         history.push({ role: "assistant", content: response.text });
+        const observationText = JSON.stringify(observation);
+        const budget = options.maxObservationChars;
+        const storedObservation =
+          budget !== undefined && observationText.length > budget
+            ? `${observationText.slice(0, budget)}… [truncated ${observationText.length - budget} chars]`
+            : observationText;
         history.push({
           role: "user",
-          content: `OBSERVATION${tool ? ` from ${tool.name}` : ""}: ${JSON.stringify(observation)}`,
+          content: `OBSERVATION${tool ? ` from ${tool.name}` : ""}: ${storedObservation}`,
         });
       }
 

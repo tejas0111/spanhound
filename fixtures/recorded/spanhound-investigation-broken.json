@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "agent": "Spanhound",
+  "model": "authored-replay",
+  "recordedAt": "2026-12-21T18:20:00.000Z",
+  "source": "authored",
+  "note": "Deterministic demo transcript for the investigator, written by hand. Token usage is recounted from the exact strings at replay time. The duplicate run_detectors call is deliberate: it is the inefficiency the self-audit finds.",
+  "turns": [
+    {
+      "response": {
+        "text": "{\"action\":\"token_rollup\",\"args\":{}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"tool_health\",\"args\":{}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"run_detectors\",\"args\":{}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"run_detectors\",\"args\":{}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"get_span\",\"args\":{\"spanId\":\"ad073903da5268cc\"}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"final\",\"answer\":\"The headline is a retry loop: lookup_order ran three times with identical arguments and the same TypeError, and the error never reached the model. Behind it: a policy lookup returned an empty success and was answered anyway, and one order-history payload accounts for 27% of input tokens because it is re-sent every turn. Fix the tool contracts first, then cache results and cap payloads. The ungrounded 30-day claim disappears once the returns policy can actually be found.\"}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    }
+  ]
+}

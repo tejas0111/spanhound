@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#14140F"/>
+  <g stroke="#35322A" stroke-width="2">
+    <line x1="0" y1="270" x2="1920" y2="270"/>
+    <line x1="0" y1="540" x2="1920" y2="540"/>
+    <line x1="0" y1="810" x2="1920" y2="810"/>
+  </g>
+  <text x="120" y="200" fill="#EDE7D8" font-family="Georgia, serif" font-size="96">Spanhound</text>
+  <text x="120" y="260" fill="#A8A293" font-family="monospace" font-size="30" letter-spacing="6">TRACE FORENSICS FOR AI AGENTS</text>
+  <g>
+    <rect x="120" y="380" width="620" height="26" fill="#6F9A82"/>
+    <rect x="120" y="440" width="980" height="22" fill="#D9A441"/>
+    <rect x="120" y="500" width="380" height="22" fill="#C63D24"/>
+    <rect x="120" y="560" width="380" height="22" fill="#C63D24"/>
+    <rect x="120" y="620" width="1240" height="22" fill="#D9A441"/>
+    <rect x="120" y="680" width="700" height="22" fill="#6F9A82"/>
+  </g>
+  <rect x="118" y="492" width="384" height="38" fill="none" stroke="#C63D24" stroke-width="3"/>
+  <text x="530" y="518" fill="#F0A08C" font-family="monospace" font-size="24">3 identical retries</text>
+  <text x="120" y="980" fill="#EDE7D8" font-family="monospace" font-size="28">6 model calls · 3 tool errors · 3,251 input tokens · task failed</text>
+  <text x="120" y="1030" fill="#C63D24" font-family="monospace" font-size="26" letter-spacing="4">THE TRACE SAID FINE.</text>
+</svg>

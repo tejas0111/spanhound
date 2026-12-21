@@ -5,14 +5,55 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { analyzeGraph } from "./analysis/analyze.js";
 import { buildDemoBundle, type DemoBundle } from "./analysis/demo.js";
+import { defaultDetectors } from "./detect/engine.js";
+import { tokenWaste } from "./detect/rank.js";
+import { initTelemetry, type TelemetryHandle } from "./telemetry/sentry.js";
+import { withForensicsSpan } from "./telemetry/spans.js";
 import { buildRunGraph } from "./trace/runGraph.js";
 import { parseTrace } from "./trace/parse.js";
+import type { RunGraph } from "./trace/types.js";
 
 let cachedBundle: DemoBundle | undefined;
+let apiTelemetry: TelemetryHandle | undefined;
 
 function demoBundle(): DemoBundle {
   cachedBundle ??= buildDemoBundle();
   return cachedBundle;
+}
+
+/**
+ * Turn on Sentry instrumentation for the HTTP flow. Off by default so tests
+ * stay hermetic; the server entrypoint calls it.
+ */
+export function enableApiTelemetry(options: { spoolDir?: string } = {}): TelemetryHandle {
+  apiTelemetry ??= initTelemetry({
+    dsn: process.env.SENTRY_DSN,
+    spoolDir: options.spoolDir ?? process.env.SENTRY_SPOOL_DIR ?? "spool",
+    runId: `api-${new Date().toISOString().replace(/[:.]/g, "-")}`,
+    agentName: "Spanhound",
+  });
+  return apiTelemetry;
+}
+
+export async function disableApiTelemetry(): Promise<void> {
+  await apiTelemetry?.shutdown();
+  apiTelemetry = undefined;
+}
+
+async function analyzeTraced(graph: RunGraph) {
+  if (!apiTelemetry) return analyzeGraph(graph);
+  const waste = tokenWaste(graph);
+  const result = await withForensicsSpan(graph.id, async () => {
+    const report = analyzeGraph(graph);
+    return {
+      report,
+      findings: report.findings.length,
+      detectors: defaultDetectors.length,
+      tokensWasted: waste.wasted,
+      wasteShare: waste.share,
+    };
+  });
+  return result.report;
 }
 
 export function createApp(): Hono {
@@ -44,7 +85,7 @@ export function createApp(): Hono {
     const parsed = parseTrace(trace);
     if (!parsed.ok) return c.json({ error: parsed.error }, 400);
     const graph = buildRunGraph(parsed.value);
-    return c.json(analyzeGraph(graph));
+    return c.json(await analyzeTraced(graph));
   });
 
   app.post("/api/replay", (c) => c.json(demoBundle().comparison));
@@ -75,6 +116,7 @@ export function createApp(): Hono {
 const entry = process.argv[1];
 if (entry && import.meta.url === pathToFileURL(entry).href) {
   const port = Number(process.env.PORT ?? 3000);
+  enableApiTelemetry();
   serve({ fetch: createApp().fetch, port }, (info) => {
     console.log(`Spanhound listening on http://localhost:${info.port}`);
   });

@@ -123,9 +123,9 @@ describe("detectors", () => {
     const big = "lorem ipsum dolor ".repeat(200);
     const spans = [
       tool({ name: "read_doc", result: big }),
-      chat({ text: "step", inputTokens: 400 }),
-      chat({ text: "step", inputTokens: 400 }),
-      chat({ text: "step", inputTokens: 400 }),
+      chat({ text: "step", inputTokens: 300, inputText: big.slice(0, 600) }),
+      chat({ text: "step", inputTokens: 300, inputText: big.slice(0, 600) }),
+      chat({ text: "step", inputTokens: 300, inputText: big.slice(0, 600) }),
     ];
     const findings = contextBloat.run(graphOf(spans));
     expect(findings).toHaveLength(1);

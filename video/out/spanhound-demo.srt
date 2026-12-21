@@ -1,0 +1,39 @@
+1
+00:00:02,950 --> 00:00:07,630
+HTTP 200. Wrong answer.
+
+2
+00:00:08,180 --> 00:00:23,732
+3 retries, same arguments, error ignored
+
+3
+00:00:08,180 --> 00:00:23,732
+The answer says 30 days. No tool returned 30.
+
+4
+00:00:24,282 --> 00:00:49,626
+7 detectors, every finding cites span IDs
+
+5
+00:00:24,282 --> 00:00:49,626
+One payload, re-sent on every turn
+
+6
+00:00:24,282 --> 00:00:49,626
+Quoted payloads, not vibes
+
+7
+00:00:50,176 --> 00:01:18,592
+Traced with Sentry gen_ai spans
+
+8
+00:00:50,176 --> 00:01:18,592
+3,251 to 1,292 input tokens
+
+9
+00:00:50,176 --> 00:01:18,592
+5 to 0 findings. FAIL to PASS.
+
+10
+00:01:19,142 --> 00:01:25,238
+

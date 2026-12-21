@@ -5,7 +5,10 @@ import { clip } from "../util.js";
 const NUMBER = /(?:[$€£]\s?)?\d[\d,]*(?:\.\d+)?\s?(?:%|days?|hours?|minutes?|items?|orders?|books?)?/gi;
 
 function normalize(token: string): string {
-  return token.toLowerCase().replace(/[\s,$€£]/g, "").replace(/s$/, "");
+  return token
+    .toLowerCase()
+    .replace(/[-\s,$€£]/g, "")
+    .replace(/s$/, "");
 }
 
 function collectCorpus(texts: string[]): Set<string> {
@@ -31,7 +34,9 @@ export const ungroundedClaim: Detector = {
       ...graph.toolCalls.map((call) => JSON.stringify(call.args)),
     ]);
 
-    const claims = [...answer.matchAll(NUMBER)]
+    // "30-day" and "30 days" are the same claim: join the unit before matching.
+    const claimText = answer.replace(/(\d)\s?-\s?(?=[a-z%])/gi, "$1 ");
+    const claims = [...claimText.matchAll(NUMBER)]
       .map((match) => match[0].trim())
       .filter((token) => /\d/.test(token))
       .filter((token) => normalize(token).length > 1);

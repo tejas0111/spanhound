@@ -1,0 +1,22 @@
+services:
+  spanhound:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: spanhound:0.1.0
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+    # Optional: copy .env.example to .env first. The long syntax needs
+    # Compose >= 2.24; on older versions remove this block if .env is absent.
+    env_file:
+      - path: .env
+        required: false
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped

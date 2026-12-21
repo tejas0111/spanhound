@@ -1,0 +1,288 @@
+# Spanhound
+
+**Trace forensics for AI agents.** Point Spanhound at one agent run and it reconstructs what happened, finds the pathologies with span-level evidence, and recommends a fix you can replay.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A522-339933.svg)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](https://www.typescriptlang.org/)
+[![Telemetry](https://img.shields.io/badge/telemetry-Sentry-362D59.svg)](https://sentry.io)
+
+---
+
+## The problem
+
+Agent runs usually fail politely. The HTTP call is 200, the answer sounds confident, and nothing in the logs says *why* it is wrong. Meanwhile the trace already contains the story:
+
+- a tool returned an error and the model never acknowledged it;
+- the same tool call with the same arguments ran three times;
+- one tool payload was re-sent into every later model call;
+- the tool found nothing and the model answered as if it had;
+- the final answer asserts a policy or order fact that no tool ever returned;
+- a result was silently truncated by a size cap.
+
+Dashboards show latency and cost. They do not show causality. Spanhound reads the spans, reconstructs the run, and produces findings that each cite **exact span IDs and quoted payloads** - then proposes a concrete fix and compares the fixed configuration against the buggy one.
+
+## 60-second quick start
+
+Requires Node.js 22+ and npm. No API key and no Sentry account are needed for the demo: it replays recorded conversations and captures spans to a local spool.
+
+```bash
+git clone <repo-url> spanhound
+cd spanhound
+npm ci
+npm run demo
+```
+
+`npm run demo` prints a forensic Markdown report for the bundled Shelfmate run: findings, evidence, fixes, and the before/after comparison.
+
+To run the API and the console:
+
+```bash
+npm run dev          # Hono API on http://localhost:3000
+npm run dev:web      # Vite console on http://localhost:5173 (proxies /api)
+```
+
+After `npm run build`, `npm start` serves the API and the built console together at <http://localhost:3000>.
+
+Other useful commands:
+
+```bash
+npm run analyze -- fixtures/traces/shelfmate-damaged-return-buggy.json
+npm run replay
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+Copy `.env.example` to `.env` only if you want to point at a real Sentry project or a live OpenAI-compatible model. Everything has an offline default.
+
+## Measured demo: Shelfmate, a bookstore support agent
+
+The demo patient is **Shelfmate**, a support agent for an independent bookstore, answering: *"Hi, my order 1042 arrived damaged. Can I return it, and how long do I have?"* Four tool-contract bugs are planted in the buggy configuration. The fixed configuration changes the agent's rules and the tool contracts. Numbers below come from `npx tsx scripts/build-demo-fixtures.ts` - they are measured, not estimated:
+
+| Metric | Buggy run | Fixed run | Delta |
+| --- | ---: | ---: | --- |
+| Model calls | 6 | 3 | -3 |
+| Tool calls | 5 (3 errors) | 2 (0 errors) | errors 3 -> 0 |
+| Input tokens | 3,251 | 1,292 | **down 60%** |
+| Output tokens | 120 | 82 | -38 |
+| Findings | 5 | 0 | **5 -> 0** |
+| Task outcome | FAILED | PASSED | fixed |
+
+The interesting part is not that the fixed run is cheaper. It is that the buggy run *looked* fine: it produced a fluent answer. The trace shows the answer was built on a failed tool call and an invented policy.
+
+### The investigator audits itself
+
+The same detectors run on Spanhound's own investigator trace. The first investigation was captured, audited, then fixed:
+
+| Metric | First investigation | After fixes | Delta |
+| --- | ---: | ---: | --- |
+| Input tokens | 10,527 | 4,452 | **down 58%** |
+| Model calls | 6 | 5 | -1 |
+| Tool calls | 5 | 4 | -1 |
+| Findings on itself | 2 (duplicate detector pass, 40% context waste) | 0 | **2 -> 0** |
+
+What the self-audit changed in the product: detector observations are now capped in the conversation history
+(`maxObservationChars`), `run_detectors` returns a compact top-5, `get_span` clips long attributes, and
+`context_bloat` now measures the payload that *actually* appears in later model inputs instead of assuming a
+full re-send. It also exposed a false positive in `ungrounded_claim` (unit-attached numbers), which is fixed.
+Reproduce with `npx tsx scripts/run-investigator.ts --variant broken` and `--variant fixed`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph inputs["Trace inputs"]
+    A["Recorded run JSON<br/>(fixtures/traces)"]
+    B["Sentry envelope spool<br/>(spool/runId.json)"]
+    C["OTel resourceSpans<br/>or bare span array"]
+  end
+
+  subgraph trace["src/trace"]
+    P["parseTrace()<br/>normalize + dedupe spans"]
+    G["buildRunGraph()<br/>turns, model calls, tool calls, usage"]
+  end
+
+  subgraph detect["src/detect"]
+    E["runDetectors()<br/>7 pure detectors"]
+    R["scoreRun()<br/>rank + token waste"]
+  end
+
+  subgraph agent["src/agent"]
+    I["Investigator loop"]
+    M["ModelAdapter<br/>recorded / openai-compatible"]
+    T["Investigation tools<br/>spans, tokens, repeats, claims"]
+  end
+
+  subgraph telemetry["src/telemetry"]
+    S["Sentry SDK<br/>gen_ai.* spans"]
+    L["Local spool<br/>when no DSN"]
+  end
+
+  subgraph outputs["Outputs"]
+    API["Hono API<br/>/api/demo, /api/analyze, /api/replay"]
+    W["React console"]
+    CLI["spanhound CLI<br/>demo, analyze, replay"]
+    MD["Markdown post-mortem"]
+  end
+
+  A --> P
+  B --> P
+  C --> P
+  P --> G
+  G --> E
+  E --> R
+  G --> I
+  I <--> M
+  I <--> T
+  T --> G
+  R --> API
+  R --> CLI
+  R --> MD
+  API --> W
+  I -.-> S
+  S -.-> L
+```
+
+More detail lives in [`docs/architecture.md`](docs/architecture.md), and the design decisions are recorded in [`docs/adr/`](docs/adr/).
+
+## Sentry integration
+
+Spanhound instruments itself with the same `gen_ai.*` schema it analyzes. The root of a run is a `gen_ai.invoke_agent` span, each model request is a `gen_ai.chat` span, each tool execution is a `gen_ai.execute_tool` span, and the forensics pass gets a custom `spanhound.forensics` span with queryable outcome attributes (`spanhound.findings`, `spanhound.tokens_wasted`, ...).
+
+This is a real excerpt from [`src/telemetry/spans.ts`](src/telemetry/spans.ts) - the request attributes recorded around a chat span:
+
+```ts
+  const attributes: Record<string, string | number | boolean> = {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": options.model,
+    "gen_ai.provider.name": options.provider,
+    "gen_ai.agent.name": options.agentName,
+    "gen_ai.input.messages": JSON.stringify(options.inputMessages),
+  };
+  if (options.systemInstructions) {
+    attributes["gen_ai.system_instructions"] = options.systemInstructions;
+  }
+  if (options.toolDefinitions && options.toolDefinitions.length > 0) {
+    attributes["gen_ai.tool.definitions"] = JSON.stringify(options.toolDefinitions);
+  }
+  if (options.temperature !== undefined) {
+    attributes["gen_ai.request.temperature"] = options.temperature;
+  }
+  if (options.maxTokens !== undefined) {
+    attributes["gen_ai.request.max_tokens"] = options.maxTokens;
+  }
+```
+
+After the model responds, the same span records `gen_ai.response.model`, `gen_ai.output.messages`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, cached input tokens, finish reasons and the response ID. Tool spans record their arguments and result (or error) the same way.
+
+With `SENTRY_DSN` set, these spans and error events go to Sentry. Without a DSN, `initTelemetry` still initializes the real SDK, using a placeholder DSN plus a file transport that writes the exact same envelopes to `spool/<runId>.json`. The instrumentation path is identical in both modes; only the transport changes. See [`src/telemetry/sentry.ts`](src/telemetry/sentry.ts) and [ADR 0004](docs/adr/0004-local-spool-without-dsn.md).
+
+## Screenshots
+
+Real captures of the running app, produced by `npx tsx scripts/screenshots.ts` - not mock-ups:
+
+| Landing | Console: broken run |
+| --- | --- |
+| ![Landing page](docs/assets/screens/landing-desktop.png) | ![Console showing the broken run](docs/assets/screens/console-broken.png) |
+
+| Console: fixed run | Docs |
+| --- | --- |
+| ![Console showing the fixed run](docs/assets/screens/console-fixed.png) | ![Documentation](docs/assets/screens/docs.png) |
+
+At 375px: [landing](docs/assets/screens/landing-mobile.png), [console](docs/assets/screens/console-mobile.png).
+
+Sentry dashboard screenshots are **not** in this repository: the build environment had no Sentry account or
+DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents and the trace view.
+
+## Live demo
+
+- Public: <https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech> (served while the sandbox runs)
+- Local: <http://localhost:3000> after `npm run build && npm start` (during development the Vite console runs at <http://localhost:5173>).
+
+## Demo video
+
+[`video/out/spanhound-demo.mp4`](video/out/spanhound-demo.mp4) - 85 seconds, 1920x1080, captioned, with the
+[60-second cut](video/out/spanhound-demo-60s.mp4) and an SRT next to it. Script:
+[`docs/demo-video-script.md`](docs/demo-video-script.md).
+
+## Tech stack, and why
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Language | TypeScript (strict) | Span payloads are messy JSON; strict types plus `noUncheckedIndexedAccess` make parsing defensible. One language across server, CLI, detectors and web. |
+| Runtime | Node.js 22 | Native `fetch`, modern ESM, and the same runtime in CI, Docker and the CLI. |
+| API | [Hono](https://hono.dev) + `@hono/node-server` | Tiny, fast, typed routes; easy to read and to mount a static console. |
+| Console | React 19 + Vite | Fast dev loop for the demo UI; static build served by the same Node process in production. |
+| Validation | [Zod](https://zod.dev) | Runtime validation at the trace boundary, where data is untrusted. |
+| Token counting | `gpt-tokenizer` | Exact counts for authored replays and for estimating usage when a span omits token attributes. |
+| Telemetry | `@sentry/node` | Real gen_ai spans from the real SDK; the product is instrumented with its own subject matter. |
+| Tests | Vitest | Fast unit tests for pure detectors and the trace pipeline. |
+| Lint | oxlint | Fast, zero-config lint over `src`, `tests` and `web/src`. |
+| TS runner | tsx | Run the CLI and fixture scripts directly from TypeScript with no build step. |
+
+## How it works
+
+1. **Ingest.** `parseTrace` accepts a Sentry envelope spool, Sentry span/transaction JSON, OTel `resourceSpans`, or a bare span array. It normalizes attribute shapes (plain values, OTel `AnyValue`, arrays), timestamps in seconds/ms/micros/nanos or ISO strings, and statuses, then dedupes spans by ID.
+2. **Reconstruct.** `buildRunGraph` separates model spans from tool spans, groups them into turns, extracts input/output messages, tool requests, tool results, token usage, the final answer and the run status. Missing token counts are estimated with a tokenizer and flagged in `usage.estimatedSpans`.
+3. **Detect.** Seven pure detectors run over the `RunGraph` and return evidence-linked findings. A detector that throws is reported as a failure instead of taking down the analysis.
+4. **Rank and explain.** Findings are ranked by score, severity and token-waste share. The investigator agent can call `list_spans`, `get_span`, `token_rollup`, `find_repeats`, `tool_health`, `claim_support` and `run_detectors` to examine the run, but it narrates the detectors' evidence - it does not invent findings. A template narrative is the deterministic fallback.
+5. **Prove.** The demo replays the fixed configuration and compares it with the buggy one: task success, findings, tool errors and input tokens.
+
+### The seven detectors
+
+| Detector | Catches |
+| --- | --- |
+| `duplicate_tool_call` | The same tool call with the same arguments repeated. |
+| `ignored_tool_error` | A tool failed and the next model call never acknowledged the error or retried. |
+| `silent_empty_result` | A tool returned nothing and the model answered as if it had data. |
+| `context_bloat` | One payload dominating the context and being re-sent. |
+| `retry_storm` | Repeated retries without a change in approach or backoff. |
+| `ungrounded_claim` | The answer asserts something no tool output or task text supports. |
+| `truncated_context` | Tool output was cut by a cap and the model reasoned over the remainder. |
+
+Every finding carries `evidence[]` entries of `{ spanId, kind, quote, metric? }`, where `quote` is an exact excerpt from the span payload, never a paraphrase.
+
+## What is real, and what is not (yet)
+
+Read this before citing the demo as production proof:
+
+- **The demo model conversation is an explicitly-labelled authored replay** (`fixtures/recorded/*.json`, `source: "authored"`). The agent loop, tool execution and Sentry spans are real, and token counts are recounted from the exact strings exchanged. A live OpenAI-compatible model can be configured instead (`src/agent/adapters/openaiCompatible.ts`).
+- **This build environment had no Sentry DSN.** The code initializes the real Sentry SDK and emits real `gen_ai` span envelopes; without a DSN they are captured to a local spool (`spool/<runId>.json`) instead of being sent. With `SENTRY_DSN` set, the same instrumentation sends to Sentry.
+- **There are no Sentry dashboard screenshots in the repo yet**, because no Sentry account was available in the build environment.
+
+Also worth knowing: the demo runs are frozen fixtures, the pricing table used for optional cost estimates is a small static map, and the web console is a local demo UI rather than a multi-tenant product. Detector results are only as good as the spans they are given - missing attributes mean estimated tokens or skipped checks, not magic recovery.
+
+## Roadmap
+
+- [x] Deploy a public demo and add the hosted URL.
+- [x] Capture console screenshots and a walkthrough video.
+- [ ] Verify the Sentry path end-to-end against a real Sentry project and add dashboard screenshots.
+- [x] Replay arbitrary uploaded traces, not only the bundled Shelfmate pair (console import).
+- [ ] More model adapters, including local inference.
+- [ ] Detector calibration against a corpus of real-world traces; expose per-detector precision notes.
+- [ ] Export findings as SARIF / GitHub annotations for CI.
+- [ ] Redaction policy for prompt and tool payloads before they leave the machine.
+- [ ] Detector plugin API so third parties can add checks without forking the engine.
+
+Roadmap items are intentions, not shipped features.
+
+## Contributing
+
+Contributions are welcome. Setup, commands, the TDD expectation, conventional-commit style and a step-by-step guide to adding a detector are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+Short version:
+
+```bash
+npm ci
+npm test            # write the failing test first
+npm run typecheck
+npm run lint
+```
+
+For security issues, do not open a public issue - see [`SECURITY.md`](SECURITY.md).
+
+## License
+
+MIT - see [`LICENSE`](LICENSE). Copyright (c) 2026 Spanhound contributors.

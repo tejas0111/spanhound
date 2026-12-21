@@ -1,0 +1,7 @@
+file '/data/workspace/spanhound/video/out/clips/cut-00-title.mp4'
+file '/data/workspace/spanhound/video/out/clips/cut-01-console-broken.mp4'
+file '/data/workspace/spanhound/video/out/clips/cut-02-console-evidence.mp4'
+file '/data/workspace/spanhound/video/out/clips/cut-03-landing-finding.mp4'
+file '/data/workspace/spanhound/video/out/clips/cut-04-landing-sentry.mp4'
+file '/data/workspace/spanhound/video/out/clips/cut-05-console-fixed.mp4'
+file '/data/workspace/spanhound/video/out/clips/cut-06-end.mp4'

@@ -1,0 +1,61 @@
+# Progress
+
+Updated 2026-12-21. Keep this current; it is the project's working memory.
+
+## Done
+
+- Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
+- Phase 1: submission landscape, adjacent products and a 10-idea scorecard in `docs/research/`.
+  Winner: Spanhound (29/30).
+- Phase 2: `docs/product-spec.md`, `docs/architecture.md` (Mermaid system, sequence, ER),
+  `docs/self-critique.md`, `docs/DESIGN.md`, implementation plan in `docs/superpowers/plans/`.
+- Core trace layer: parser for Sentry envelope/spans, OTel, bare arrays; RunGraph reconstruction.
+- Detection engine: 7 pure detectors, deterministic ranking, run scoring and token-waste math.
+- Sentry telemetry: real `@sentry/node` 11 instrumentation (manual `gen_ai.*` spans, conversation id,
+  custom `spanhound.forensics` span), local envelope spool when no DSN.
+- Agent framework: JSON action protocol, traced loop, tool registry, model adapters
+  (OpenAI-compatible + recorded replay).
+- Patient agent Shelfmate with 4 planted tool-contract bugs and a fixed configuration.
+- Investigator agent with 7 trace tools (list/get span, token rollup, repeats, tool health,
+  claim support, run detectors).
+- Analysis reports, Markdown post-mortems, CLI (`demo`, `analyze`, `replay`), Hono API.
+- Web: landing, docs, console (empty/loading/error states, keyboard nav, 375px layouts).
+- Tests: 45+ unit/integration + a real-browser Playwright e2e of the console flow.
+- Repo hygiene delivered by subagent: README, LICENSE, CONTRIBUTING, CHANGELOG, SECURITY,
+  .env.example, Dockerfile, docker-compose, CI, issue/PR templates, 4 ADRs.
+- Screenshots captured into `docs/assets/screens/`.
+- Deployed live at https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (port publish; lives while
+  the sandbox runs).
+
+## Measured demo results
+
+Buggy run: 6 model calls, 5 tool calls (3 errors), 3,251 input tokens, 120 output, 5 findings, task FAILED.
+Fixed run: 3 model calls, 2 tool calls (0 errors), 1,292 input tokens, 82 output, 0 findings, task PASSED.
+Delta: input tokens -60%, tool errors 3 → 0, findings 5 → 0.
+
+## Decisions
+
+- Sentry span schema is the data model; detectors are pure; the model is an adapter.
+- Demo model conversation is an authored replay (clearly labelled, `source: "authored"`), because
+  the key-free endpoint is rate-limited and local CPU inference measured ~0.02 tok/s under load.
+  Token counts are recounted from the exact strings, never copied from the fixture.
+- Without a Sentry DSN the SDK runs with a placeholder DSN + file transport, so the envelope
+  pipeline is identical to the real one.
+- Web: hand-written CSS design system, no Tailwind, no template layouts.
+
+## Blockers / open risks
+
+1. **No Sentry DSN or account in this environment.** Required for real Sentry screenshots and for
+   the "send traces to Sentry" half of the challenge. Code is ready; `.env` needs `SENTRY_DSN`.
+2. **No live LLM key.** The OpenAI-compatible adapter exists; the demo replays an authored
+   conversation. A live run needs an endpoint/key.
+3. **Repo URL:** no GitHub remote is configured. Local git history only.
+4. Demo video render is CPU-bound on a shared 4-vCPU box.
+
+## Next
+
+- Judge simulation scorecard and fixes (done: `docs/judge-scorecard.md`, average 8.7; the two
+  sub-9 axes are both blocked on the missing Sentry credential).
+- Submission draft written at `docs/submission/devto-post.md`; stops before publishing.
+- Remaining for the user: add `SENTRY_DSN`, capture Sentry dashboard screenshots, add the public
+  repo URL, publish the post.
