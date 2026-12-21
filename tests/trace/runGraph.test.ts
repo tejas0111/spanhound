@@ -106,8 +106,9 @@ describe("buildRunGraph", () => {
   });
 
   it("estimates missing token counts with the tokenizer and marks them", () => {
-    const c = chat({ attributes: { ...chat().attributes, "gen_ai.usage.input_tokens": undefined } });
-    delete (c.attributes as Record<string, unknown>)["gen_ai.usage.input_tokens"];
+    const attrs = { ...chat().attributes };
+    delete attrs["gen_ai.usage.input_tokens"];
+    const c = chat({ attributes: attrs });
     const graph = buildRunGraph([c]);
     expect(graph.usage.inputTokens).toBeGreaterThan(0);
     expect(graph.usage.estimatedSpans).toBe(1);

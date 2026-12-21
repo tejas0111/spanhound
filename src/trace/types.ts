@@ -42,6 +42,8 @@ export interface ModelCall {
   text: string;
   toolRequests: ToolRequest[];
   inputMessageCount: number;
+  /** Concatenated text of the messages sent to the model, for grounding/repeat checks. */
+  inputText: string;
 }
 
 export interface ToolCall {

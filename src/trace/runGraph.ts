@@ -221,6 +221,7 @@ export function buildRunGraph(
       text: messagesText(outputMessages),
       toolRequests: extractToolRequests(outputMessages),
       inputMessageCount: inputMessages.length,
+      inputText: messagesText(inputMessages),
     };
   });
 
