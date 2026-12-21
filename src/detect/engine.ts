@@ -1,5 +1,5 @@
 import type { RunGraph } from "../trace/types.js";
-import type { Detector, Finding, RunScore, Severity } from "./types.js";
+import type { Detector, Finding } from "./types.js";
 import { duplicateToolCall } from "./detectors/duplicateToolCall.js";
 import { ignoredToolError } from "./detectors/ignoredToolError.js";
 import { silentEmptyResult } from "./detectors/silentEmptyResult.js";

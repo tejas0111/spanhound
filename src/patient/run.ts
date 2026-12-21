@@ -1,0 +1,80 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { AgentRunResult } from "../agent/loop.js";
+import type { ModelAdapter } from "../agent/types.js";
+import { initTelemetry } from "../telemetry/sentry.js";
+import { buildRunGraph } from "../trace/runGraph.js";
+import { parseTrace } from "../trace/parse.js";
+import type { RunGraph } from "../trace/types.js";
+import { runShelfmate, type DemoTask } from "./shelfmate.js";
+import type { PatientMode } from "./tools.js";
+
+export interface PatientRunOptions {
+  task: DemoTask;
+  mode: PatientMode;
+  model: ModelAdapter;
+  spoolDir: string;
+  runId?: string;
+  modelName?: string;
+  provider?: string;
+  maxSteps?: number;
+}
+
+export interface PatientRunOutput {
+  runId: string;
+  agent: AgentRunResult;
+  graph: RunGraph;
+  success: boolean;
+  spoolFile?: string;
+}
+
+/** Runs one Shelfmate task end to end with Sentry instrumentation and returns the reconstructed run. */
+export async function runPatientScenario(options: PatientRunOptions): Promise<PatientRunOutput> {
+  const runId =
+    options.runId ??
+    `${options.task.id}-${options.mode}-${new Date().toISOString().replace(/[:.]/g, "-")}`;
+  const telemetry = initTelemetry({
+    dsn: process.env.SENTRY_DSN,
+    spoolDir: options.spoolDir,
+    runId,
+    agentName: "Shelfmate",
+    conversationId: runId,
+  });
+
+  try {
+    const agent = await runShelfmate({
+      task: options.task.prompt,
+      mode: options.mode,
+      model: options.model,
+      ...(options.modelName ? { modelName: options.modelName } : {}),
+      ...(options.provider ? { provider: options.provider } : {}),
+      ...(options.maxSteps ? { maxSteps: options.maxSteps } : {}),
+    });
+    await telemetry.flush();
+
+    const spoolFile = join(options.spoolDir, `${runId}.json`);
+    let graph = buildRunGraph([], { id: runId, patient: "Shelfmate", task: options.task.prompt });
+    try {
+      const parsed = parseTrace(readFileSync(spoolFile, "utf8"));
+      if (parsed.ok) {
+        graph = buildRunGraph(parsed.value, {
+          id: runId,
+          patient: "Shelfmate",
+          task: options.task.prompt,
+        });
+      }
+    } catch {
+      // no spool (real DSN mode): the graph is only used for local display
+    }
+
+    return {
+      runId,
+      agent,
+      graph,
+      success: options.task.success(agent.finalText),
+      spoolFile,
+    };
+  } finally {
+    await telemetry.shutdown();
+  }
+}

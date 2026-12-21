@@ -102,8 +102,8 @@ export function parseSpanObject(o: Obj): SpanRecord | undefined {
     o.timestamp ?? o.end_timestamp ?? o.endTimestamp ?? o.end_time ?? o.endTimeUnixNano ?? o.end,
   );
   if (!spanId || startMs === undefined) return undefined;
-  const op = str(o.op) ?? str(o["sentry.op"]) ?? str(o.name) ?? "";
   const attrs = normalizeAttrs(o.data ?? o.attributes);
+  const op = str(o.op) ?? str(o["sentry.op"]) ?? str(attrs["sentry.op"]) ?? str(o.name) ?? "";
   const operationName = attrs["gen_ai.operation.name"];
   const name =
     str(o.description) ??

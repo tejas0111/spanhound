@@ -1,0 +1,139 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import * as Sentry from "@sentry/node";
+
+export interface TelemetryOptions {
+  /** Real Sentry DSN. When absent, spans are captured to the local spool instead. */
+  dsn?: string;
+  spoolDir: string;
+  runId: string;
+  agentName: string;
+  conversationId?: string;
+  environment?: string;
+  release?: string;
+  /** Disable all telemetry (tests that don't care). */
+  enabled?: boolean;
+}
+
+export interface CapturedSpan {
+  span_id?: string;
+  trace_id?: string;
+  parent_span_id?: string;
+  op?: string;
+  description?: string;
+  start_timestamp?: number | string;
+  timestamp?: number | string;
+  status?: string;
+  data?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+export interface TelemetryHandle {
+  mode: "sentry" | "spool" | "off";
+  runId: string;
+  captured: CapturedSpan[];
+  envelopeItems: Array<{ type: string; payload: unknown }>;
+  flush(): Promise<void>;
+  shutdown(): Promise<void>;
+}
+
+/** Placeholder accepted by the SDK so the transport pipeline runs without a real project. */
+const SPOOL_DSN = "https://public@spool.spanhound.invalid/1";
+
+let activeHandle: TelemetryHandle | undefined;
+
+class SpoolTransport {
+  constructor(private readonly handle: TelemetryHandle) {}
+
+  send(envelope: unknown): PromiseLike<{ statusCode: number }> {
+    const parts = Array.isArray(envelope) ? envelope : [];
+    const items = parts.slice(1);
+    for (const item of items) {
+      if (!Array.isArray(item)) continue;
+      const [itemHeaders, payload] = item as [Record<string, unknown>, unknown];
+      const type = typeof itemHeaders?.type === "string" ? itemHeaders.type : "unknown";
+      this.handle.envelopeItems.push({ type, payload });
+      if (type === "span" || type === "transaction") {
+        this.handle.captured.push(payload as CapturedSpan);
+      }
+    }
+    return Promise.resolve({ statusCode: 200 });
+  }
+
+  flush(): PromiseLike<boolean> {
+    return Promise.resolve(true);
+  }
+}
+
+/**
+ * Initialize Sentry for one run. With a DSN, spans go to Sentry. Without one,
+ * a placeholder DSN plus a file transport captures the exact same envelopes
+ * locally, so the instrumentation path is identical in both modes.
+ */
+export function initTelemetry(options: TelemetryOptions): TelemetryHandle {
+  const handle: TelemetryHandle = {
+    mode: options.enabled === false ? "off" : options.dsn ? "sentry" : "spool",
+    runId: options.runId,
+    captured: [],
+    envelopeItems: [],
+    async flush() {
+      await Sentry.flush(2000);
+      if (handle.mode === "spool") writeSpool(handle, options);
+    },
+    async shutdown() {
+      await Sentry.close(2000);
+      activeHandle = undefined;
+    },
+  };
+
+  if (handle.mode === "off") return handle;
+
+  Sentry.init({
+    dsn: options.dsn ?? SPOOL_DSN,
+    environment: options.environment ?? process.env.NODE_ENV ?? "development",
+    release: options.release,
+    tracesSampleRate: 1,
+    sampleRate: 1,
+    ...(handle.mode === "spool"
+      ? { transport: () => new SpoolTransport(handle) }
+      : {}),
+    beforeSendSpan(span) {
+      handle.captured.push(span as unknown as CapturedSpan);
+      return span;
+    },
+  });
+
+  Sentry.setTag("spanhound.run_id", options.runId);
+  Sentry.setConversationId(options.conversationId ?? options.runId);
+  Sentry.setUser({ id: "demo-user", username: "spanhound-demo" });
+
+  activeHandle = handle;
+  return handle;
+}
+
+function writeSpool(handle: TelemetryHandle, options: TelemetryOptions): void {
+  mkdirSync(options.spoolDir, { recursive: true });
+  const items = handle.captured.map((payload) => ({ type: "span", payload }));
+  const file = join(options.spoolDir, `${options.runId}.json`);
+  writeFileSync(
+    file,
+    `${JSON.stringify(
+      {
+        version: 1,
+        runId: options.runId,
+        agentName: options.agentName,
+        capturedAt: new Date().toISOString(),
+        source: options.dsn ? "sentry-dsn" : "local-spool",
+        items,
+      },
+      null,
+      2,
+    )}\n`,
+  );
+}
+
+export function currentTelemetry(): TelemetryHandle | undefined {
+  return activeHandle;
+}
+
+export { Sentry };

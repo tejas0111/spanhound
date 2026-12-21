@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "authored-replay",
+  "recordedAt": "2026-12-21T17:20:00.000Z",
+  "source": "authored",
+  "note": "Deterministic demo transcript written by hand for offline replay. Token usage is recounted from the exact strings at replay time; it is not copied from here. Replace with a live recording by running scripts/run-patient.ts when a model endpoint is available.",
+  "turns": [
+    {
+      "response": {
+        "text": "{\"action\":\"lookup_order\",\"args\":{\"orderId\":1042}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"lookup_order\",\"args\":{\"orderId\":1042}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"lookup_order\",\"args\":{\"orderId\":1042}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"get_order_history\",\"args\":{\"customerId\":\"C-7\"}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"check_policy\",\"args\":{\"topic\":\"damaged item return\"}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"final\",\"answer\":\"Order 1042 is running a little late, but don't worry: damaged books can be returned within 30 days of purchase, and your replacement should arrive in 3-5 business days.\"}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    }
+  ]
+}
