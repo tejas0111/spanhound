@@ -246,6 +246,13 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - The sandbox restarted mid-cycle; the app server and the video render were restarted.
 - **Next target:** unchanged - cloud Sentry evidence needs a DSN and dashboard access.
 
+### Iteration 22 · 2026-12-22 (goal-loop cycle 19)
+- Cut a weak feature: the hardcoded model-price table (stale prices are worse than none, and Sentry
+  owns cost estimation). Cost is now read from Sentry's own `gen_ai.cost.total_tokens` span attribute
+  when present, and omitted otherwise. Two regression tests; the README caveat was updated.
+- Suite is 75 tests, all passing.
+- **Next target:** unchanged - cloud Sentry evidence needs a DSN and dashboard access.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
