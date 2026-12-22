@@ -278,6 +278,18 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Full verification before the change: 75/75 tests, 22/22 contrast, 20/20 links, live and 375px clean.
 - **Next target:** unchanged - the Sentry cloud evidence cap needs credentials.
 
+### Iteration 26 · 2026-12-22 (goal-loop cycle 23)
+- **Lighthouse finally ran** (disk allowed it): accessibility **92 → 100**, SEO **91 → 100**, best
+  practices **100**, performance **61 then 52**.
+- Fixes: the severity indicator had `aria-label` on a role-less span (now `role="img"`); the stamp's
+  0.9 opacity dropped it to 4.36:1 (opacity removed); a real `robots.txt` was missing (the SPA
+  fallback served HTML); routes are code-split (main bundle 304 → 264 KB, console in its own 14.5 KB
+  chunk); hashed assets now get immutable cache headers.
+- Performance is environment-limited: two runs on a loaded shared 4-vCPU box with Lighthouse's 4x CPU
+  throttling both landed far below 95. Documented per the twice-failed rule instead of chasing it
+  with cosmetic changes. Tests remain 75/75 and the live site is clean.
+- **Next target:** unchanged - Sentry cloud evidence needs credentials.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

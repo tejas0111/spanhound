@@ -551,7 +551,6 @@ button {
   color: var(--signal);
   padding: 2px 8px;
   transform: rotate(-4deg);
-  opacity: 0.9;
 }
 
 .tag {

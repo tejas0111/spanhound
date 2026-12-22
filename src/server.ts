@@ -128,7 +128,19 @@ export function createApp(): Hono {
     }),
   );
   if (existsSync(webDist)) {
-    app.use("/*", serveStatic({ root: webDist }));
+    app.use(
+      "/*",
+      serveStatic({
+        root: webDist,
+        onFound: (path, c) => {
+          if (path.includes("/assets/")) {
+            c.header("cache-control", "public, max-age=31536000, immutable");
+          } else {
+            c.header("cache-control", "no-cache");
+          }
+        },
+      }),
+    );
     app.get("*", serveStatic({ path: `${webDist}/index.html` }));
   }
 

@@ -2,7 +2,7 @@ import type { Finding } from "../types";
 
 export function Severity({ value }: { value: number }) {
   return (
-    <span className="severity" aria-label={`severity ${value} of 5`}>
+    <span className="severity" role="img" aria-label={`severity ${value} of 5`}>
       {[1, 2, 3, 4, 5].map((tick) => (
         <i key={tick} className={tick <= value ? "on" : ""} />
       ))}
