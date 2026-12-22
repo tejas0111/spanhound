@@ -22,7 +22,8 @@
     "eval:detectors": "tsx scripts/eval-detectors.ts --write",
     "analyze": "tsx src/cli.ts analyze",
     "replay": "tsx src/cli.ts replay",
-    "sentry:local": "npx --yes @spotlightjs/spotlight run -- npx tsx scripts/sentry-demo.ts"
+    "sentry:local": "npx --yes @spotlightjs/spotlight run -- npx tsx scripts/sentry-demo.ts",
+    "ablate": "tsx scripts/ablate-fixes.ts --write"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",

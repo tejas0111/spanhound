@@ -302,6 +302,12 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Suite is 77 tests.
 - **Next target:** unchanged - cloud Sentry evidence needs credentials.
 
+### Iteration 28 · 2026-12-22 (goal-loop cycle 25)
+- Ablation surfaced in the docs app (Replay section) and as `npm run ablate`.
+- Full verification: 77/77 tests, 22/22 contrast pairs, 21/21 Markdown links across 34 files, live
+  site with no console errors, 375px with no overflow.
+- **Next target:** unchanged - the Sentry cloud evidence cap needs credentials.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
