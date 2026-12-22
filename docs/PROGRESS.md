@@ -136,6 +136,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   the live :3000 server was left untouched.
 - **Next target:** continue clarity polish; the Sentry evidence remains blocked.
 
+### Iteration 12 · 2026-12-22 (goal-loop cycle 9)
+- **Number audit:** every numeric claim in the post was checked against `npm run demo`,
+  `npm run replay`, `npm run eval:detectors`, and the live `/api/demo` (second task and self-audit).
+  No mismatches: 3,251/120, 6 → 5 calls, 6 → 0 findings, -60%; second task 6,055 → 1,164 (-81%),
+  3 → 0, FAIL → PASS; self-audit 10,527 → 4,452 (-58%), 2 → 0; calibration 11 TP / 0 FP / 1 FN,
+  100% precision, 91.7% recall over 7 runs.
+- **Density pass:** the chat-span excerpt went from 21 to 13 lines and the Sentry view table to the
+  5 views that matter. The post is 2,191 → 2,027 words.
+- **Next target:** continue clarity polish; the Sentry evidence remains blocked.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
