@@ -44,6 +44,7 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - **Post refinements:** added a "how to read this trace" span-tree walkthrough (root → tool children
   → which finding came from which span) and a one-line per-release framing.
 - **Video:** re-rendered with the trace diff visible in the replay scene.
+- **Deploy check:** `scripts/verify-live.ts` against the public URL: no console errors, all same-origin links resolve.
 
 ## Done
 
