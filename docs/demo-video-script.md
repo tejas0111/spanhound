@@ -19,10 +19,10 @@ wow moment (20s), close (10s). Voice: calm, plain, no buzzwords.
    lookup that came back empty while the answer said thirty days."
 
 4. **sentry** - "Spanhound is traced with Sentry's agent tracing, using the same gen_ai schema it
-   analyzes. So its own investigation shows up in the AI Agents dashboard: model calls, tool calls,
-   token usage, one conversation. And when the fixed run replays, the before and after are two traces
-   you can put side by side. Three thousand two hundred and fifty-one input tokens became one
-   thousand two hundred and ninety-two. Six findings became zero. The task failed, then it passed."
+   analyzes: model calls, tool calls, token usage, one conversation per run. When the fixed run
+   replays, the before and after are two traces you can put side by side. Three thousand two hundred
+   and fifty-one input tokens became one thousand two hundred and ninety-two. Six findings became
+   zero. The task failed, then it passed."
 
 5. **close** - "Spanhound. Bring a trace, leave with a diagnosis. Open source, and the demo is live."
 

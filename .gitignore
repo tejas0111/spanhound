@@ -9,3 +9,9 @@ coverage/
 spool/
 models/
 *.gguf
+video/out/clips/
+video/out/audio-mix.wav
+video/out/cut-audio.wav
+video/out/music.wav
+video/out/video-only.mp4
+video/out/cut-video.mp4
