@@ -443,6 +443,26 @@ export function Console() {
                   </span>
                 </div>
               </div>
+
+              {report.run.finalAnswer ? (
+                <div className="panel" style={{ marginTop: 16 }}>
+                  <div className="panel-head">
+                    <span>Agent answer</span>
+                    <span>{entry.kind === "self" ? "investigator narrative" : "final response"}</span>
+                  </div>
+                  <div
+                    className="panel-body"
+                    style={{
+                      fontFamily: "var(--mono)",
+                      fontSize: 12,
+                      whiteSpace: "pre-wrap",
+                      color: "var(--console-ink)",
+                    }}
+                  >
+                    {report.run.finalAnswer}
+                  </div>
+                </div>
+              ) : null}
             </>
           )}
         </main>

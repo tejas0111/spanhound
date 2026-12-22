@@ -16,3 +16,17 @@ What Sentry exposes for agents, and how Spanhound maps to it:
 Implication for the write-up: name the three tabs (Conversations, Traces, LLM Calls) and the
 dashboard widgets explicitly, because that is what the judges will look for when they check the
 Sentry side of the submission.
+
+## Sampling (cycle 2 addendum)
+
+Source: <https://docs.sentry.io/product/agents/sampling/> (fetched 2026-12-22).
+
+Sentry uses head-based sampling: the decision is made once at the root, and every `gen_ai.*` child
+inherits it. A flat `tracesSampleRate` therefore drops whole agent runs, not just some spans.
+Sentry's guidance is a `tracesSampler` that returns 1.0 for spans carrying
+`gen_ai.operation.name` and for the HTTP routes that serve AI features, and inherits the parent
+decision (or 0.2) otherwise.
+
+Spanhound implements this as `agentTracesSampler` in `src/telemetry/sentry.ts`: the sampler is used
+when a real DSN is configured, while the local spool keeps 100% so demo fixtures stay complete. It is
+unit-tested as pure logic. This is a concrete, citable Sentry integration detail for the post.

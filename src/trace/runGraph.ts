@@ -184,6 +184,18 @@ export function spanAttrString(span: SpanRecord, key: string): string | undefine
   return typeof value === "string" ? value : value === undefined || value === null ? undefined : String(value);
 }
 
+function finalAnswerText(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("{")) return text;
+  try {
+    const parsed = JSON.parse(trimmed) as { action?: unknown; answer?: unknown };
+    if (parsed.action === "final" && typeof parsed.answer === "string") return parsed.answer;
+  } catch {
+    // not a JSON action; keep the raw text
+  }
+  return text;
+}
+
 /**
  * Reconstruct a RunGraph from normalized spans. Pure and total: a tool-only
  * trace yields a graph with zero model calls rather than throwing.
@@ -292,10 +304,11 @@ export function buildRunGraph(
   if (cost !== undefined) usage.costUsd = Number(cost.toFixed(6));
 
   const lastCall = modelCalls[modelCalls.length - 1];
-  const finalAnswer =
+  const rawFinal =
     lastCall && lastCall.text.trim().length > 0
       ? lastCall.text
       : [...modelCalls].reverse().find((call) => call.text.trim().length > 0)?.text ?? "";
+  const finalAnswer = finalAnswerText(rawFinal);
 
   const taskFromRoot = root
     ? messagesText(parseMessages(root.attributes["gen_ai.input.messages"]))

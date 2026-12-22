@@ -161,4 +161,24 @@ describe("buildRunGraph", () => {
     });
     expect(buildRunGraph([c]).modelCalls[0]?.inputText).toContain("PAYLOAD-123");
   });
+
+  it("unwraps a JSON final action into the human answer", () => {
+    const c = chat({
+      attributes: {
+        ...chat().attributes,
+        "gen_ai.output.messages": JSON.stringify([
+          {
+            role: "assistant",
+            parts: [
+              {
+                type: "text",
+                content: '{"action":"final","answer":"Your order shipped."}',
+              },
+            ],
+          },
+        ]),
+      },
+    });
+    expect(buildRunGraph([c]).finalAnswer).toBe("Your order shipped.");
+  });
 });

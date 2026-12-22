@@ -24,6 +24,10 @@ The post must cover:
 - Participants must be 18+.
 - Just naming Sentry or showing its logo does not count.
 
+Per the official contest rules (checked 2026-12-22): judges verify use of Sentry Agent Tracing by
+reviewing the traces and Sentry screenshots in the submission post together with its demo. Entry
+period: Dec 9, 2026 9:00 AM PST to Dec 27, 2026 11:59 PM PST. One entry per participant.
+
 ## Judging criteria (verbatim)
 
 1. Meaningful use of Sentry Agent Tracing

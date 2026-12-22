@@ -37,6 +37,27 @@ export interface TelemetryHandle {
   shutdown(): Promise<void>;
 }
 
+/** Routes and spans that must never be sampled away: the whole agent run hangs off them. */
+export interface SamplingContext {
+  name?: string;
+  attributes?: Record<string, unknown>;
+  inheritOrSampleWith?: (fallback: number) => number;
+}
+
+/**
+ * Sentry's recommended strategy for agents: head sampling decides once at the
+ * root, so the root of an AI request must be kept at 100%. Everything else
+ * inherits the parent decision or falls back to 20%.
+ */
+export function agentTracesSampler(context: SamplingContext): number {
+  if (context.attributes?.["gen_ai.operation.name"]) return 1;
+  if (context.name && /\/(api\/(analyze|replay|demo|runs)|invoke_agent)/.test(context.name)) {
+    return 1;
+  }
+  if (context.inheritOrSampleWith) return context.inheritOrSampleWith(0.2);
+  return 0.2;
+}
+
 /** Placeholder accepted by the SDK so the transport pipeline runs without a real project. */
 const SPOOL_DSN = "https://public@spool.spanhound.invalid/1";
 
@@ -95,7 +116,18 @@ export function initTelemetry(options: TelemetryOptions): TelemetryHandle {
     dsn: options.dsn ?? SPOOL_DSN,
     environment: options.environment ?? process.env.NODE_ENV ?? "development",
     release: options.release,
-    tracesSampleRate: 1,
+    // With a real DSN, keep 100% of agent runs and sample other traffic.
+    // The local spool is a demo: it keeps everything so the fixture is complete.
+    ...(options.dsn
+      ? {
+          tracesSampler: (context) =>
+            agentTracesSampler({
+              name: context.name,
+              attributes: context.attributes,
+              inheritOrSampleWith: context.inheritOrSampleWith,
+            }),
+        }
+      : { tracesSampleRate: 1 }),
     sampleRate: 1,
     ...(handle.mode === "spool"
       ? { transport: () => new SpoolTransport(handle) }

@@ -96,6 +96,10 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     await visible(page.locator(".compare-row", { hasText: "retry_storm" }));
     await visible(page.locator(".compare-row", { hasText: "input tokens" }));
 
+    // The investigator run shows the agent's own narrative.
+    await page.getByRole("button", { name: /investigator · before/i }).click();
+    await visible(page.getByText(/The headline is a retry loop/));
+
     expect(errors).toEqual([]);
     await page.close();
   }, 90_000);

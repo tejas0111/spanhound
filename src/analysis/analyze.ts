@@ -78,6 +78,7 @@ export function summarizeRun(graph: RunGraph): RunSummary {
     cachedInputTokens: graph.usage.cachedInputTokens,
     estimatedSpans: graph.usage.estimatedSpans,
     ...(graph.usage.costUsd !== undefined ? { costUsd: graph.usage.costUsd } : {}),
+    finalAnswer: graph.finalAnswer,
   };
 }
 

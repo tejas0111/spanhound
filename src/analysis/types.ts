@@ -32,6 +32,8 @@ export interface RunSummary {
   cachedInputTokens: number;
   estimatedSpans: number;
   costUsd?: number;
+  /** The agent's last answer, verbatim. */
+  finalAnswer: string;
 }
 
 export interface InvestigatorSummary {

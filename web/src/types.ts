@@ -56,6 +56,7 @@ export interface RunSummary {
   cachedInputTokens: number;
   estimatedSpans: number;
   costUsd?: number;
+  finalAnswer: string;
 }
 
 export interface RunScore {

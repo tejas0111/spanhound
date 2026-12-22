@@ -90,6 +90,11 @@ The part I like most is a custom span, `spanhound.forensics`, which carries the 
 forensics pass as queryable attributes: `spanhound.findings`, `spanhound.detectors`,
 `spanhound.tokens_wasted`, `spanhound.waste_share`.
 
+One more production detail: because Sentry samples at the root, a flat sample rate would drop whole
+agent runs. Spanhound ships a `tracesSampler` that keeps every span with `gen_ai.operation.name` (and
+the routes that serve the agent) at 100%, inherits the parent decision otherwise, and only falls back
+to 20% for unrelated traffic.
+
 ```ts
 await Sentry.startSpan({
   op: "gen_ai.chat",

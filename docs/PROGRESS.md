@@ -46,6 +46,23 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - **Video:** re-rendered with the trace diff visible in the replay scene.
 - **Deploy check:** `scripts/verify-live.ts` against the public URL: no console errors, all same-origin links resolve.
 
+### Iteration 5 · 2026-12-22 (goal-loop cycle 2)
+- **Rules check:** official contest rules page read. Requirements confirmed; new detail recorded in
+  `challenge-brief.md`: judges verify Sentry use from the traces and screenshots in the post, and the
+  entry period ends Dec 27, 11:59 PM PST. No rule change.
+- **Research:** Sentry's agent sampling strategy (`docs.sentry.io/product/agents/sampling`).
+  Implemented `agentTracesSampler`: 100% for `gen_ai` spans and agent routes, inherit/20% otherwise;
+  active with a real DSN, 100% in the local spool. Unit-tested. Notes in
+  `docs/research/cycle2-sentry-surface.md`.
+- **Build:** `RunSummary` now exposes the agent's final answer (unwrapped from the JSON action), and
+  the console shows an "Agent answer" panel for every run, including the investigator's narrative.
+  e2e asserts it.
+- **Verify:** 63 tests pass, typecheck and build clean, public URL re-checked (no console errors, all
+  same-origin links resolve).
+- **Scores:** clarity 8.3 → 8.7, demo impact 8 → 8.5, meaningful use unchanged at 7.3 (blocked).
+- **Top risk:** no Sentry DSN/account, so the post's required Sentry screenshots cannot be captured.
+- **Next target:** submission polish; capture Sentry evidence the moment a DSN exists.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
