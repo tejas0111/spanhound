@@ -198,12 +198,13 @@ conservative instead of tuning it to the demo.
 
 ## Traces and Screenshots
 
-Real captures of the running console:
+Real captures of the running console (served from the live demo):
 
-- Broken run: `docs/assets/screens/console-broken.png`
-- Fixed run: `docs/assets/screens/console-fixed.png`
-- Self-audit: `docs/assets/screens/console-self-audit.png`
-- Landing, docs and 375px layouts: `docs/assets/screens/`
+![Spanhound console: the broken run, with the top finding open and its evidence spans highlighted](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-broken.png)
+
+![Spanhound console: the fixed run replayed, with the span-level trace diff](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-fixed.png)
+
+![Spanhound console: the investigator auditing its own run - 10,527 input tokens, two findings on itself](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-self-audit.png)
 
 **No Sentry dashboard screenshots are included.** This build environment had no Sentry account or
 DSN, so while the span data above is real SDK output, it was captured to a local spool rather than
