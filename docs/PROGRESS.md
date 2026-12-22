@@ -84,6 +84,19 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Eval corpus now 7 runs: 100% precision, 91.7% recall. Suite: 70 tests.
 - **Next target:** keep hardening and polishing; Sentry evidence stays blocked on credentials.
 
+### Iteration 7 · 2026-12-22 (goal-loop cycle 4, second blind panel)
+- Three new blind judges scored the submission: meaningful use **4.7**, clarity **7.0**, originality
+  **8.0**; rank upper-middle / middle / upper-middle. Consensus flaws: no Sentry evidence, authored
+  replay, not publishable as-is (`docs/judge-scorecard.md`).
+- Fixed what did not need credentials: publishing notes moved out of the post into
+  `docs/submission/PUBLISHING.md`; the draft now has zero HTML comments. Embedded screenshots and
+  video links are absolute URLs served by the live site. Added an e2e test that imports an arbitrary
+  trace through the console.
+- Second patient task and calibration from the previous cycle are included in the judged artifact:
+  7 runs, 100% precision, 91.7% recall; 70 tests.
+- **Top open risk:** the Sentry evidence requirement. **Next target:** keep polishing clarity and
+  the demo; the three credential-blocked axes stay at the top of the backlog.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

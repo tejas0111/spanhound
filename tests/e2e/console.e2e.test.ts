@@ -7,8 +7,7 @@
  */
 import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { serve } from "@hono/node-server";
+import { join } from "node:path";import { serve } from "@hono/node-server";
 import { chromium, type Browser, type Locator } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../../src/server.js";
@@ -103,6 +102,18 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     // The investigator run shows the agent's own narrative.
     await page.getByRole("button", { name: /investigator · before/i }).click();
     await visible(page.getByText(/The headline is a retry loop/));
+
+    // Any trace can be imported, not only the bundled demo pair.
+    await page
+      .locator('input[type="file"]')
+      .setInputFiles(join(process.cwd(), "fixtures", "traces", "shelfmate-cheapest-book-buggy.json"));
+    await visible(page.getByText(/Imported trace · analyzed in this session/));
+    const taskLine = await page
+      .locator(".console-main p")
+      .filter({ hasText: "Task:" })
+      .first()
+      .textContent();
+    expect(taskLine).toMatch(/cheapest/i);
 
     expect(errors).toEqual([]);
     await page.close();

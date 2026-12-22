@@ -1,35 +1,38 @@
 # Judge simulation scorecard
 
-Scored as a challenge judge would, reading the post, repo and demo. 1-10 per axis. Fixes were
-applied where possible; environmental blockers are stated, not hidden.
+Latest panel: **three blind subagent judges**, 2026-12-22. They saw only the submission, the repo,
+the live app, the video and the official criteria - never earlier scores or my reasoning.
 
-| Axis | Score | Justification | Fix applied | Remaining |
-| --- | --: | --- | --- | --- |
-| Problem clarity | 9 | The post opens on a concrete failure ("every span green, answer wrong") and the product's job is stated in one sentence. | - | - |
-| Novelty | 9 | Agent-tracing write-ups are the norm in this challenge. The differentiator is the recursive loop: an agent that forensics agent traces, then turns the same detectors on its own investigator run - and shows both in the live console. | Post and README lead with the self-audit; the console has before/after investigator runs with real numbers. | The category (agent observability) is crowded; no single feature is unprecedented. |
-| Technical depth | 9 | Trace parser for three formats, RunGraph reconstruction, 7 pure detectors, traced agent loop, Sentry manual instrumentation, local envelope spool, replay comparison, API + console + CLI. | Added an API-level `spanhound.forensics` span test. | - |
-| Sentry integration quality | 8 | Exact `gen_ai.*` schema, sibling model/tool spans, conversation id, custom span, error context. A judge cannot see Sentry dashboards in the submission, only code and spool output. | Wired the custom span into the real API flow (was only in the library); test asserts its attributes. | **No Sentinel DSN/account in this environment**, so no Sentry dashboard screenshots. Requires user credentials. |
-| Design quality | 9 | Distinct visual system (forensic dossier), custom CSS, responsive to 375px, keyboard nav, reduced motion, empty/loading/error states. | - | Lighthouse not measured in this environment; semantic/contrast reviewed by hand. |
-| Demo impact | 8 | 82s captioned 1080p video plus a live public console. | Video rendered from real console captures; public URL deployed. | The demo model conversation is a labelled authored replay, and Sentry's dashboard cannot be shown. |
-| Code quality | 9 | Strict TypeScript, pure modules, 70 tests including a real-browser e2e, lint and typecheck clean, typed errors. | Detector precision fixes driven by the self-audit. | - |
-| Documentation | 9 | README, 4 ADRs, architecture with 3 Mermaid diagrams, product spec, design system, docs site with API reference and tutorial, honesty section. | README updated with live URL, screenshots, video and self-audit table. | - |
-| Reproducibility | 9 | One-command demo with no key, Docker + compose, CI matrix, lockfile validated with `npm ci --dry-run`, seeded fixtures. Verified in a clean clone: `npm ci` → typecheck → 59/70 tests → production build. | - | Docker image not built here (no Docker daemon in the sandbox). |
+| Criterion | Sentry engineer | Veteran judge | Skeptical user | Mean |
+| --- | --: | --: | --: | --: |
+| Meaningful use of Sentry Agent Tracing | 4 | 5 | 5 | **4.7** |
+| Clarity of traces | 7 | 7 | 7 | **7.0** |
+| Originality and creativity | 8 | 8 | 8 | **8.0** |
+| Rank against competitors | upper-middle | middle | upper-middle | - |
 
-Average: **8.9**. Two axes below 9: Sentry integration quality and demo impact, both limited by the
-same missing credential. They cannot be fixed from inside this environment; the submission draft
-contains exact steps for the user to capture the Sentry evidence before publishing.
+## Shared worst flaws (all three judges)
 
-## What a judge sees in 90 seconds
+1. **No Sentry-delivered traces, no Sentry screenshots.** The code emits real `gen_ai` spans, but
+   nothing reached a Sentry project, so the one hard requirement is unproven.
+2. **The demo agent is an authored replay.** The loop, tools and spans are real; the model turns are
+   not. Latency is therefore not meaningful.
+3. **Not publishable as-is.** `published: false`, a placeholder Code section, and the live/video URLs
+   depend on the sandbox.
 
-1. Title: an agent that autopsies agents, then gets autopsied.
-2. Live console at the URL: a real broken run, 5 ranked findings, span evidence on click.
-3. One click to the fixed run: 3,251 → 1,292 tokens, FAIL → PASS.
-4. The self-audit numbers: 10,527 → 4,452 on the investigator itself.
-5. Honest limits: replay model, no Sentry dashboard screenshots in this environment.
+## What was fixed in response (this cycle)
 
-## Known weaknesses (kept, not hidden)
+- Publishing checklist and the TODO comments moved out of the post into `PUBLISHING.md`; the draft
+  now reads as a finished post with zero HTML comments.
+- Embedded screenshots served from the live site as absolute URLs (they render on dev.to).
+- Video served from the live site and linked absolutely; stale caption and test counts corrected.
+- Added an e2e test for importing an arbitrary trace through the console (not just bundled fixtures).
+- Added a second patient task, a detector calibration harness (100% precision, 91.7% recall over 7
+  labelled runs), a seeded fuzz test (1,500 traces), and a WCAG contrast audit (14/14 AA).
 
-- Sentry dashboard evidence is missing because no Sentry account or DSN was available.
-- The demo model conversation is an authored replay; the loop, tools and spans are real.
-- No public GitHub remote was configured, so the post's Code section is a placeholder.
-- The free inference endpoint available here is rate-limited, so a live model run was not captured.
+## Remaining (credential-blocked)
+
+- Sentry ingestion and dashboard captures: needs a Sentry DSN/account.
+- A live model run: needs an LLM endpoint/key.
+- A public repo URL: `GITHUB_TOKEN` is unset.
+
+These three cannot be closed from inside this environment. `PUBLISHING.md` lists the exact steps.
