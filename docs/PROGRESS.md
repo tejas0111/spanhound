@@ -146,6 +146,17 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   5 views that matter. The post is 2,191 → 2,027 words.
 - **Next target:** continue clarity polish; the Sentry evidence remains blocked.
 
+### Iteration 13 · 2026-12-22 (goal-loop cycle 10, third blind panel)
+- Third blind panel: **4.7 / 7.0 / 7.3**, rank middle on all three (`docs/judge-scorecard.md`).
+  Same three flaws: no Sentry evidence, authored replay, ephemeral hosting / no public repo.
+- Clarity fixes: before/after prose became a table; the speculative Sentry view table was removed
+  (the capture checklist lives in `PUBLISHING.md`). The post is 1,900 words, down from 2,191.
+- Research: Sentry model-cost semantics saved with the source.
+- **Strategy note:** blind scores have been flat for three panels because the ceiling is Sentry
+  evidence, not prose. Changing strategy: cut speculative material instead of adding more, keep the
+  template structure, lead each section with verifiable evidence. Logged in the scorecard.
+- **Next target:** the remaining gap needs a Sentry DSN/account, an LLM endpoint and a public repo.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
