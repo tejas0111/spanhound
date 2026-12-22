@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json",
     "lint": "oxlint src tests web/src",
     "demo": "tsx src/cli.ts demo",
+    "sentry:demo": "tsx scripts/sentry-demo.ts",
     "analyze": "tsx src/cli.ts analyze",
     "replay": "tsx src/cli.ts replay"
   },
