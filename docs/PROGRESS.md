@@ -253,6 +253,14 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Suite is 75 tests, all passing.
 - **Next target:** unchanged - cloud Sentry evidence needs a DSN and dashboard access.
 
+### Iteration 23 · 2026-12-22 (goal-loop cycle 20)
+- Full verification after the cost refactor: 75/75 tests, 22/22 contrast pairs, 20/20 links, live
+  site clean, 375px clean.
+- Demo polish: the hero trace card now shows the run's top finding (severity, detector and title)
+  under the waterfall, so the landing page states what the product found instead of only showing a
+  trace. Verified in the rendered DOM and covered by the existing e2e.
+- **Next target:** unchanged - cloud Sentry evidence needs a DSN and dashboard access.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
