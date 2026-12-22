@@ -22,6 +22,15 @@ already Sentry-shaped, so no code change is needed - `initTelemetry` switches tr
 
 Never print the token. The repository is already a clean git history.
 
+Recommended repository settings once published:
+
+- **Topics:** `sentry`, `agent-tracing`, `ai-agents`, `llm-observability`, `opentelemetry`,
+  `typescript`, `hono`, `react`, `vite`, `observability`, `developer-tools`, `tracing`.
+- **Description:** "Trace forensics for AI agents: rank what went wrong in an agent run, with span-level evidence, and prove the fix by replay."
+- **Website:** the live console URL (while it runs).
+- Enable Issues; the issue and PR templates are already in `.github/`.
+- The default branch is `master`; CI triggers on both `main` and `master`.
+
 ## Live model
 
 | Variable | Unlocks | Commands |
