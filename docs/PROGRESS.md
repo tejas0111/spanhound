@@ -30,6 +30,21 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - The demo now reports **6** findings: the third `lookup_order` error really was ignored. All docs,
   screenshots and the video were regenerated with the corrected numbers.
 
+### Iteration 4 · 2026-12-22 (goal-loop cycle)
+- **Rules check:** challenge page re-fetched. No change: same dates (Dec 9-27), same three judging
+  criteria, same prizes, same requirements. `docs/challenge-brief.md` unchanged.
+- **Research:** Sentry's AI Agents surface mapped in `docs/research/cycle2-sentry-surface.md`
+  (Explore → Agents: Conversations, Traces, LLM Calls; dashboards; model costs; data privacy) and
+  cross-referenced with Spanhound's instrumentation.
+- **Build:** span-level trace diff (`src/analysis/diff.ts`) computed from the two analysis reports,
+  included in the API comparison and rendered in the console when the fixed run is selected. Unit
+  test plus an e2e assertion. Suite is now 59 tests.
+- **Judge simulation** (3 personas) in `docs/judge-simulation-cycle2.md`: meaningful use **7.3**
+  (blocked on Sentry credentials), clarity **8.3**, originality **8.7**, code/docs/repro **9.0**.
+- **Post refinements:** added a "how to read this trace" span-tree walkthrough (root → tool children
+  → which finding came from which span) and a one-line per-release framing.
+- **Video:** re-rendered with the trace diff visible in the replay scene.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

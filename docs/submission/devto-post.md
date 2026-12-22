@@ -38,7 +38,9 @@ Then it replays the same task with the fix applied and diffs the two traces.
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
-  site, 58 tests including a real-browser end-to-end test, Docker, and CI.
+  site, 59 tests including a real-browser end-to-end test, Docker, and CI.
+- **Why twice:** it runs per release and per incident. The trace shape and the detectors are the
+  same every time, so a regression is a new finding with a span attached, not a vibe in a dashboard.
 
 ## Demo
 
@@ -112,6 +114,23 @@ await Sentry.startSpan({
 ```
 
 ## What the Traces Showed
+
+How I read the run, in Sentry's AI Spans view:
+
+```text
+invoke_agent Shelfmate                    12 spans · 13 ms · 3,251 in / 120 out
+├── chat authored-replay ×6                3,251 input tokens, 120 output
+└── execute_tool ×5
+    ├── lookup_order  error  TypeError     ×3  (identical arguments)
+    ├── get_order_history  ok              1,200 chars, silently cut
+    └── check_policy  ok                   { matches: [] }
+```
+
+Start at the root, then read the tool children in order. The first error that is not
+retried-with-a-change is where the model stopped learning; the first `ok` with an empty payload is
+where it started guessing. Finding 01 (`ignored_tool_error`) comes from the last `lookup_order`
+error; finding 03 (`silent_empty_result`) comes from `check_policy`. That is the whole method: a
+finding is only a claim about spans you can open.
 
 ### 1. How the agent performs (latency, tokens, cost)
 
