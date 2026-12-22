@@ -30,3 +30,16 @@ decision (or 0.2) otherwise.
 Spanhound implements this as `agentTracesSampler` in `src/telemetry/sentry.ts`: the sampler is used
 when a real DSN is configured, while the local spool keeps 100% so demo fixtures stay complete. It is
 unit-tested as pure logic. This is a concrete, citable Sentry integration detail for the post.
+
+## Model costs (cycle 3 addendum)
+
+Source: <https://docs.sentry.io/product/agents/costs/> (fetched 2026-12-22).
+
+- Sentry prices tokens by looking the model name up in models.dev / OpenRouter. Unknown models cost
+  zero.
+- The formula uses input, cached input, cache-write, output and reasoning tokens. Spanhound already
+  records input/output totals and cache-read tokens when the provider reports them.
+- Custom costs can be sent with `gen_ai.cost.total_tokens`.
+- Consequence for the write-up: the replay model is unknown to the pricing database, so Sentry would
+  estimate $0 - which is why the submission claims no dollar figure rather than inventing one. With a
+  real model string the same spans would price automatically.
