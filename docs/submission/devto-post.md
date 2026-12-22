@@ -39,7 +39,7 @@ Then it replays the same task with the fix applied and diffs the two traces.
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
-  site, 63 tests including a real-browser end-to-end test, Docker, and CI.
+  site, 64 tests including a real-browser end-to-end test, Docker, and CI.
 - **Why twice:** it runs per release and per incident. The trace shape and the detectors are the
   same every time, so a regression is a new finding with a span attached, not a vibe in a dashboard.
 
@@ -253,7 +253,7 @@ npm ci
 npm run demo             # ranked findings, evidence and fixes for the demo run
 npm run replay           # before/after verdict
 npm run eval:detectors   # detector calibration on the labelled corpus
-npm test                 # 63 tests, including a real-browser e2e
+npm test                 # 64 tests, including a real-browser e2e
 npm run build && npm start   # the console on http://localhost:3000
 ```
 
