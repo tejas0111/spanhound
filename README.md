@@ -179,7 +179,7 @@ This is a real excerpt from [`src/telemetry/spans.ts`](src/telemetry/spans.ts) -
 
 After the model responds, the same span records `gen_ai.response.model`, `gen_ai.output.messages`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, cached input tokens, finish reasons and the response ID. Tool spans record their arguments and result (or error) the same way.
 
-With `SENTRY_DSN` set, these spans and error events go to Sentry. Without a DSN, `initTelemetry` still initializes the real SDK, using a placeholder DSN plus a file transport that writes the exact same envelopes to `spool/<runId>.json`. The instrumentation path is identical in both modes; only the transport changes. See [`src/telemetry/sentry.ts`](src/telemetry/sentry.ts) and [ADR 0004](docs/adr/0004-local-spool-without-dsn.md).
+With `SENTRY_DSN` set, these spans and error events go to Sentry. `npm run sentry:local` streams them into Sentry's local dev server (the Sentry CLI's Local sidecar) for inspection without an account. Without a DSN, `initTelemetry` still initializes the real SDK, using a placeholder DSN plus a file transport that writes the exact same envelopes to `spool/<runId>.json`. The instrumentation path is identical in both modes; only the transport changes. See [`src/telemetry/sentry.ts`](src/telemetry/sentry.ts) and [ADR 0004](docs/adr/0004-local-spool-without-dsn.md).
 
 ## Screenshots
 

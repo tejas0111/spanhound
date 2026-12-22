@@ -224,6 +224,17 @@ Real captures of the running console (served from the live demo):
 
 ![Spanhound console: the investigator auditing its own run - 10,527 input tokens, two findings on itself](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-self-audit.png)
 
+Sentry's local dev server also ingested the run during development. From `npm run sentry:local`
+(the Sentry CLI's Local sidecar, formerly Spotlight - not the cloud dashboard):
+
+```text
+[TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [11 spans, 3 failed] [trace:309fa373]
+[TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [5 spans] [trace:309fa373]
+```
+
+The first line is the broken run (11 spans, 3 failed tool calls), the second the fixed one (5 spans,
+no failures).
+
 **No Sentry dashboard screenshots are included.** This build environment had no Sentry account or
 DSN, so while the span data above is real SDK output, it was captured to a local spool rather than
 sent to a Sentry project. I would rather show that than fabricate a dashboard.
