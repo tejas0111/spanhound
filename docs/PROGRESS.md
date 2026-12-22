@@ -322,6 +322,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   dashboard access; a model endpoint and `GITHUB_TOKEN` would close the other two flaws.
 - **Next target:** blocked on those credentials (documented in `docs/CREDENTIALS-PLAN.md`).
 
+### Iteration 31 · 2026-12-22 (goal-loop cycle 28)
+- **GitHub repository published:** https://github.com/tejas0111/spanhound - public, description and 12
+  topics set, `master` pushed and verified (`origin/master` = local HEAD).
+- Durable asset hosting: the submission's video, poster and screenshots now use
+  `raw.githubusercontent.com` URLs instead of the sandbox URL (the README uses repo-relative links).
+  Verified: repo 200, video `200 application/octet-stream`, screenshots `200 image/png`.
+- This closes the judges' "no public code" and "ephemeral delivery" flaws. Remaining: Sentry cloud
+  evidence and a live-model run.
+- **Next target:** Sentry capture when a DSN with dashboard access exists.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

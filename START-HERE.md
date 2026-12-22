@@ -5,7 +5,7 @@ Spanhound - trace forensics for AI agents. A submission for the
 
 ## Watch it
 
-[![Spanhound demo](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/poster.jpg)](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4)
+[![Spanhound demo](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/poster.jpg)](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo.mp4)
 
 84-second demo · 54-second cut in `video/out/`.
 

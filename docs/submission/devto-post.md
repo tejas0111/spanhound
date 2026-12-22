@@ -38,8 +38,8 @@ Then it replays the same task with the fix applied and diffs the two traces.
 
 - **Live console and docs:** https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (served while the
   sandbox runs).
-- **Video:** [![Spanhound demo](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/poster.jpg)](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4)
-  ([84-second walkthrough](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4), [54-second cut](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo-60s.mp4))
+- **Video:** [![Spanhound demo](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/poster.jpg)](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo.mp4)
+  ([84-second walkthrough](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo.mp4), [54-second cut](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo-60s.mp4))
 
 ## Code
 
@@ -250,11 +250,11 @@ conservative instead of tuning it to the demo.
 
 Real captures of the running console (served from the live demo):
 
-![Spanhound console: the broken run, with the top finding open and its evidence spans highlighted](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-broken.png)
+![Spanhound console: the broken run, with the top finding open and its evidence spans highlighted](https://raw.githubusercontent.com/tejas0111/spanhound/master/docs/assets/screens/console-broken.png)
 
-![Spanhound console: the fixed run replayed, with the span-level trace diff](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-fixed.png)
+![Spanhound console: the fixed run replayed, with the span-level trace diff](https://raw.githubusercontent.com/tejas0111/spanhound/master/docs/assets/screens/console-fixed.png)
 
-![Spanhound console: the investigator auditing its own run - 10,527 input tokens, two findings on itself](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-self-audit.png)
+![Spanhound console: the investigator auditing its own run - 10,527 input tokens, two findings on itself](https://raw.githubusercontent.com/tejas0111/spanhound/master/docs/assets/screens/console-self-audit.png)
 
 **No Sentry dashboard screenshots are included.** This build environment had no Sentry account or
 DSN, so while the span data above is real SDK output, it was captured to a local spool rather than
