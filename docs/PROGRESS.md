@@ -189,6 +189,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Housekeeping: the sandbox's `/opt` dependency tree was damaged again; reinstalled from the lockfile.
 - **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
 
+### Iteration 17 · 2026-12-22 (goal-loop cycle 14)
+- Repo-wide Markdown link check added (`scripts/check-links.ts`): 20/20 relative links resolve across
+  31 files.
+- Reviewed `.github/workflows/ci.yml`, `Dockerfile` and `docker-compose.yml`. Found and fixed one real
+  CI bug: the workflow only triggered on `main`, while this repository's branch is `master`, so a push
+  would never have run CI. It now triggers on both. Also added the link and contrast checks to the
+  lint job. The Dockerfile's multi-stage build and the compose healthcheck were correct as written
+  (the image itself still cannot be built here: no Docker daemon).
+- **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
