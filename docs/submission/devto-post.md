@@ -54,9 +54,8 @@ token usage set after. Every tool execution is a `gen_ai.execute_tool` span with
 result. I call `Sentry.setConversationId()` so all turns of a run group in the Conversations view,
 and I capture errors with the run id and patient attached as context.
 
-Sentry's local dev server (the Sentry CLI's Local sidecar, formerly Spotlight - not the cloud
-dashboard) ingested the demo during development via `npm run sentry:local`. Its summary of the two
-runs:
+Sentry's local dev server (the Sentry CLI's Local sidecar, not the cloud dashboard) ingested the
+demo during development via `npm run sentry:local`:
 
 ```text
 [TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [11 spans, 3 failed]
@@ -64,7 +63,7 @@ runs:
 ```
 
 Eleven child spans and three failures for the broken run; five spans and no failures after the fix.
-(Trace ids omitted.) That is the tree the rest of this post reads.
+(Trace ids omitted.)
 
 Here is a real tool span from the local spool (trimmed), with the attributes Sentry reads:
 
@@ -274,19 +273,6 @@ sent to a Sentry project. I would rather show that than fabricate a dashboard.
 - **Conversations:** `Sentry.setConversationId(runId)` runs before any AI call, so every span in a
   run shares one `gen_ai.conversation.id` and Sentry can replay the whole chat instead of showing
   scattered spans. The first user message becomes the conversation title.
-
-## Reproduce it
-
-```bash
-npm ci
-npm run demo             # ranked findings, evidence and fixes for the demo run
-npm run replay           # before/after verdict
-npm run eval:detectors   # detector calibration on the labelled corpus
-npm test                 # 77 tests, including a real-browser e2e
-npm run build && npm start   # the console on http://localhost:3000
-```
-
-With a Sentry DSN: `SENTRY_DSN=https://... npm run sentry:demo` sends the same spans to your project.
 
 ## Limits
 
