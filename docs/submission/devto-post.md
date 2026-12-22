@@ -230,12 +230,16 @@ sent to a Sentry project. I would rather show that than fabricate a dashboard.
 
 ## Bonus
 
-- **Broken tool calls:** three `lookup_order` calls failed with a schema/implementation mismatch and
-  the model kept going as if they had succeeded.
-- **Wasted tokens:** 27% of the Shelfmate run and ~40% of the investigator run were re-sent
-  payloads. The investigator fix cut its input tokens by 58%.
-- **Conversations:** every run sets a conversation id, so the chat transcript groups under one
-  conversation instead of scattered spans.
+- **Broken tool calls:** three `lookup_order` spans (`ad073903da5268cc`, `aba08b3a7bef0c87`,
+  `a893a5c8f2ded59a`) failed with the same `TypeError`, and the following model turns neither quoted
+  the error nor changed the arguments. The errors were real, the retries were not informed.
+- **Wasted tokens:** 27% of the Shelfmate run's input tokens were one 1,200-character order-history
+  payload re-sent on every later turn. In the investigator, a 1,057-token detector payload was
+  re-sent three times (~40% of that run). Capping observations in the history cut the investigator's
+  input tokens by 58% (10,527 → 4,452).
+- **Conversations:** `Sentry.setConversationId(runId)` runs before any AI call, so every span in a
+  run shares one `gen_ai.conversation.id` and Sentry can replay the whole chat instead of showing
+  scattered spans. The first user message becomes the conversation title.
 
 ## Reproduce it
 
