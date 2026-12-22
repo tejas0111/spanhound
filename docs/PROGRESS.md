@@ -80,7 +80,9 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Re-verified after the final render: video h264 1920x1080 / 81.7s, served at `/demo/spanhound-demo.mp4` (200 video/mp4); live site has no console errors and no dead same-origin links.
 - Added a seeded property/fuzz test (`tests/trace/fuzz.test.ts`): 1,500 random traces across 5 seeds must never throw and must keep ordering, dedupe, finite non-negative usage and evidence-span invariants. Suite: 64 tests.
 - Accessibility pass: a WCAG contrast checker over the real palette (14 pairs, AA), a skip link, and a polite live region for console finding selection. The checker found the signal red at 4.38:1; darkened to #bd3820 (4.79:1). Suite: 68 tests.
-- **Next target:** keep hardening edge cases and polish the write-up; Sentry evidence stays blocked on credentials.
+- Second patient task shipped: the cheapest-book scenario has its own recorded conversation, frozen trace pair, demo-bundle entry and console runs. Found and fixed a spool bug along the way (a reused run id appended to the previous spool file, duplicating spans); `initTelemetry` now truncates the run's spool, with a regression test.
+- Eval corpus now 7 runs: 100% precision, 91.7% recall. Suite: 70 tests.
+- **Next target:** keep hardening and polishing; Sentry evidence stays blocked on credentials.
 
 ## Done
 

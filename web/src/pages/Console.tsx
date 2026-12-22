@@ -172,6 +172,12 @@ export function Console() {
             entryFromReport(bundle.selfAudit.after, true, "self", "investigator · after", "self-after"),
           );
         }
+        for (const extra of bundle.extraTasks ?? []) {
+          entries.push(
+            entryFromReport(extra.buggy, extra.comparison.before.taskSuccess, "broken", `${extra.label} · broken`, `${extra.id}-buggy`),
+            entryFromReport(extra.fixed, extra.comparison.after.taskSuccess, "fixed", `${extra.label} · fixed`, `${extra.id}-fixed`),
+          );
+        }
         setRuns(entries);
         setSelectedKey((current) => current ?? "buggy");
       })

@@ -250,7 +250,7 @@ Every finding carries `evidence[]` entries of `{ spanId, kind, quote, metric? }`
 
 **Calibration:** `npm run eval:detectors` scores the detectors against a labelled corpus
 (`fixtures/eval/corpus.json`) whose labels come from the planted conditions in each run, not from
-detector output. Current result: **100% precision, 88.9% recall over 5 runs**; the single miss is
+detector output. Current result: **100% precision, 91.7% recall over 7 runs**; the single miss is
 `truncated_context`, which only fires when the model visibly complains about missing data. See
 [`docs/detector-eval.md`](docs/detector-eval.md).
 

@@ -39,6 +39,20 @@
       "note": "Observation budget and compact tool output applied."
     },
     {
+      "id": "cheapest-buggy",
+      "trace": "fixtures/traces/shelfmate-cheapest-book-buggy.json",
+      "patient": "Shelfmate",
+      "expected": ["silent_empty_result", "context_bloat", "duplicate_tool_call"],
+      "note": "A broad listing searched twice, an empty search answered anyway, and one payload re-sent."
+    },
+    {
+      "id": "cheapest-fixed",
+      "trace": "fixtures/traces/shelfmate-cheapest-book-fixed.json",
+      "patient": "Shelfmate",
+      "expected": [],
+      "note": "Compact memoized results and no repeated search."
+    },
+    {
       "id": "tool-only",
       "trace": "fixtures/eval/tool-only.json",
       "patient": "Minimal",

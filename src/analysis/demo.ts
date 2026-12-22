@@ -20,12 +20,23 @@ export function loadTraceGraph(
   return buildRunGraph(parsed.value, options);
 }
 
+export interface DemoTaskRuns {
+  id: string;
+  label: string;
+  task: string;
+  buggy: AnalysisReport;
+  fixed: AnalysisReport;
+  comparison: ComparisonReport;
+}
+
 export interface DemoBundle {
   buggy: AnalysisReport;
   fixed: AnalysisReport;
   comparison: ComparisonReport;
   /** Spanhound's investigator run, before and after its own fixes. */
   selfAudit?: { before: AnalysisReport; after: AnalysisReport };
+  /** Additional patient tasks (each with a broken and a fixed run). */
+  extraTasks?: DemoTaskRuns[];
 }
 
 /** Loads the two frozen demo runs and assembles the before/after story. */
@@ -59,10 +70,44 @@ export function buildDemoBundle(): DemoBundle {
           after: analyzeGraph(loadTraceGraph(selfAfter, { id: "investigator-after" }), { generatedAt }),
         }
       : undefined;
+
+  const extraTasks = DEMO_TASKS.filter((t) => t.id !== "damaged-return").flatMap((extra) => {
+    const buggyPath = join(base, `shelfmate-${extra.id}-buggy.json`);
+    const fixedPath = join(base, `shelfmate-${extra.id}-fixed.json`);
+    if (!existsSync(buggyPath) || !existsSync(fixedPath)) return [];
+    const buggyGraph = loadTraceGraph(buggyPath, {
+      id: `shelfmate-${extra.id}-buggy`,
+      patient: "Shelfmate",
+      task: extra.prompt,
+    });
+    const fixedGraph = loadTraceGraph(fixedPath, {
+      id: `shelfmate-${extra.id}-fixed`,
+      patient: "Shelfmate",
+      task: extra.prompt,
+    });
+    const broken = analyzeGraph(buggyGraph, { generatedAt });
+    const repaired = analyzeGraph(fixedGraph, { generatedAt });
+    const taskComparison = compareReports(broken, repaired, {
+      before: extra.success(buggyGraph.finalAnswer),
+      after: extra.success(fixedGraph.finalAnswer),
+    });
+    return [
+      {
+        id: extra.id,
+        label: extra.id.replace(/-/g, " "),
+        task: extra.prompt,
+        buggy: { ...broken, comparison: taskComparison },
+        fixed: { ...repaired, comparison: taskComparison },
+        comparison: taskComparison,
+      },
+    ];
+  });
+
   return {
     buggy: { ...buggy, comparison },
     fixed: { ...fixed, comparison },
     comparison,
     ...(selfAudit ? { selfAudit } : {}),
+    ...(extraTasks.length > 0 ? { extraTasks } : {}),
   };
 }

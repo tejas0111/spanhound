@@ -136,4 +136,19 @@ describe("Sentry telemetry", () => {
     const second = JSON.parse(readFileSync(join(dir, "run-4.json"), "utf8")) as { items: unknown[] };
     expect(second.items.length).toBeGreaterThan(first.items.length);
   }, 20_000);
+
+  it("starts a fresh spool for a new run that reuses an old run id", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "spanhound-"));
+    handle = initTelemetry({ spoolDir: dir, runId: "same-id", agentName: "Spanhound" });
+    await withToolSpan({ name: "one", agentName: "Spanhound", args: {} }, async () => ({ ok: 1 }));
+    await handle.flush();
+    const first = JSON.parse(readFileSync(join(dir, "same-id.json"), "utf8")) as { items: unknown[] };
+    await handle.shutdown();
+
+    handle = initTelemetry({ spoolDir: dir, runId: "same-id", agentName: "Spanhound" });
+    await withToolSpan({ name: "two", agentName: "Spanhound", args: {} }, async () => ({ ok: 2 }));
+    await handle.flush();
+    const second = JSON.parse(readFileSync(join(dir, "same-id.json"), "utf8")) as { items: unknown[] };
+    expect(second.items).toHaveLength(first.items.length);
+  }, 20_000);
 });

@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as Sentry from "@sentry/node";
 
@@ -111,6 +111,13 @@ export function initTelemetry(options: TelemetryOptions): TelemetryHandle {
   };
 
   if (handle.mode === "off") return handle;
+
+  // A run id identifies one run: start its spool file fresh. Within a process,
+  // later flushes append to it.
+  if (handle.mode === "spool") {
+    mkdirSync(options.spoolDir, { recursive: true });
+    rmSync(join(options.spoolDir, `${options.runId}.json`), { force: true });
+  }
 
   Sentry.init({
     dsn: options.dsn ?? SPOOL_DSN,

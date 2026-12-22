@@ -9,18 +9,20 @@ Labels come from the planted conditions in each run, not from detector output.
 | patient-fixed | 0 | 0 | none | none |
 | investigator-before | 2 | 2 | none | none |
 | investigator-after | 0 | 0 | none | none |
+| cheapest-buggy | 3 | 3 | none | none |
+| cheapest-fixed | 0 | 0 | none | none |
 | tool-only | 0 | 0 | none | none |
 
-**Aggregate:** 8 true positives, 0 false positives, 1 missed · **precision 100.0%** · **recall 88.9%**.
+**Aggregate:** 11 true positives, 0 false positives, 1 missed · **precision 100.0%** · **recall 91.7%**.
 
 ## Per detector
 
 | Detector | In corpus | TP | FP | FN |
 | --- | --: | --: | --: | --: |
-| `duplicate_tool_call` | 2 | 2 | 0 | 0 |
+| `duplicate_tool_call` | 3 | 3 | 0 | 0 |
 | `ignored_tool_error` | 1 | 1 | 0 | 0 |
-| `silent_empty_result` | 1 | 1 | 0 | 0 |
-| `context_bloat` | 2 | 2 | 0 | 0 |
+| `silent_empty_result` | 2 | 2 | 0 | 0 |
+| `context_bloat` | 3 | 3 | 0 | 0 |
 | `retry_storm` | 1 | 1 | 0 | 0 |
 | `ungrounded_claim` | 1 | 1 | 0 | 0 |
 | `truncated_context` | 1 | 0 | 0 | 1 |

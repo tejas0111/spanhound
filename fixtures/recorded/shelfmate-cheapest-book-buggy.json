@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "authored-replay",
+  "recordedAt": "2026-12-22T12:00:00.000Z",
+  "source": "authored",
+  "note": "Deterministic demo transcript for the cheapest-book task, written by hand. Token usage is recounted from the exact strings at replay time.",
+  "turns": [
+    {
+      "response": {
+        "text": "{\"action\":\"search_books\",\"args\":{\"query\":\"book\",\"limit\":8}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"search_books\",\"args\":{\"query\":\"\",\"limit\":8}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"search_books\",\"args\":{\"query\":\"\",\"limit\":8}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"search_books\",\"args\":{\"query\":\"cheapest\",\"limit\":5}}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    },
+    {
+      "response": {
+        "text": "{\"action\":\"final\",\"answer\":\"The cheapest book in the catalogue is Project Hail Mary at $18.\"}",
+        "toolCalls": [],
+        "usage": { "inputTokens": 0, "outputTokens": 0 },
+        "model": "authored-replay"
+      }
+    }
+  ]
+}

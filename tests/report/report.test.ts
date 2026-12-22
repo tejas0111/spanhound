@@ -37,6 +37,17 @@ describe("demo bundle", () => {
     expect(lookup?.after).toBeLessThan(lookup?.before ?? 0);
     expect(diff.toolErrors.after).toBe(0);
   });
+
+  it("carries a second patient task with the same before/after shape", () => {
+    expect(bundle.extraTasks).toHaveLength(1);
+    const cheapest = bundle.extraTasks![0]!;
+    expect(cheapest.id).toBe("cheapest-book");
+    expect(cheapest.buggy.findings.length).toBeGreaterThan(0);
+    expect(cheapest.fixed.findings).toHaveLength(0);
+    expect(cheapest.comparison.before.taskSuccess).toBe(false);
+    expect(cheapest.comparison.after.taskSuccess).toBe(true);
+    expect(cheapest.comparison.deltas.inputTokens).toBeLessThan(0);
+  });
 });
 
 describe("markdown report", () => {

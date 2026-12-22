@@ -116,11 +116,21 @@ export interface AnalysisReport {
   comparison?: ComparisonReport;
 }
 
+export interface DemoTaskRuns {
+  id: string;
+  label: string;
+  task: string;
+  buggy: AnalysisReport;
+  fixed: AnalysisReport;
+  comparison: ComparisonReport;
+}
+
 export interface DemoBundle {
   buggy: AnalysisReport;
   fixed: AnalysisReport;
   comparison: ComparisonReport;
   selfAudit?: { before: AnalysisReport; after: AnalysisReport };
+  extraTasks?: DemoTaskRuns[];
 }
 
 export interface RunEntry {
