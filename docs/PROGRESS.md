@@ -108,6 +108,14 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Scores unchanged: blind panel 4.7 / 7.0 / 8.0. **Next target:** verify the new render, then keep
   tightening clarity and demo quality.
 
+### Iteration 9 · 2026-12-22 (goal-loop cycle 6)
+- Re-captured every still against the current console and re-rendered the **master** video:
+  verified h264 1920x1080 + AAC, 81.7s, SRT regenerated. Committed.
+- The **54s social cut** render failed at the final concat with ENOSPC - the third disk-caused
+  failure on this shared box (other sessions keep filling `/data`). Removed the partial output; the
+  previous 54s cut remains on disk and is stale. Documented rather than deleting anyone else's data.
+- **Next target:** retry the cut when space frees; keep polishing clarity on the non-credential axes.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
