@@ -11,7 +11,9 @@ contained the reason: a tool call that failed three times with identical argumen
 nothing and got answered anyway.
 
 So I built **Spanhound**, an agent that reads one agent run and tells you what actually went wrong,
-with the span IDs to prove it. Then I pointed the same forensic loop at Spanhound itself. What came
+with the span IDs to prove it. Then I pointed the same forensic loop at Spanhound itself. (The investigator
+chooses what to inspect and explains it; the detectors produce the findings, so the model cannot invent
+one.) What came
 back was less flattering: 10,527 input tokens, a detector pass run twice, and a false positive in my
 own grounding check.
 

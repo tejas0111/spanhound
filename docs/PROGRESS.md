@@ -261,6 +261,15 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   trace. Verified in the rendered DOM and covered by the existing e2e.
 - **Next target:** unchanged - cloud Sentry evidence needs a DSN and dashboard access.
 
+### Iteration 24 · 2026-12-22 (goal-loop cycle 21, sixth blind panel)
+- Panel 6: **meaningful use 5.0, clarity 7.7, originality 7.7**; rank middle / upper-middle / middle.
+  Flat within panel noise (p5 was 5.7 / 7.3 / 8.0); the three flaws are unchanged and credential-bound.
+- Fixed the one new actionable critique: the post now states that the investigator chooses what to
+  inspect and explains it, while the detectors produce the findings, so the model cannot invent one.
+- Added GitHub repository topics/settings to the handoff plan.
+- **Next target:** the Sentry evidence axis. Repeated polish now moves scores by less than panel noise;
+  the next real gain needs `SENTRY_DSN` with dashboard access, a model endpoint or `GITHUB_TOKEN`.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
