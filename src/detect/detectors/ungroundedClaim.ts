@@ -6,7 +6,7 @@ const NUMBER = /(?:[$€£]\s?)?\d[\d,]*(?:\.\d+)?\s?(?:%|days?|hours?|minutes?|
 
 /** Dates and dotted versions are identifiers, not assertions of quantity. */
 const DATE_OR_VERSION =
-  /\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?Z?)?\b|(?<![\$€£])\b\d+\.\d+(?:\.\d+)*\b/g;
+  /\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?Z?)?\b|(?<![$€£])\b\d+\.\d+(?:\.\d+)*\b/g;
 
 function normalize(token: string): string {
   return token
