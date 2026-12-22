@@ -10,7 +10,7 @@ documentation and reproducibility. Each persona gives their single biggest objec
 | Meaningful use of Agent Tracing | 8 | Exact `gen_ai.*` schema: `invoke_agent` root, sibling `chat`/`execute_tool`, messages, token usage, conversation id, a custom `spanhound.forensics` span and error context. The investigator traces itself. |
 | Clarity of traces | 8 | A real span JSON with IDs, and every finding cites spans. But the post explains findings more than the span tree. |
 | Originality | 9 | An agent that forensics traces and audits itself. |
-| Code quality | 9 | Strict TS, pure modules, 64 tests, e2e in a real browser. |
+| Code quality | 9 | Strict TS, pure modules, 70 tests, e2e in a real browser. |
 | Documentation | 9 | README, ADRs, architecture diagrams, docs site. |
 | Reproducibility | 9 | Clean clone: install, typecheck, tests, build. |
 
