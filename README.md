@@ -27,7 +27,7 @@ Dashboards show latency and cost. They do not show causality. Spanhound reads th
 Requires Node.js 22+ and npm. No API key and no Sentry account are needed for the demo: it replays recorded conversations and captures spans to a local spool.
 
 ```bash
-git clone <repo-url> spanhound
+git clone https://github.com/tejas0111/spanhound.git spanhound
 cd spanhound
 npm ci
 npm run demo

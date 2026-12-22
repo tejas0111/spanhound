@@ -9,6 +9,8 @@ Spanhound - trace forensics for AI agents. A submission for the
 
 84-second demo · 54-second cut in `video/out/`.
 
+Repository: https://github.com/tejas0111/spanhound
+
 ## What is done
 
 - Working product: trace parser (Sentry / OTel / JSON), 7 pure detectors with span-level evidence,

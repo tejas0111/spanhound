@@ -43,8 +43,7 @@ Then it replays the same task with the fix applied and diffs the two traces.
 
 ## Code
 
-The repository is included with the submission. No public remote was configured in the build
-environment. 
+The code is at https://github.com/tejas0111/spanhound. 
 ## How I Traced My Agent with Sentry
 
 I used `@sentry/node` 11 and instrumented the agent manually, following Sentry's Node.js agent
