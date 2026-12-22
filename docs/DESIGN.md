@@ -18,7 +18,7 @@ template.
 | `--ink` | `#15140F` | text, rules |
 | `--ink-60` | `#555246` | secondary text |
 | `--rule` | `#CFC7B4` | hairlines |
-| `--signal` | `#C63D24` | one accent: stamps, evidence pins, focus |
+| `--signal` | `#BD3820` | one accent: stamps, evidence pins, focus |
 | `--signal-soft` | `#F0D9D2` | tint for error rows |
 | `--moss` | `#2E4A3B` | success, secondary accent |
 | `--amber` | `#D9A441` | warnings |
@@ -28,7 +28,7 @@ template.
 | `--console-rule` | `#35322A` | console hairlines |
 
 Contrast: `--ink` on `--paper` is 15.8:1; `--ink-60` on `--paper` is 5.9:1; `--console-ink` on
-`--console` is 13.4:1; `--signal` on `--paper` is 5.1:1. Body text never sits on `--signal`.
+`--console` is 13.4:1; `--signal` on `--paper` is 4.79:1. Body text never sits on `--signal`.
 
 ## Type
 

@@ -63,6 +63,10 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
 
     await page.goto(`${url}/app`, { waitUntil: "domcontentloaded" });
 
+    // Keyboard users can skip straight to the content.
+    await page.keyboard.press("Tab");
+    await visible(page.getByRole("link", { name: "Skip to content" }));
+
     // The demo bundle loads and the broken run is selected.
     await visible(page.locator(".side-finding-head"));
     const metrics = await page.locator(".metric-value").allTextContents();

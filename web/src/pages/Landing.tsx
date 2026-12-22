@@ -55,7 +55,7 @@ export function Landing() {
   const top = buggy?.findings[0];
 
   return (
-    <main>
+    <main id="main">
       <div className="wrap hero">
         <div className="hero-copy">
           <p className="eyebrow">Trace forensics for AI agents</p>

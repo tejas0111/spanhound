@@ -7,6 +7,9 @@ import { Landing } from "./pages/Landing";
 export function App() {
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Nav />
       <Routes>
         <Route path="/" element={<Landing />} />

@@ -8,7 +8,7 @@
   --ink-60: #555246;
   --ink-40: #7c7768;
   --rule: #cfc7b4;
-  --signal: #c63d24;
+  --signal: #bd3820;
   --signal-soft: #f0d9d2;
   --moss: #2e4a3b;
   --amber: #d9a441;
@@ -1679,6 +1679,24 @@ kbd {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 8px;
+  top: -80px;
+  z-index: 2000;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-decoration: none;
+  transition: top 120ms var(--ease);
+}
+
+.skip-link:focus {
+  top: 8px;
 }
 
 /* ---------- responsive ---------- */

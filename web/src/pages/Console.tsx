@@ -245,6 +245,11 @@ export function Console() {
 
   return (
     <div className="console-page">
+      <div className="sr-only" aria-live="polite">
+        {activeFinding
+          ? `Finding ${activeFinding.title}. Its evidence spans are highlighted in the waterfall.`
+          : ""}
+      </div>
       <div className="console-bar">
         <span style={{ color: "var(--console-ink)" }}>Spanhound console</span>
         <span className="spacer" />
@@ -330,7 +335,7 @@ export function Console() {
           ))}
         </div>
 
-        <main className={`console-main ${mobileTab !== "run" ? "hide-mobile" : ""}`} aria-label="Run detail">
+        <main id="main" className={`console-main ${mobileTab !== "run" ? "hide-mobile" : ""}`} aria-label="Run detail">
           {loading ? (
             <div className="panel">
               <div className="panel-head">

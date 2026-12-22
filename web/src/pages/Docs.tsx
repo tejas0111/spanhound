@@ -31,7 +31,7 @@ export function Docs() {
 
   return (
     <>
-      <div className="wrap docs-layout">
+      <div className="wrap docs-layout" id="main">
         <aside className="docs-nav" aria-label="Docs index">
           {NAV.map((item, index) => (
             <div key={item.id}>
