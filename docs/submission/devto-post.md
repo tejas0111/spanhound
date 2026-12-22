@@ -4,16 +4,6 @@ published: false
 tags: devchallenge, sentrychallenge, ai, agents
 ---
 
-<!-- PUBLISHING CHECKLIST (delete this comment before publishing)
-1. [ ] SENTRY_DSN available -> run the demo -> capture Dashboards -> AI Agents (Overview, Models,
-       Tools), the AI Spans view of a trace and Conversations; insert them in "Traces and Screenshots".
-2. [ ] Upload video/out/spanhound-demo.mp4 (or host it) and replace the relative video links.
-3. [ ] Publish the repository and replace the Code section placeholder with the URL.
-4. [ ] Confirm the live URL is still up, or replace it with the final deployment.
-5. [ ] Upload docs/assets/cover.png as the post cover image.
-6. [ ] Re-read the Limits section: every caveat must still be true at publish time.
--->
-
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
 Every span in my support agent's trace was green. The answer was still wrong, and the trace already
@@ -52,8 +42,7 @@ Then it replays the same task with the fix applied and diffs the two traces.
 ## Code
 
 The repository is included with the submission. No public remote was configured in the build
-environment. <!-- TODO: add the public repo URL before publishing. -->
-
+environment. 
 ## How I Traced My Agent with Sentry
 
 I used `@sentry/node` 11 and instrumented the agent manually, following Sentry's Node.js agent
@@ -237,7 +226,6 @@ Real captures of the running console (served from the live demo):
 **No Sentry dashboard screenshots are included.** This build environment had no Sentry account or
 DSN, so while the span data above is real SDK output, it was captured to a local spool rather than
 sent to a Sentry project. I would rather show that than fabricate a dashboard.
-<!-- TODO before publishing: with SENTRY_DSN set, capture Dashboards -> AI Agents (Overview, Models, Tools), the AI Spans view and Conversations, then replace this paragraph. -->
 
 ## Bonus
 
