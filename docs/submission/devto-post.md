@@ -87,17 +87,10 @@ so a whole agent run is never sampled away.
 await Sentry.startSpan({
   op: "gen_ai.chat",
   name: `chat ${model}`,
-  attributes: {
-    "gen_ai.operation.name": "chat",
-    "gen_ai.request.model": model,
-    "gen_ai.provider.name": provider,
-    "gen_ai.agent.name": "Spanhound",
-    "gen_ai.input.messages": JSON.stringify(messages),
-  },
+  attributes: { "gen_ai.operation.name": "chat", "gen_ai.request.model": model },
 }, async (span) => {
   const result = await model.chat(messages);
   span.setAttributes({
-    "gen_ai.response.model": result.model,
     "gen_ai.output.messages": JSON.stringify(result.messages),
     "gen_ai.usage.input_tokens": result.usage.inputTokens,
     "gen_ai.usage.output_tokens": result.usage.outputTokens,
@@ -114,9 +107,7 @@ Where this run lands in Sentry (from Sentry's docs, not a screenshot):
 | Explore → Agents → **Traces** | The `invoke_agent Shelfmate` root with 12 spans (6 chat, 5 tool) plus the HTTP span that served the request. |
 | Explore → Agents → **LLM Calls** | Each model request with its messages, model string, and token usage - 3,251 in / 120 out summed across the run. |
 | Dashboards → AI Agents → **Overview** | Runs over time, duration, tokens by model, estimated cost (0 for the local replay model, which is why no dollar figure is claimed). |
-| AI Agents → **Models / Tools** | Token split by model; tool volume and error rate - `lookup_order` is 3 calls, 3 errors. |
 | **AI Spans** view of the trace | The same waterfall filtered to agent, LLM and tool spans. |
-| **Conversation** detail | Transcript and timeline tabs; the failed tool calls are the ones the detector cites. |
 
 ## What the Traces Showed
 
