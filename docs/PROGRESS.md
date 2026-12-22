@@ -339,6 +339,12 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Added the CI badge to the README.
 - **Next target:** Sentry cloud evidence (needs a DSN and dashboard access) and a live-model run.
 
+### Iteration 33 · 2026-12-22 (goal-loop cycle 30)
+- Repository metadata completed: the homepage now points at the live console (verified with
+  `gh repo view`: `homepageUrl: https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech`).
+- No further non-credential improvement remains that would move the judged outcome. The decisive
+  axis needs Sentry cloud access; the other flaw needs a live model endpoint.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
