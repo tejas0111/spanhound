@@ -1,41 +1,37 @@
 # Judge simulation scorecard
 
-Latest panel: **three blind subagent judges (panel 5)**, 2026-12-22. They saw only the submission,
+Latest panel: **three blind subagent judges (panel 6)**, 2026-12-22. They saw only the submission,
 the repo, the live app, the video and the official criteria - never earlier scores or my reasoning.
 
 | Criterion | Sentry engineer | Veteran judge | Skeptical user | Mean |
 | --- | --: | --: | --: | --: |
-| Meaningful use of Sentry Agent Tracing | 6 | 6 | 5 | **5.7** |
-| Clarity of traces | 7 | 7 | 8 | **7.3** |
-| Originality and creativity | 8 | 8 | 8 | **8.0** |
-| Rank against competitors | upper-middle | upper-middle | middle | - |
+| Meaningful use of Sentry Agent Tracing | 4 | 6 | 5 | **5.0** |
+| Clarity of traces | 7 | 8 | 8 | **7.7** |
+| Originality and creativity | 7 | 8 | 8 | **7.7** |
+| Rank against competitors | middle | upper-middle | middle | - |
 
 Panel history (blind panels only): p2 `4.7 / 7.0 / 8.0` · p3 `4.7 / 7.0 / 7.3` ·
-p4 `5.3 / 7.7 / 8.7` · p5 `5.7 / 7.3 / 8.0`. The swing between p4 and p5 is within panel noise;
-meaningful use is trending up slowly and remains capped.
+p4 `5.3 / 7.7 / 8.7` · p5 `5.7 / 7.3 / 8.0` · p6 `5.0 / 7.7 / 7.7`. The variation between panels
+is noise; the level is flat and capped.
 
-## Worst flaws (panel 5)
+## Worst flaws (panel 6)
 
 1. **No Sentry-ingested trace in the cloud and no Sentry dashboard screenshots.** Only local spool
    envelopes and the Sentry local dev-server log exist. Needs a Sentry DSN plus dashboard access.
-2. **Two factual errors in the trace evidence** (both fixed after this panel):
-   - The post said the model "never saw" the failed tool call. The fixture shows the error was in
-     the model's prompt and the model repeated the identical call anyway.
-   - The span excerpt was attributed to `spool/sentry-demo-buggy.json`; it actually comes from the
-     frozen demo trace `fixtures/traces/shelfmate-damaged-return-buggy.json`.
-3. **The patient conversations are authored replays**, and there is no public repo URL, so the
-   performance claims and the code are not independently checkable.
+2. **The patient conversations are authored replays**, so latency and retry behavior are scripted
+   even though the loop, tools and spans are real. Needs a live model endpoint.
+3. **Not independently verifiable:** no public repository URL, an ephemeral sandbox URL, and a
+   calibration corpus of 7 demo runs.
 
 ## What was fixed in response
 
-- Corrected the "never saw" claim in the post, the span annotation and the video narration (re-rendered).
-- Corrected the spool attribution in the post.
-- Earlier cycles: a11y audit fixes, trace diff, second patient task, calibration harness, fuzz test,
-  public video hosting, number audit, self-audit in the console.
+- The post now says plainly that the investigator chooses what to inspect and explains it, while
+  the detectors produce the findings, so the model cannot invent one.
+- Earlier cycles: corrected two trace-evidence claims, a11y audit fixes, trace diff, second patient
+  task, calibration harness, fuzz test, public video hosting, number audit, self-audit in the console.
 
 ## Strategy note
 
-The Sentry axis has been blocked in every cycle. The strategy is to make everything else
-independently verifiable (clean clone, live checks, calibration, contrast audit, real Sentry local
-server) and to keep the write-up honest. The remaining gap needs credentials
-(`docs/CREDENTIALS-PLAN.md`), not more code.
+Six blind panels have converged on the same verdict. Further polish moves the scores by less than
+the panel-to-panel noise; the next real gain requires Sentry cloud access, a model endpoint or a
+public repository. The work that remains here is maintenance, not new evidence.
