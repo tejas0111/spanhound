@@ -75,6 +75,16 @@ Here is a real tool span from the local spool (trimmed), with the attributes Sen
 }
 ```
 
+Without an account you can still inspect the exact span payloads the SDK produced:
+
+```bash
+npm run sentry:demo
+jq '[.items[].payload | select(.attributes["sentry.op"] | startswith("gen_ai"))] | length' spool/sentry-demo-buggy.json
+# 12 spans: 1 invoke_agent, 6 chat, 5 execute_tool
+```
+
+That spool file is the same data Sentry ingests; it is what the trace excerpt above was taken from.
+
 The part I like most is a custom span, `spanhound.forensics`, which carries the outcome of the
 forensics pass as queryable attributes: `spanhound.findings`, `spanhound.detectors`,
 `spanhound.tokens_wasted`, `spanhound.waste_share`.

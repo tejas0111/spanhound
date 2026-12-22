@@ -157,6 +157,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   template structure, lead each section with verifiable evidence. Logged in the scorecard.
 - **Next target:** the remaining gap needs a Sentry DSN/account, an LLM endpoint and a public repo.
 
+### Iteration 14 · 2026-12-22 (goal-loop cycle 11)
+- Credential check: `SENTRY_DSN`, `GITHUB_TOKEN`, `OPENAI_API_KEY`, `OPENAI_COMPAT_ENDPOINT` all still
+  unset, so the evidence gaps remain blocked.
+- Post: added a three-line, account-free way to inspect the SDK's real `gen_ai` payloads
+  (`npm run sentry:demo` then a `jq` query over the spool). Verified: 12 gen_ai spans
+  (1 invoke_agent, 6 chat, 5 execute_tool) and the failing `lookup_order` span carries
+  `error.type: TypeError`.
+- Re-verified: 70/70 tests; live site has no console errors and no dead same-origin links.
+- **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or a public repo token.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
