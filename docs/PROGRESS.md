@@ -332,6 +332,13 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   evidence and a live-model run.
 - **Next target:** Sentry capture when a DSN with dashboard access exists.
 
+### Iteration 32 · 2026-12-22 (goal-loop cycle 29)
+- **GitHub Actions verified live.** Run 51156904721 on the pushed commit: all four jobs (Lint,
+  Typecheck, Test, Build) succeeded. Earlier push run 51156676683 also succeeded; the cancelled run
+  was the concurrency group superseding an older push, as configured.
+- Added the CI badge to the README.
+- **Next target:** Sentry cloud evidence (needs a DSN and dashboard access) and a live-model run.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
