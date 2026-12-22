@@ -15,6 +15,26 @@ function TraceCard({ report }: { report: AnalysisReport }) {
       </div>
       <div className="panel-body">
         <Waterfall spans={report.spans} tags={tags} maxRows={10} />
+        {report.findings[0] ? (
+          <div
+            style={{
+              display: "flex",
+              gap: 10,
+              alignItems: "baseline",
+              flexWrap: "wrap",
+              borderTop: "1px solid var(--rule)",
+              marginTop: 12,
+              paddingTop: 10,
+            }}
+          >
+            <span className="tag tag-signal">
+              S{report.findings[0].severity} · {report.findings[0].detector.replace(/_/g, " ")}
+            </span>
+            <span style={{ fontFamily: "var(--serif)", fontSize: "1.02rem", lineHeight: 1.2 }}>
+              {report.findings[0].title}
+            </span>
+          </div>
+        ) : null}
       </div>
       <div className="panel-foot">
         <span>
