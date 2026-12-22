@@ -133,9 +133,10 @@ invoke_agent Shelfmate                    12 spans · 13 ms · 3,251 in / 120 ou
 
 Start at the root, then read the tool children in order. The first error that is not
 retried-with-a-change is where the model stopped learning; the first `ok` with an empty payload is
-where it started guessing. Finding 01 (`ignored_tool_error`) comes from the last `lookup_order`
-error; finding 03 (`silent_empty_result`) comes from `check_policy`. That is the whole method: a
-finding is only a claim about spans you can open.
+where it started guessing. The three failing spans are `ad073903da5268cc`, `aba08b3a7bef0c87` and
+`a893a5c8f2ded59a` - the same IDs inside the finding evidence. Finding 01 (`ignored_tool_error`)
+comes from the last `lookup_order` error; finding 03 (`silent_empty_result`) comes from
+`check_policy`. That is the whole method: a finding is only a claim about spans you can open.
 
 One finding end to end, so you can check it yourself:
 
