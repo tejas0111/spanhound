@@ -6,7 +6,7 @@ applied where possible; environmental blockers are stated, not hidden.
 | Axis | Score | Justification | Fix applied | Remaining |
 | --- | --: | --- | --- | --- |
 | Problem clarity | 9 | The post opens on a concrete failure ("every span green, answer wrong") and the product's job is stated in one sentence. | - | - |
-| Novelty | 8 | Agent-tracing write-ups are the norm in this challenge. The differentiator is the recursive loop: an agent that forensics agent traces, then turns the same detectors on its own investigator run. | Post and README lead with the self-audit; real before/after numbers for both levels. | The category (agent observability) is crowded; no single feature is unprecedented. |
+| Novelty | 9 | Agent-tracing write-ups are the norm in this challenge. The differentiator is the recursive loop: an agent that forensics agent traces, then turns the same detectors on its own investigator run - and shows both in the live console. | Post and README lead with the self-audit; the console has before/after investigator runs with real numbers. | The category (agent observability) is crowded; no single feature is unprecedented. |
 | Technical depth | 9 | Trace parser for three formats, RunGraph reconstruction, 7 pure detectors, traced agent loop, Sentry manual instrumentation, local envelope spool, replay comparison, API + console + CLI. | Added an API-level `spanhound.forensics` span test. | - |
 | Sentry integration quality | 8 | Exact `gen_ai.*` schema, sibling model/tool spans, conversation id, custom span, error context. A judge cannot see Sentry dashboards in the submission, only code and spool output. | Wired the custom span into the real API flow (was only in the library); test asserts its attributes. | **No Sentinel DSN/account in this environment**, so no Sentry dashboard screenshots. Requires user credentials. |
 | Design quality | 9 | Distinct visual system (forensic dossier), custom CSS, responsive to 375px, keyboard nav, reduced motion, empty/loading/error states. | - | Lighthouse not measured in this environment; semantic/contrast reviewed by hand. |
@@ -15,7 +15,7 @@ applied where possible; environmental blockers are stated, not hidden.
 | Documentation | 9 | README, 4 ADRs, architecture with 3 Mermaid diagrams, product spec, design system, docs site with API reference and tutorial, honesty section. | README updated with live URL, screenshots, video and self-audit table. | - |
 | Reproducibility | 9 | One-command demo with no key, Docker + compose, CI matrix, lockfile validated with `npm ci --dry-run`, seeded fixtures. | - | Docker image not built here (no Docker daemon in the sandbox). |
 
-Average: **8.7**. Two axes below 9: Sentry integration quality and demo impact, both limited by the
+Average: **8.9**. Two axes below 9: Sentry integration quality and demo impact, both limited by the
 same missing credential. They cannot be fixed from inside this environment; the submission draft
 contains exact steps for the user to capture the Sentry evidence before publishing.
 

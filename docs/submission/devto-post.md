@@ -4,6 +4,17 @@ published: false
 tags: devchallenge, sentrychallenge, ai, agents
 ---
 
+<!-- PUBLISHING CHECKLIST (delete this comment before publishing)
+1. [ ] SENTRY_DSN available -> run the demo -> capture Dashboards -> AI Agents (Overview, Models,
+       Tools), the AI Spans view of a trace and Conversations; insert them in "Traces and Screenshots".
+2. [ ] Upload video/out/spanhound-demo.mp4 (or host it) and replace the relative video links.
+3. [ ] Publish the repository and replace the Code section placeholder with the URL.
+4. [ ] Confirm the live URL is still up, or replace it with the final deployment.
+5. [ ] Re-read the Limits section: every caveat must still be true at publish time.
+-->
+
+*This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
+
 Every span in my support agent's trace was green. The answer was still wrong, and the trace already
 contained the reason: a failed tool call the model never saw, and a policy lookup that returned
 nothing and got answered anyway.

@@ -1,6 +1,24 @@
 # Progress
 
-Updated 2026-12-21. Keep this current; it is the project's working memory.
+Updated 2026-12-22. Keep this current; it is the project's working memory.
+
+## Iteration log
+
+### Iteration 1 · 2026-12-21
+- Research, design, core trace layer, 7 detectors, Sentry telemetry, agent loop, patient, investigator,
+  reports/CLI/API, web console, docs site, tests, Docker/CI, screenshots, deploy, demo video.
+- Judge simulation: average 8.7 (`docs/judge-scorecard.md`).
+
+### Iteration 2 · 2026-12-22
+- Surfaced the self-audit in the product: console rail now has `investigator · before` (10,527 tokens,
+  2 findings) and `investigator · after` (4,452 tokens, 0 findings); landing page has a recursion
+  section. New screenshot `docs/assets/screens/console-self-audit.png`.
+- Applied the submission review: no overclaiming title, honest latency paragraph, a **real** span
+  excerpt (verified against the spool), caveats consolidated into one Limits section.
+- Re-scored: novelty 8 → 9 (the recursion is now visible in the live console, not only in prose).
+  Average 8.9. Sentry integration and demo impact remain 8, blocked on Sentry credentials.
+- Dispatched a read-only bug sweep subagent over the trace/detect/agent/telemetry modules; results
+  applied when they arrive.
 
 ## Done
 

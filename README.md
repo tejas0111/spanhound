@@ -191,6 +191,10 @@ Real captures of the running app, produced by `npx tsx scripts/screenshots.ts` -
 | --- | --- |
 | ![Console showing the fixed run](docs/assets/screens/console-fixed.png) | ![Documentation](docs/assets/screens/docs.png) |
 
+The self-audit, where Spanhound investigates its own investigator run:
+
+![Console showing the self-audit](docs/assets/screens/console-self-audit.png)
+
 At 375px: [landing](docs/assets/screens/landing-mobile.png), [console](docs/assets/screens/console-mobile.png).
 
 Sentry dashboard screenshots are **not** in this repository: the build environment had no Sentry account or
