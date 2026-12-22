@@ -1553,6 +1553,10 @@ kbd {
   color: var(--console-60);
 }
 
+.console-page .ev-metric {
+  color: var(--console-60);
+}
+
 .console-page .ev-row {
   border-bottom-color: var(--console-rule);
 }

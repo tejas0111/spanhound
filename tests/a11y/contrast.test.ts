@@ -25,6 +25,14 @@ describe("contrast", () => {
     expect(relativeLuminance("#ffffff")).toBeCloseTo(1, 5);
   });
 
+  it("compares the exact ratio, not the rounded one", () => {
+    const [result] = checkPairs([
+      { name: "probe", foreground: "#607c7c", background: "#ffffff", minimum: 4.5 },
+    ]);
+    expect(result?.ratio).toBe(4.5);
+    expect(result?.pass).toBe(false);
+  });
+
   it("every palette pair the UI uses meets its WCAG minimum", () => {
     const results = checkPairs(DESIGN_CONTRAST_PAIRS);
     const failures = results.filter((result) => !result.pass);

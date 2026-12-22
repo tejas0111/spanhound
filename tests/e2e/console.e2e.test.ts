@@ -88,6 +88,11 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     const inspector = await visible(page.locator(".console-side .panel-head").first());
     expect(await inspector.textContent()).toContain(spanId!);
 
+    // Escape closes the inspector and returns focus somewhere usable.
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe("BODY");
+
     // Replay the fixed configuration.
     await page.getByRole("button", { name: /Replay with fix/i }).click();
     await visible(page.getByText(/Replay with fix applied/i));
@@ -98,6 +103,12 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     await visible(page.getByText("Trace diff"));
     await visible(page.locator(".compare-row", { hasText: "retry_storm" }));
     await visible(page.locator(".compare-row", { hasText: "input tokens" }));
+
+    // Replay navigation stays inside the selected task.
+    await page.locator("#run-select").selectOption("cheapest-book-fixed");
+    await visible(page.getByText(/Replay with fix applied/i));
+    await page.getByRole("button", { name: /Back to the broken run/i }).click();
+    expect(await page.locator("#run-select").inputValue()).toBe("cheapest-book-buggy");
 
     // The investigator run shows the agent's own narrative.
     await page.getByRole("button", { name: /investigator · before/i }).click();

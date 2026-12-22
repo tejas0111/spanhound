@@ -1,4 +1,5 @@
 import { countTokens } from "gpt-tokenizer";
+import { tryParseObject } from "../shared/json.js";
 import type {
   ModelCall,
   RunGraph,
@@ -185,13 +186,15 @@ export function spanAttrString(span: SpanRecord, key: string): string | undefine
 }
 
 function finalAnswerText(text: string): string {
-  const trimmed = text.trim();
-  if (!trimmed.startsWith("{")) return text;
-  try {
-    const parsed = JSON.parse(trimmed) as { action?: unknown; answer?: unknown };
-    if (parsed.action === "final" && typeof parsed.answer === "string") return parsed.answer;
-  } catch {
-    // not a JSON action; keep the raw text
+  const parsed = tryParseObject(text);
+  if (parsed && parsed.action === "final") {
+    const answer =
+      typeof parsed.answer === "string"
+        ? parsed.answer
+        : typeof parsed.content === "string"
+          ? parsed.content
+          : undefined;
+    if (answer) return answer;
   }
   return text;
 }

@@ -47,8 +47,9 @@ export interface ContrastResult extends ContrastPair {
 
 export function checkPairs(pairs: ContrastPair[]): ContrastResult[] {
   return pairs.map((pair) => {
-    const ratio = Number(contrastRatio(pair.foreground, pair.background).toFixed(2));
-    return { ...pair, ratio, pass: ratio >= pair.minimum };
+    const exact = contrastRatio(pair.foreground, pair.background);
+    // Compare the exact ratio: rounding first lets 4.4954 pass a 4.5 minimum.
+    return { ...pair, ratio: Number(exact.toFixed(2)), pass: exact >= pair.minimum };
   });
 }
 
@@ -68,4 +69,12 @@ export const DESIGN_CONTRAST_PAIRS: ContrastPair[] = [
   { name: "success text on console", foreground: "#8fbfa3", background: "#14140f", minimum: 4.5 },
   { name: "paper text on ink button", foreground: "#f1ede2", background: "#15140f", minimum: 4.5 },
   { name: "signal border on paper", foreground: "#bd3820", background: "#f1ede2", minimum: 3 },
+  { name: "secondary ink on paper-2", foreground: "#555246", background: "#e8e2d3", minimum: 4.5 },
+  { name: "ink on paper-3", foreground: "#15140f", background: "#f7f4ec", minimum: 4.5 },
+  { name: "signal on paper-3", foreground: "#bd3820", background: "#f7f4ec", minimum: 4.5 },
+  { name: "console ink on console-3", foreground: "#ede7d8", background: "#26251d", minimum: 4.5 },
+  { name: "console secondary on console-2", foreground: "#a8a293", background: "#1d1c16", minimum: 4.5 },
+  { name: "amber on console-2", foreground: "#d9a441", background: "#1d1c16", minimum: 4.5 },
+  { name: "error text on console-2", foreground: "#f0a08c", background: "#1d1c16", minimum: 4.5 },
+  { name: "success text on console-2", foreground: "#8fbfa3", background: "#1d1c16", minimum: 4.5 },
 ];

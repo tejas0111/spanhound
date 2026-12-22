@@ -7,6 +7,16 @@ import type { AnalysisReport, RunEntry, SpanView, TraceDiff } from "../types";
 
 type MobileTab = "run" | "findings" | "evidence";
 
+function counterpartKey(key: string): string | undefined {
+  if (key === "buggy") return "fixed";
+  if (key === "fixed") return "buggy";
+  if (key === "self-before") return "self-after";
+  if (key === "self-after") return "self-before";
+  if (key.endsWith("-buggy")) return `${key.slice(0, -"buggy".length)}fixed`;
+  if (key.endsWith("-fixed")) return `${key.slice(0, -"fixed".length)}buggy`;
+  return undefined;
+}
+
 function entryFromReport(
   report: AnalysisReport,
   taskSuccess: boolean,
@@ -97,6 +107,7 @@ function SpanInspector({
 }
 
 function TraceDiffPanel({ diff }: { diff: TraceDiff }) {
+  const signed = (pct: number) => (pct === 0 ? "0%" : pct > 0 ? `-${pct}%` : `+${Math.abs(pct)}%`);
   const row = (label: string, before: number, after: number, suffix?: string) => (
     <div className="compare-row" key={label}>
       <span>{label}</span>
@@ -119,7 +130,7 @@ function TraceDiffPanel({ diff }: { diff: TraceDiff }) {
           "input tokens",
           diff.inputTokens.before,
           diff.inputTokens.after,
-          `-${diff.inputTokens.savedPct}%`,
+          signed(diff.inputTokens.savedPct),
         )}
         {row("model calls", diff.modelCalls.before, diff.modelCalls.after)}
         {row("tool errors", diff.toolErrors.before, diff.toolErrors.after)}
@@ -249,14 +260,16 @@ export function Console() {
       } else if (event.key === "Enter" && activeFindingId) {
         setMobileTab("findings");
       } else if (event.key === "Escape") {
-        setActiveFindingId(undefined);
-        setSelectedSpanId(undefined);
-        setMobileTab("run");
+        if (selectedSpanId) closeInspector();
+        else {
+          setActiveFindingId(undefined);
+          setMobileTab("run");
+        }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [report, activeFindingId]);
+  }, [report, activeFindingId, selectedSpanId]);
 
   const onFile = async (file: File) => {
     setUploading(true);
@@ -401,7 +414,7 @@ export function Console() {
               {entry.kind === "fixed" && report.comparison ? (
                 <div className="banner" role="status">
                   <span>Replay with fix applied · {report.comparison.verdict}</span>
-                  <button type="button" className="btn" style={{ padding: "2px 8px" }} onClick={() => selectRun("buggy")}>
+                  <button type="button" className="btn" style={{ padding: "2px 8px" }} onClick={() => selectRun(counterpartKey(entry.key) ?? "buggy")}>
                     Back to the broken run
                   </button>
                 </div>
@@ -411,7 +424,7 @@ export function Console() {
                   <span>
                     This run looks healthy and produced an unsupported answer. {report.findings.length} findings below.
                   </span>
-                  <button type="button" className="btn" style={{ padding: "2px 8px" }} onClick={() => selectRun("fixed")}>
+                  <button type="button" className="btn" style={{ padding: "2px 8px" }} onClick={() => selectRun(counterpartKey(entry.key) ?? "fixed")}>
                     Replay with fix →
                   </button>
                 </div>
@@ -434,7 +447,7 @@ export function Console() {
                     type="button"
                     className="btn"
                     style={{ padding: "2px 8px" }}
-                    onClick={() => selectRun(entry.key === "self-before" ? "self-after" : "self-before")}
+                    onClick={() => selectRun(counterpartKey(entry.key) ?? "self-after")}
                   >
                     {entry.key === "self-before" ? "See the fixed audit →" : "Back to the first audit"}
                   </button>

@@ -197,7 +197,15 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   would never have run CI. It now triggers on both. Also added the link and contrast checks to the
   lint job. The Dockerfile's multi-stage build and the compose healthcheck were correct as written
   (the image itself still cannot be built here: no Docker daemon).
-- **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
+- Independent reviewer subagent swept the code changed since the first sweep and returned 6 issues; all fixed with tests:
+  replay buttons now stay within the selected task (they jumped to the damaged-return pair),
+  Escape restores focus through the same close path as the button,
+  final-answer unwrapping shares the agent's tolerant JSON parser (content/fenced forms),
+  the trace-diff percentage no longer renders a double minus,
+  contrast checks compare the exact ratio instead of the rounded one,
+  and the console's evidence metrics now use a text colour that passes AA on dark panels.
+  The palette audit grew from 14 to 22 real combinations.
+- Suite is 72 tests. **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
 
 ## Done
 

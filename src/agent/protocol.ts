@@ -1,29 +1,10 @@
 import type { AgentTool } from "./loop.js";
+import { tryParseObject } from "../shared/json.js";
 
 export type ParsedAction =
   | { kind: "tool"; action: string; args: Record<string, unknown>; raw: string }
   | { kind: "final"; answer: string; raw: string }
   | { kind: "invalid"; reason: string; raw: string };
-
-function tryParseObject(text: string): Record<string, unknown> | undefined {
-  const candidates = [text.trim()];
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  if (fenced?.[1]) candidates.push(fenced[1].trim());
-  const first = text.indexOf("{");
-  const last = text.lastIndexOf("}");
-  if (first >= 0 && last > first) candidates.push(text.slice(first, last + 1));
-  for (const candidate of candidates) {
-    try {
-      const parsed = JSON.parse(candidate);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        return parsed as Record<string, unknown>;
-      }
-    } catch {
-      // try the next candidate
-    }
-  }
-  return undefined;
-}
 
 /** Parse the agent's one-action-per-turn JSON reply, tolerating prose and fences. */
 export function parseAction(text: string): ParsedAction {

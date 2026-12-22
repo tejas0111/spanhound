@@ -181,4 +181,22 @@ describe("buildRunGraph", () => {
     });
     expect(buildRunGraph([c]).finalAnswer).toBe("Your order shipped.");
   });
+
+  it("unwraps content and fenced final actions too", () => {
+    const withText = (content: string) =>
+      chat({
+        attributes: {
+          ...chat().attributes,
+          "gen_ai.output.messages": JSON.stringify([
+            { role: "assistant", parts: [{ type: "text", content }] },
+          ]),
+        },
+      });
+    expect(buildRunGraph([withText('{"action":"final","content":"Shipped."}')]).finalAnswer).toBe(
+      "Shipped.",
+    );
+    expect(
+      buildRunGraph([withText('```json\n{"action":"final","answer":"Done."}\n```')]).finalAnswer,
+    ).toBe("Done.");
+  });
 });
