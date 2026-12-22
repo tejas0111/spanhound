@@ -20,6 +20,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Dispatched a read-only bug sweep subagent over the trace/detect/agent/telemetry modules; results
   applied when they arrive.
 
+### Iteration 3 · 2026-12-22
+- Independent code sweep (subagent) over trace/detect/agent/telemetry returned 10 defensible defects.
+- Fixed all 10 with 11 new regression tests (47 → 58 passing): retry-storm false positives on distinct
+  calls, date/version numbers counted as ungrounded claims, ignored-error suppression, OTel `status.code`,
+  chat spans recording the served model/id/tool definitions, BigInt tool results, undefined observations
+  with a budget, tool-response payloads in context matching, empty-graph crash, and unbounded telemetry
+  retention.
+- The demo now reports **6** findings: the third `lookup_order` error really was ignored. All docs,
+  screenshots and the video were regenerated with the corrected numbers.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
