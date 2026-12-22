@@ -95,6 +95,11 @@ npx tsx src/cli.ts analyze fixtures/traces/shelfmate-damaged-return-buggy.json -
               The demo compares two runs of the same task: a broken configuration (four tool-contract
               bugs) and a fixed one. Everything is local and deterministic.
             </p>
+            <p>
+              Prefer watching?{" "}
+              <a href="/demo/spanhound-demo.mp4">84-second demo</a> ·{" "}
+              <a href="/demo/spanhound-demo-60s.mp4">54-second cut</a>.
+            </p>
           </Section>
 
           <Section id="runs" title="Runs and spans">

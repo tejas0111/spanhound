@@ -3,6 +3,12 @@
 Spanhound - trace forensics for AI agents. A submission for the
 [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02) (deadline Dec 27, 2026).
 
+## Watch it
+
+[![Spanhound demo](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/poster.jpg)](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4)
+
+84-second demo · 54-second cut in `video/out/`.
+
 ## What is done
 
 - Working product: trace parser (Sentry / OTel / JSON), 7 pure detectors with span-level evidence,

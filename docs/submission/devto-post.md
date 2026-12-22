@@ -38,8 +38,8 @@ Then it replays the same task with the fix applied and diffs the two traces.
 
 - **Live console and docs:** https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (served while the
   sandbox runs).
-- **Video:** [82-second walkthrough](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4)
-  with a [54-second cut](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo-60s.mp4).
+- **Video:** [![Spanhound demo](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/poster.jpg)](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4)
+  ([84-second walkthrough](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4), [54-second cut](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo-60s.mp4))
 
 ## Code
 

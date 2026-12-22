@@ -211,6 +211,8 @@ DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents 
 
 ## Demo video
 
+[![Spanhound demo](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/poster.jpg)](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4)
+
 [`video/out/spanhound-demo.mp4`](video/out/spanhound-demo.mp4) - 82 seconds, 1920x1080, captioned, with the
 [60-second cut](video/out/spanhound-demo-60s.mp4) and an SRT next to it. Script:
 [`docs/demo-video-script.md`](docs/demo-video-script.md).
