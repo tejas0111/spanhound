@@ -44,7 +44,7 @@ Then it replays the same task with the fix applied and diffs the two traces.
 
 - **Live console and docs:** https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (served while the
   sandbox runs).
-- **Video:** [85-second walkthrough](video/out/spanhound-demo.mp4) with a
+- **Video:** [82-second walkthrough](video/out/spanhound-demo.mp4) with a
   [60-second cut](video/out/spanhound-demo-60s.mp4) for social.
 
 ## Code
