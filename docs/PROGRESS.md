@@ -126,6 +126,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Post clarity: the fix section now leads with "four tool contracts and one instruction".
 - **Next target:** keep polishing; the Sentry evidence remains blocked.
 
+### Iteration 11 · 2026-12-22 (goal-loop cycle 8)
+- Executed every command in the docs/tutorial against the working tree: `npm run demo`,
+  `npm run demo -- --json`, `npm run replay`, `spanhound analyze … --out`, `npm run eval:detectors`,
+  `npm run sentry:demo`, the API `curl` examples (jq is installed), `npm test`, `npm run build && npm start`
+  (served on :3001) and `npm run dev:web` (Vite returned 200 on :5173). All pass; no documentation fix
+  was needed.
+- Long-running commands were started on a separate port or under a timeout and stopped afterwards;
+  the live :3000 server was left untouched.
+- **Next target:** continue clarity polish; the Sentry evidence remains blocked.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
