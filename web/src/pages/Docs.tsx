@@ -31,7 +31,7 @@ export function Docs() {
 
   return (
     <>
-      <div className="wrap docs-layout" id="main">
+      <div className="wrap docs-layout">
         <aside className="docs-nav" aria-label="Docs index">
           {NAV.map((item, index) => (
             <div key={item.id}>
@@ -50,7 +50,7 @@ export function Docs() {
           ))}
         </aside>
 
-        <div className="prose">
+        <main id="main" className="prose">
           <p className="eyebrow">Documentation · v0.1</p>
           <h1 className="display" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}>
             Read a run like an engineer.
@@ -336,7 +336,7 @@ spanhound replay [--json]`}</code>
               </li>
             </ol>
           </Section>
-        </div>
+        </main>
       </div>
       <Footer />
     </>

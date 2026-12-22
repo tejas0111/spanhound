@@ -56,7 +56,7 @@ export function checkPairs(pairs: ContrastPair[]): ContrastResult[] {
 export const DESIGN_CONTRAST_PAIRS: ContrastPair[] = [
   { name: "body ink on paper", foreground: "#15140f", background: "#f1ede2", minimum: 4.5 },
   { name: "secondary ink on paper", foreground: "#555246", background: "#f1ede2", minimum: 4.5 },
-  { name: "muted mono on paper", foreground: "#7c7768", background: "#f1ede2", minimum: 3 },
+  { name: "muted mono on paper", foreground: "#6e695b", background: "#f1ede2", minimum: 4.5 },
   { name: "signal on paper", foreground: "#bd3820", background: "#f1ede2", minimum: 4.5 },
   { name: "moss on paper", foreground: "#2e4a3b", background: "#f1ede2", minimum: 4.5 },
   { name: "ink on paper-2", foreground: "#15140f", background: "#e8e2d3", minimum: 4.5 },

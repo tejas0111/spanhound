@@ -176,6 +176,19 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Dispatched an independent accessibility audit (subagent); findings applied when they arrive.
 - **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
 
+### Iteration 16 · 2026-12-22 (goal-loop cycle 13)
+- Independent accessibility audit (subagent) against WCAG 2.1 AA returned 8 real issues; all fixed:
+  darkened `--ink-40` to 4.68:1 and raised the muted-text pair to 4.5 (script now 14/14 AA);
+  red text on dark surfaces uses `#f0a08c`; `j`/`k` shortcuts only fire while the findings panel has
+  focus (WCAG 2.1.4); the hidden file input is no longer a tab stop; the docs prose column is a
+  `<main id="main">` landmark; the interactive waterfall is a `group` rather than an empty list; the
+  mobile "tabs" are toggle buttons with `aria-pressed`; and focus moves to the inspector's close
+  button on open and back to the trigger (or first finding) on close.
+- Re-verified after the fixes: 70/70 tests, 375px check passes, live site has no console errors and
+  no dead same-origin links.
+- Housekeeping: the sandbox's `/opt` dependency tree was damaged again; reinstalled from the lockfile.
+- **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

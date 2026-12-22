@@ -41,7 +41,7 @@ function Metrics({
       </div>
       <div className="metric">
         <span className="metric-label">Tool errors</span>
-        <div className="metric-value" style={{ color: report.run.toolErrors ? "var(--signal)" : undefined }}>
+        <div className="metric-value" style={{ color: report.run.toolErrors ? "#f0a08c" : undefined }}>
           {report.run.toolErrors}
         </div>
       </div>
@@ -59,14 +59,22 @@ function Metrics({
   );
 }
 
-function SpanInspector({ span, onClose }: { span: SpanView; onClose: () => void }) {
+function SpanInspector({
+  span,
+  onClose,
+  closeRef,
+}: {
+  span: SpanView;
+  onClose: () => void;
+  closeRef?: React.RefObject<HTMLButtonElement | null>;
+}) {
   return (
     <div className="panel" style={{ marginBottom: 16 }}>
       <div className="panel-head">
         <span>
           Span <strong>{span.spanId}</strong>
         </span>
-        <button type="button" className="btn" style={{ padding: "2px 8px", fontSize: 10 }} onClick={onClose}>
+        <button ref={closeRef} type="button" className="btn" style={{ padding: "2px 8px", fontSize: 10 }} onClick={onClose}>
           Close ✕
         </button>
       </div>
@@ -156,6 +164,9 @@ export function Console() {
   const [uploadError, setUploadError] = useState<string>();
   const [uploading, setUploading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const sideRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -200,6 +211,19 @@ export function Console() {
     [report],
   );
 
+  useEffect(() => {
+    if (selectedSpanId) closeButtonRef.current?.focus();
+  }, [selectedSpanId]);
+
+  const closeInspector = () => {
+    setSelectedSpanId(undefined);
+    window.setTimeout(() => {
+      const trigger = lastTriggerRef.current;
+      if (trigger && trigger.isConnected && trigger.offsetParent !== null) trigger.focus();
+      else document.querySelector<HTMLElement>(".side-finding-head")?.focus();
+    }, 0);
+  };
+
   const selectRun = (key: string) => {
     setSelectedKey(key);
     setActiveFindingId(undefined);
@@ -213,6 +237,9 @@ export function Console() {
       if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
       const findings = report?.findings ?? [];
       if (event.key === "j" || event.key === "k") {
+        // Character shortcuts must not fire globally (WCAG 2.1.4): only while the findings panel has focus.
+        const active = document.activeElement;
+        if (!sideRef.current || !active || !sideRef.current.contains(active)) return;
         if (findings.length === 0) return;
         event.preventDefault();
         const index = findings.findIndex((finding) => finding.id === activeFindingId);
@@ -314,6 +341,7 @@ export function Console() {
             type="file"
             accept="application/json,.json"
             className="sr-only"
+            tabIndex={-1}
             aria-label="Import a trace JSON file"
             onChange={(event) => {
               const file = event.target.files?.[0];
@@ -326,13 +354,12 @@ export function Console() {
           ) : null}
         </aside>
 
-        <div className="console-tabs" role="tablist" aria-label="Console panels">
+        <div className="console-tabs" aria-label="Console panels">
           {(["run", "findings", "evidence"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
-              role="tab"
-              aria-selected={mobileTab === tab}
+              aria-pressed={mobileTab === tab}
               className={mobileTab === tab ? "active" : ""}
               onClick={() => setMobileTab(tab)}
             >
@@ -440,6 +467,7 @@ export function Console() {
                     tags={tags}
                     selectedSpanId={selectedSpanId}
                     onSelect={(spanId) => {
+                      lastTriggerRef.current = document.activeElement as HTMLElement | null;
                       setSelectedSpanId(spanId);
                       setMobileTab("evidence");
                     }}
@@ -479,11 +507,12 @@ export function Console() {
         </main>
 
         <aside
+          ref={sideRef}
           className={`console-side ${mobileTab !== "run" ? "mobile-open" : ""}`}
           aria-label="Findings and evidence"
         >
           {selectedSpan ? (
-            <SpanInspector span={selectedSpan} onClose={() => setSelectedSpanId(undefined)} />
+            <SpanInspector span={selectedSpan} onClose={closeInspector} closeRef={closeButtonRef} />
           ) : null}
 
           {entry?.kind === "fixed" && report?.comparison?.diff ? (
@@ -537,6 +566,7 @@ export function Console() {
                             className="ev-row"
                             style={{ width: "100%", background: "none", border: 0, textAlign: "left" }}
                             onClick={() => {
+                              lastTriggerRef.current = document.activeElement as HTMLElement | null;
                               setSelectedSpanId(evidence.spanId);
                               setMobileTab("evidence");
                             }}

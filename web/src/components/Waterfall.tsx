@@ -49,7 +49,7 @@ export function Waterfall({
   const total = Math.max(1, end - start);
 
   return (
-    <div className="wf" role="list" aria-label="Span waterfall">
+    <div className="wf" role={onSelect ? "group" : "list"} aria-label="Span waterfall">
       <div className="wf-grid" aria-hidden="true">
         <span />
         <span />

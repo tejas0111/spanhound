@@ -6,7 +6,7 @@
   --paper-3: #f7f4ec;
   --ink: #15140f;
   --ink-60: #555246;
-  --ink-40: #7c7768;
+  --ink-40: #6e695b;
   --rule: #cfc7b4;
   --signal: #bd3820;
   --signal-soft: #f0d9d2;
@@ -533,6 +533,11 @@ button {
 
 .console-page .wf-legend .lg-model { background: #6f9a82; }
 .console-page .wf-legend .lg-tool { background: var(--amber); }
+
+.console-page .tag-signal {
+  color: #f0a08c;
+  border-color: var(--signal);
+}
 
 /* ---------- stamp / tag ---------- */
 
@@ -1218,7 +1223,7 @@ button {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--signal);
+  color: var(--ink);
   display: block;
   margin-bottom: 2px;
 }
