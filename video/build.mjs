@@ -56,7 +56,7 @@ const scenes = [
   { image: "landing-finding", narration: "solution", split: 3, zoom: "in", caption: "Quoted payloads, not vibes" },
   { image: "landing-sentry", narration: "sentry", split: 3, zoom: "in", caption: "Traced with Sentry gen_ai spans" },
   { image: "console-fixed", narration: "sentry", split: 3, zoom: "out", caption: "3,251 to 1,292 input tokens" },
-  { image: "docs", narration: "sentry", split: 3, zoom: "in", caption: "5 to 0 findings. FAIL to PASS." },
+  { image: "docs", narration: "sentry", split: 3, zoom: "in", caption: "6 to 0 findings. FAIL to PASS." },
   { image: "end", narration: "close", zoom: "in", caption: null },
 ];
 

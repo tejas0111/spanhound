@@ -111,6 +111,14 @@ export function createApp(): Hono {
   });
 
   const webDist = "./web/dist";
+  // The demo video lives with the other video artifacts; no need to duplicate it into the build.
+  app.use(
+    "/demo/*",
+    serveStatic({
+      root: "./video/out",
+      rewriteRequestPath: (path) => path.replace(/^\/demo/, ""),
+    }),
+  );
   if (existsSync(webDist)) {
     app.use("/*", serveStatic({ root: webDist }));
     app.get("*", serveStatic({ path: `${webDist}/index.html` }));

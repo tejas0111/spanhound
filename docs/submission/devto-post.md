@@ -38,7 +38,7 @@ Then it replays the same task with the fix applied and diffs the two traces.
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
-  site, 59 tests including a real-browser end-to-end test, Docker, and CI.
+  site, 63 tests including a real-browser end-to-end test, Docker, and CI.
 - **Why twice:** it runs per release and per incident. The trace shape and the detectors are the
   same every time, so a regression is a new finding with a span attached, not a vibe in a dashboard.
 
@@ -46,8 +46,8 @@ Then it replays the same task with the fix applied and diffs the two traces.
 
 - **Live console and docs:** https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (served while the
   sandbox runs).
-- **Video:** [82-second walkthrough](video/out/spanhound-demo.mp4) with a
-  [60-second cut](video/out/spanhound-demo-60s.mp4) for social.
+- **Video:** [82-second walkthrough](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4)
+  with a [54-second cut](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo-60s.mp4).
 
 ## Code
 
@@ -120,7 +120,7 @@ await Sentry.startSpan({
 
 ## What the Traces Showed
 
-How I read the run, in Sentry's AI Spans view:
+How I read the run - reconstructed from the spans, in the same tree Sentry's AI Spans view shows:
 
 ```text
 invoke_agent Shelfmate                    12 spans · 13 ms · 3,251 in / 120 out

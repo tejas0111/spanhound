@@ -63,6 +63,21 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - **Top risk:** no Sentry DSN/account, so the post's required Sentry screenshots cannot be captured.
 - **Next target:** submission polish; capture Sentry evidence the moment a DSN exists.
 
+### Iteration 6 · 2026-12-22 (goal-loop cycle 3, fresh blind judges)
+- Three fresh adversarial judges scored the submission blind (full table:
+  `docs/judge-simulation-cycle3.md`). Mean: meaningful use **4.7**, clarity **6.3**, originality
+  **8.0**. Rank: middle / bottom / middle. Shared verdict: strongest concept and software, weakest
+  Sentry evidence.
+- Fixed the non-credential flaws they found: the demo video is now served from the live site
+  (`/demo/spanhound-demo.mp4`, verified `200 video/mp4`) and the post uses absolute links; the stale
+  test count is corrected to 63; the span tree is labelled as reconstructed; the video caption
+  `5 to 0 findings` was corrected to `6 to 0`.
+- Added the detector calibration harness (`fixtures/eval/corpus.json`,
+  `scripts/eval-detectors.ts`): 100% precision, 88.9% recall on 5 labelled runs; the one miss is
+  `truncated_context`, kept conservative on purpose.
+- Blocked, unchanged: no Sentry DSN/account, no LLM endpoint, no `GITHUB_TOKEN`.
+- **Next target:** re-verify the re-rendered video, then sharpen the post's opening and evidence.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
