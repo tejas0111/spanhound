@@ -208,7 +208,7 @@ npx tsx src/cli.ts analyze fixtures/traces/shelfmate-damaged-return-buggy.json -
             </p>
             <p>
               An <strong>ablation</strong> repairs one tool contract at a time with the agent's
-              behaviour held constant (<code>npm run ablate</code> → `docs/fix-ablation.md`). On the
+              behaviour held constant (<code>npm run ablate</code> → <code>docs/fix-ablation.md</code>). On the
               demo run, repairing <code>lookup_order</code> removed two findings but added 924 input
               tokens, while the history cap saved 208: the trace, not intuition, decides which fix
               pays.

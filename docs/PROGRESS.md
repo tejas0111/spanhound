@@ -308,6 +308,11 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   site with no console errors, 375px with no overflow.
 - **Next target:** unchanged - the Sentry cloud evidence cap needs credentials.
 
+### Iteration 29 · 2026-12-22 (goal-loop cycle 26)
+- Final consistency pass: fixed a literal-backtick path in the docs page, rebuilt, live site returns 200.
+- No further non-credential improvement remains that would change the judged outcome. The loop is
+  blocked on Sentry access, a model endpoint and a public repository.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
