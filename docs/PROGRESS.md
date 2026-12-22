@@ -214,6 +214,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   site with no console errors, 375px with no overflow.
 - **Next target:** unchanged - needs Sentry access, a model endpoint or `GITHUB_TOKEN`.
 
+### Iteration 19 · 2026-12-22 (goal-loop cycle 16 - new strategy for the Sentry axis)
+- Found a path that does not need a Sentry account: **Sentry's local dev server** (Sentry CLI
+  "Local", formerly Spotlight). `npm run sentry:local` streams the demo spans into it, and the
+  server decoded them as `[gen_ai] invoke_agent Shelfmate [11 spans, 3 failed]` for the broken run
+  and `[5 spans]` for the fixed one. Captured in `docs/assets/sentry-local/dev-server.log` and added
+  to the post as honest Sentry-tooling evidence.
+- The hosted local UI could not be captured: it requires a browser local-network permission that
+  headless Chromium refuses (two attempts). Documented; the text evidence was kept instead.
+- **Next target:** unchanged - a Sentry DSN/dashboard would move the same spans to the cloud view.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
