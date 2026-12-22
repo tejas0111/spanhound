@@ -114,7 +114,8 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - The **54s social cut** render failed at the final concat with ENOSPC - the third disk-caused
   failure on this shared box (other sessions keep filling `/data`). Removed the partial output; the
   previous 54s cut remains on disk and is stale. Documented rather than deleting anyone else's data.
-- **Next target:** retry the cut when space frees; keep polishing clarity on the non-credential axes.
+- 54s social cut re-rendered with `video/build-cut.mjs` after freeing space: verified h264 1920x1080 + AAC, 54.374s, committed (`5215aea`).
+- **Next target:** keep polishing clarity on the non-credential axes; the Sentry evidence stays blocked.
 
 ## Done
 
