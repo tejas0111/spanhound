@@ -1,18 +1,17 @@
 ---
-title: "I built an agent that autopsies agents. Then Sentry autopsied it."
+title: "I built an agent that autopsies agent traces. Then I turned it on itself."
 published: false
 tags: devchallenge, sentrychallenge, ai, agents
 ---
 
-*This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
+Every span in my support agent's trace was green. The answer was still wrong, and the trace already
+contained the reason: a failed tool call the model never saw, and a policy lookup that returned
+nothing and got answered anyway.
 
-Every span in my support agent's trace was green. The answer was still wrong.
-
-That is the failure mode I keep hitting: nothing crashes, the logs are clean, and the reply is
-confident and unsupported. So I built **Spanhound**, an agent that reads one agent run and tells you
-what actually went wrong, with the span IDs to prove it. Then I pointed the same forensic loop at
-Spanhound itself. What came back was less flattering: 10,527 input tokens, a detector pass run
-twice, and a false positive in my own grounding check.
+So I built **Spanhound**, an agent that reads one agent run and tells you what actually went wrong,
+with the span IDs to prove it. Then I pointed the same forensic loop at Spanhound itself. What came
+back was less flattering: 10,527 input tokens, a detector pass run twice, and a false positive in my
+own grounding check.
 
 ## What I Built
 
@@ -28,17 +27,19 @@ Then it replays the same task with the fix applied and diffs the two traces.
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
-  site, 46 tests including a real-browser end-to-end test, Docker, and CI.
+  site, 47 tests including a real-browser end-to-end test, Docker, and CI.
 
 ## Demo
 
-- **Live console:** https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech
-- **Video:** 85-second walkthrough (`video/out/spanhound-demo.mp4`) with a 60-second cut for social.
+- **Live console and docs:** https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (served while the
+  sandbox runs).
+- **Video:** [85-second walkthrough](video/out/spanhound-demo.mp4) with a
+  [60-second cut](video/out/spanhound-demo-60s.mp4) for social.
 
 ## Code
 
-The repository is included with the submission (no public remote was configured in the build
-environment). <!-- TODO: add the public repo URL before publishing. -->
+The repository is included with the submission. No public remote was configured in the build
+environment. <!-- TODO: add the public repo URL before publishing. -->
 
 ## How I Traced My Agent with Sentry
 
@@ -48,6 +49,29 @@ tracing guide. The root of a run is one `gen_ai.invoke_agent` span. Every model 
 token usage set after. Every tool execution is a `gen_ai.execute_tool` span with its arguments and
 result. I call `Sentry.setConversationId()` so all turns of a run group in the Conversations view,
 and I capture errors with the run id and patient attached as context.
+
+Here is a real tool span from the local spool (trimmed), with the attributes Sentry reads:
+
+```json
+{
+  "name": "execute_tool lookup_order",
+  "span_id": "ad073903da5268cc",
+  "trace_id": "25da141c0baf4d28bd2799a131259767",
+  "parent_span_id": "9ae7945832596198",
+  "start_timestamp": 1797873999.3489172,
+  "end_timestamp": 1797873999.349352,
+  "status": "error",
+  "attributes": {
+    "sentry.op": "gen_ai.execute_tool",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.agent.name": "Shelfmate",
+    "gen_ai.tool.name": "lookup_order",
+    "gen_ai.tool.call.arguments": "{\"orderId\":1042}",
+    "gen_ai.tool.call.result": "{\"error\":\"TypeError: orderId must be a string, received number\"}",
+    "error.type": "TypeError"
+  }
+}
+```
 
 The part I like most is a custom span, `spanhound.forensics`, which carries the outcome of the
 forensics pass as queryable attributes: `spanhound.findings`, `spanhound.detectors`,
@@ -76,11 +100,6 @@ await Sentry.startSpan({
 });
 ```
 
-One honest note on setup: this build environment had no Sentry DSN or account, so the SDK runs
-against a placeholder DSN with a file transport and writes the exact same span envelopes to a local
-spool instead of sending them. Setting `SENTRY_DSN` switches to the real transport with no other
-code change. The instrumentation is identical either way.
-
 ## What the Traces Showed
 
 ### 1. How the agent performs (latency, tokens, cost)
@@ -89,10 +108,11 @@ The broken Shelfmate run: **6 model calls, 5 tool calls (3 errors), 3,251 input 
 tokens, 5 findings, task failed.** The fixed run: **3 model calls, 2 tool calls (0 errors), 1,292
 input tokens, 82 output tokens, 0 findings, task passed.**
 
-Token usage is exact. Latency is not meaningful in the replay demo (the model conversation is
-replayed, so the whole run is milliseconds); what the spans show is relative cost and structure.
-Cost is $0 in the demo because the replay is local. The investigator's own run was the expensive
-one: **10,527 input tokens across 6 model calls.**
+Token usage is exact. Wall-clock latency here is milliseconds because the model conversation is
+replayed; the span durations are real but not representative of a live model. The honest latency
+proxy is structure: 6 model calls and 5 tool calls (3 failing retries) before, 3 and 2 after. Cost is
+$0 in the demo because the replay is local. The investigator's own run was the expensive one:
+**10,527 input tokens across 6 model calls.**
 
 ### 2. What went wrong
 
@@ -122,8 +142,7 @@ Tool contracts first, because they were the cheapest durable fix:
 - The agent's rules changed from "if a tool returns no matches, answer from general knowledge" to
   "if a tool returns no matches or an error, say you could not verify it".
 
-The result is the table above: 60% fewer input tokens, zero tool errors, zero findings, and the
-task passes.
+The result: 60% fewer input tokens, zero tool errors, zero findings, and the task passes.
 
 For the investigator, I capped tool observations in the conversation history
 (`maxObservationChars`), made `run_detectors` return a compact top-5, clipped `get_span` attributes,
@@ -132,18 +151,22 @@ of assuming a full re-send. The second investigation: **4,452 input tokens (-58%
 
 The best bug was in the detector, not the agent. My `ungrounded_claim` check flagged Spanhound's own
 summary because `30-day` and `30 days` normalized differently. The trace showed the check was wrong,
-not the agent. That is the whole point of tracing an agent that reads traces: the defect moves up a
-level and the method still finds it.
+not the agent. That is the point of tracing an agent that reads traces: the defect moves up a level
+and the method still finds it.
 
 ## Traces and Screenshots
 
-Product screenshots (real captures of the running console):
+Real captures of the running console:
 
-<!-- TODO before publishing: add Sentry dashboard screenshots.
-  1. Set SENTRY_DSN in .env
-  2. npm run demo
-  3. Capture: Dashboards -> AI Agents (Overview, Models, Tools), the AI Spans view of a trace, Conversations
-  4. Insert them here with a one-line caption each, and delete this TODO. -->
+- Broken run: `docs/assets/screens/console-broken.png`
+- Fixed run: `docs/assets/screens/console-fixed.png`
+- Self-audit: `docs/assets/screens/console-self-audit.png`
+- Landing, docs and 375px layouts: `docs/assets/screens/`
+
+**No Sentry dashboard screenshots are included.** This build environment had no Sentry account or
+DSN, so while the span data above is real SDK output, it was captured to a local spool rather than
+sent to a Sentry project. I would rather show that than fabricate a dashboard.
+<!-- TODO before publishing: with SENTRY_DSN set, capture Dashboards -> AI Agents (Overview, Models, Tools), the AI Spans view and Conversations, then replace this paragraph. -->
 
 ## Bonus
 
@@ -154,10 +177,19 @@ Product screenshots (real captures of the running console):
 - **Conversations:** every run sets a conversation id, so the chat transcript groups under one
   conversation instead of scattered spans.
 
+## Limits
+
+- The demo model conversation is a labelled authored replay (`fixtures/recorded/*.json`,
+  `source: "authored"`). The agent loop, tool execution and Sentry spans are real, and token counts
+  are recounted from the exact strings exchanged. A live OpenAI-compatible model can be configured
+  instead.
+- No Sentry DSN was available here; the SDK writes the same envelopes to a local spool.
+- The live URL depends on the sandbox staying up.
+
 ## What I Learned
 
-1. A trace is a debugging interface, not a dashboard. The useful view is a span with its exact input and
-   output, next to its siblings.
+1. A trace is a debugging interface, not a dashboard. The useful view is a span with its exact input
+   and output, next to its siblings.
 2. The most valuable finding was in my detector, not my agent. Tooling needs the same forensic
    treatment as the thing it measures.
 3. Tool contracts are the cheapest fix in agent engineering. Most of the waste was a schema and an

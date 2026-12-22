@@ -298,6 +298,54 @@ export function Landing() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">The recursion</p>
+              <h2 className="section-title">It audits itself, too.</h2>
+            </div>
+            <p className="section-kicker">
+              Same detectors. Same evidence rules. Applied to Spanhound's own investigator run.
+            </p>
+          </div>
+          <div className="metrics">
+            <div className="metric">
+              <span className="metric-label">Investigator input tokens</span>
+              <div className="metric-value">
+                4,452<small> from 10,527</small>
+              </div>
+              <span className="metric-delta">-58% after the fixes</span>
+            </div>
+            <div className="metric">
+              <span className="metric-label">Findings on itself</span>
+              <div className="metric-value">
+                0<small> from 2</small>
+              </div>
+              <span className="metric-delta">duplicate pass removed</span>
+            </div>
+            <div className="metric">
+              <span className="metric-label">Product fixes it forced</span>
+              <div className="metric-value">4</div>
+              <span className="metric-delta">observation budget, compact output, detector precision</span>
+            </div>
+            <div className="metric">
+              <span className="metric-label">Detector false positive</span>
+              <div className="metric-value">1</div>
+              <span className="metric-delta">found in my own grounding check</span>
+            </div>
+          </div>
+          <div className="row mt5">
+            <Link className="btn" to="/app">
+              Open the self-audit in the console →
+            </Link>
+            <span className="mono muted" style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+              Measured 2026-12-21 · fixtures/traces/spanhound-investigation-*
+            </span>
+          </div>
+        </div>
+      </section>
+
       <div className="wrap">
         <div className="cta-band">
           <h2>Bring a trace. Leave with a diagnosis.</h2>

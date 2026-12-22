@@ -103,6 +103,7 @@ export interface DemoBundle {
   buggy: AnalysisReport;
   fixed: AnalysisReport;
   comparison: ComparisonReport;
+  selfAudit?: { before: AnalysisReport; after: AnalysisReport };
 }
 
 export interface RunEntry {
@@ -110,5 +111,5 @@ export interface RunEntry {
   report: AnalysisReport;
   taskSuccess: boolean;
   label: string;
-  kind: "broken" | "fixed" | "custom";
+  kind: "broken" | "fixed" | "custom" | "self";
 }

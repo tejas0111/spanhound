@@ -44,6 +44,11 @@ await shot("console-fixed.png", "/app", { width: 1440, height: 1000 }, async (pa
   await page.getByRole("button", { name: /Replay with fix/i }).click();
   await page.waitForTimeout(300);
 });
+await shot("console-self-audit.png", "/app", { width: 1440, height: 1000 }, async (page) => {
+  await page.getByRole("button", { name: /investigator · before/i }).click();
+  await page.locator(".side-finding-head").first().click();
+  await page.waitForTimeout(300);
+});
 await shot("console-mobile.png", "/app", { width: 375, height: 812 });
 
 await browser.close();

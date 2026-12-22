@@ -17,7 +17,15 @@ function entryFromReport(
   return { report, taskSuccess, kind, label, key };
 }
 
-function Metrics({ report, taskSuccess }: { report: AnalysisReport; taskSuccess: boolean }) {
+function Metrics({
+  report,
+  taskSuccess,
+  audit = false,
+}: {
+  report: AnalysisReport;
+  taskSuccess: boolean;
+  audit?: boolean;
+}) {
   return (
     <div className="metrics" style={{ marginBottom: 16 }}>
       <div className="metric">
@@ -38,10 +46,13 @@ function Metrics({ report, taskSuccess }: { report: AnalysisReport; taskSuccess:
         </div>
       </div>
       <div className="metric">
-        <span className="metric-label">Findings · task</span>
+        <span className="metric-label">Findings · {audit ? "audit" : "task"}</span>
         <div className="metric-value">
           {report.score.total}
-          <small className={taskSuccess ? "pass" : "fail"}> {taskSuccess ? "PASS" : "FAIL"}</small>
+          <small className={taskSuccess ? "pass" : "fail"}>
+            {" "}
+            {audit ? (taskSuccess ? "CLEAN" : "DIRTY") : taskSuccess ? "PASS" : "FAIL"}
+          </small>
         </div>
       </div>
     </div>
@@ -98,6 +109,12 @@ export function Console() {
           entryFromReport(bundle.buggy, bundle.comparison.before.taskSuccess, "broken", "broken config", "buggy"),
           entryFromReport(bundle.fixed, bundle.comparison.after.taskSuccess, "fixed", "fixed config", "fixed"),
         ];
+        if (bundle.selfAudit) {
+          entries.push(
+            entryFromReport(bundle.selfAudit.before, false, "self", "investigator · before", "self-before"),
+            entryFromReport(bundle.selfAudit.after, true, "self", "investigator · after", "self-after"),
+          );
+        }
         setRuns(entries);
         setSelectedKey((current) => current ?? "buggy");
       })
@@ -310,7 +327,30 @@ export function Console() {
                 </div>
               ) : null}
 
-              <Metrics report={report} taskSuccess={entry.taskSuccess} />
+              {entry.kind === "self" ? (
+                <div className={`banner ${entry.key === "self-before" ? "signal" : ""}`} role="status">
+                  <span>
+                    Self-audit · Spanhound analyzing its own investigator run
+                    {entry.key === "self-after"
+                      ? " after the fixes: observation budget, compact tool output, evidence-based context matching."
+                      : ": a duplicate detector pass and one payload re-sent on every turn."}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: "2px 8px" }}
+                    onClick={() => selectRun(entry.key === "self-before" ? "self-after" : "self-before")}
+                  >
+                    {entry.key === "self-before" ? "See the fixed audit →" : "Back to the first audit"}
+                  </button>
+                </div>
+              ) : null}
+
+              <Metrics
+                report={report}
+                taskSuccess={entry.taskSuccess}
+                audit={entry.kind === "self"}
+              />
 
               <div className="panel">
                 <div className="panel-head">
@@ -321,7 +361,10 @@ export function Console() {
                 </div>
                 <div className="panel-body">
                   <p style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--console-60)", marginTop: 0 }}>
-                    Task: {report.run.task}
+                    Task:{" "}
+                    {report.run.task.length > 220
+                      ? `${report.run.task.slice(0, 220)}…`
+                      : report.run.task}
                   </p>
                   <Waterfall
                     spans={report.spans}

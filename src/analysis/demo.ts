@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DEMO_TASKS } from "../patient/shelfmate.js";
 import { buildRunGraph } from "../trace/runGraph.js";
@@ -24,6 +24,8 @@ export interface DemoBundle {
   buggy: AnalysisReport;
   fixed: AnalysisReport;
   comparison: ComparisonReport;
+  /** Spanhound's investigator run, before and after its own fixes. */
+  selfAudit?: { before: AnalysisReport; after: AnalysisReport };
 }
 
 /** Loads the two frozen demo runs and assembles the before/after story. */
@@ -48,5 +50,19 @@ export function buildDemoBundle(): DemoBundle {
     before: task.success(buggyGraph.finalAnswer),
     after: task.success(fixedGraph.finalAnswer),
   });
-  return { buggy: { ...buggy, comparison }, fixed: { ...fixed, comparison }, comparison };
+  const selfBefore = join(base, "spanhound-investigation-broken.json");
+  const selfAfter = join(base, "spanhound-investigation-fixed.json");
+  const selfAudit =
+    existsSync(selfBefore) && existsSync(selfAfter)
+      ? {
+          before: analyzeGraph(loadTraceGraph(selfBefore, { id: "investigator-before" }), { generatedAt }),
+          after: analyzeGraph(loadTraceGraph(selfAfter, { id: "investigator-after" }), { generatedAt }),
+        }
+      : undefined;
+  return {
+    buggy: { ...buggy, comparison },
+    fixed: { ...fixed, comparison },
+    comparison,
+    ...(selfAudit ? { selfAudit } : {}),
+  };
 }
