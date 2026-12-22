@@ -1699,6 +1699,26 @@ kbd {
   top: 8px;
 }
 
+
+/* Grid/flex children must be allowed to shrink below their content's min-content width. */
+.split > *,
+.docs-layout > *,
+.console-grid > *,
+.finding-head > * {
+  min-width: 0;
+}
+
+pre,
+.code {
+  max-width: 100%;
+}
+
+.prose th,
+.prose td,
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1024px) {

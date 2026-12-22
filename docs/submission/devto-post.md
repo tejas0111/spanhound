@@ -186,6 +186,8 @@ $0 in the demo because the replay is local. The investigator's own run was the e
 
 ### 3. How I fixed it
 
+The fixes were mostly not prompt engineering: four tool contracts and one instruction.
+
 Tool contracts first, because they were the cheapest durable fix:
 
 - `lookup_order` now coerces the id and raises a typed `not_found` error instead of an empty object.

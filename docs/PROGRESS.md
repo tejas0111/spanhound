@@ -117,6 +117,15 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - 54s social cut re-rendered with `video/build-cut.mjs` after freeing space: verified h264 1920x1080 + AAC, 54.374s, committed (`5215aea`).
 - **Next target:** keep polishing clarity on the non-credential axes; the Sentry evidence stays blocked.
 
+### Iteration 10 · 2026-12-22 (goal-loop cycle 7)
+- Mobile verification at 375px against the live URL found real horizontal overflow: the landing page
+  was 458px and docs 735px wide. Cause: grid children default to `min-width: auto`, so long code lines
+  forced the layout wider than the viewport. Fixed with `min-width: 0` and wrapping rules; re-checked:
+  all three routes render at 360px with no overflow and no console errors.
+- Added `scripts/verify-mobile.ts` so the 375px claim is checked, not assumed.
+- Post clarity: the fix section now leads with "four tool contracts and one instruction".
+- **Next target:** keep polishing; the Sentry evidence remains blocked.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
