@@ -76,7 +76,9 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   `scripts/eval-detectors.ts`): 100% precision, 88.9% recall on 5 labelled runs; the one miss is
   `truncated_context`, kept conservative on purpose.
 - Blocked, unchanged: no Sentry DSN/account, no LLM endpoint, no `GITHUB_TOKEN`.
-- **Next target:** re-verify the re-rendered video, then sharpen the post's opening and evidence.
+- Post upgrades: screenshots embedded via absolute URLs, a span-by-span finding walkthrough, a map of the Sentry views this run populates (also the screenshot checklist for the user), an exact reproduce block, and a 1000x420 cover image.
+- Re-verified after the final render: video h264 1920x1080 / 81.7s, served at `/demo/spanhound-demo.mp4` (200 video/mp4); live site has no console errors and no dead same-origin links.
+- **Next target:** keep sharpening the write-up and demo; Sentry evidence remains the only blocked axis.
 
 ## Done
 

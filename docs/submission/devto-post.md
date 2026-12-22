@@ -119,6 +119,18 @@ await Sentry.startSpan({
 });
 ```
 
+Where this run lands in Sentry (from Sentry's docs, not a screenshot):
+
+| Sentry view | What it shows for this run |
+| --- | --- |
+| Explore → Agents → **Conversations** | The run grouped by conversation id, with the full Shelfmate transcript: 6 model turns, 5 tool calls, the 3 failed `lookup_order` calls in error styling. |
+| Explore → Agents → **Traces** | The `invoke_agent Shelfmate` root with 12 spans (6 chat, 5 tool) plus the HTTP span that served the request. |
+| Explore → Agents → **LLM Calls** | Each model request with its messages, model string, and token usage - 3,251 in / 120 out summed across the run. |
+| Dashboards → AI Agents → **Overview** | Runs over time, duration, tokens by model, estimated cost (0 for the local replay model, which is why no dollar figure is claimed). |
+| AI Agents → **Models / Tools** | Token split by model; tool volume and error rate - `lookup_order` is 3 calls, 3 errors. |
+| **AI Spans** view of the trace | The same waterfall filtered to agent, LLM and tool spans. |
+| **Conversation** detail | Transcript and timeline tabs; the failed tool calls are the ones the detector cites. |
+
 ## What the Traces Showed
 
 How I read the run - reconstructed from the spans, in the same tree Sentry's AI Spans view shows:
@@ -233,6 +245,19 @@ sent to a Sentry project. I would rather show that than fabricate a dashboard.
   payloads. The investigator fix cut its input tokens by 58%.
 - **Conversations:** every run sets a conversation id, so the chat transcript groups under one
   conversation instead of scattered spans.
+
+## Reproduce it
+
+```bash
+npm ci
+npm run demo             # ranked findings, evidence and fixes for the demo run
+npm run replay           # before/after verdict
+npm run eval:detectors   # detector calibration on the labelled corpus
+npm test                 # 63 tests, including a real-browser e2e
+npm run build && npm start   # the console on http://localhost:3000
+```
+
+With a Sentry DSN: `SENTRY_DSN=https://... npm run sentry:demo` sends the same spans to your project.
 
 ## Limits
 
