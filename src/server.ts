@@ -9,6 +9,7 @@ import { defaultDetectors } from "./detect/engine.js";
 import { tokenWaste } from "./detect/rank.js";
 import { initTelemetry, type TelemetryHandle } from "./telemetry/sentry.js";
 import { withForensicsSpan } from "./telemetry/spans.js";
+import { captureRunError } from "./telemetry/spans.js";
 import { buildRunGraph } from "./trace/runGraph.js";
 import { parseTrace } from "./trace/parse.js";
 import type { RunGraph } from "./trace/types.js";
@@ -85,7 +86,12 @@ export function createApp(): Hono {
     const parsed = parseTrace(trace);
     if (!parsed.ok) return c.json({ error: parsed.error }, 400);
     const graph = buildRunGraph(parsed.value);
-    return c.json(await analyzeTraced(graph));
+    try {
+      return c.json(await analyzeTraced(graph));
+    } catch (error) {
+      captureRunError(error, { route: "/api/analyze", runId: graph.id });
+      return c.json({ error: { code: "analysis_failed", message: "Analysis failed." } }, 500);
+    }
   });
 
   app.post("/api/replay", (c) => c.json(demoBundle().comparison));

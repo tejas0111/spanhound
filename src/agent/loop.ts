@@ -2,6 +2,7 @@ import type { ChatMessage, ModelAdapter } from "./types.js";
 import type { Message } from "../trace/runGraph.js";
 import { parseAction, systemPrompt, type ParsedAction } from "./protocol.js";
 import { withAgentSpan, withChatSpan, withToolSpan } from "../telemetry/spans.js";
+import { captureRunError } from "../telemetry/spans.js";
 
 export interface AgentTool {
   name: string;
@@ -85,7 +86,9 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
     },
     async () => {
       for (let index = 0; index < maxSteps; index++) {
-        const response = await withChatSpan(
+        let response;
+        try {
+          response = await withChatSpan(
           {
             model: options.modelName,
             provider: options.provider,
@@ -109,6 +112,14 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
               };
             },
         );
+        } catch (error) {
+          captureRunError(error, {
+            agent: options.agentName,
+            model: options.modelName,
+            step: index,
+          });
+          throw error;
+        }
         usage.inputTokens += response.usage.inputTokens;
         usage.outputTokens += response.usage.outputTokens;
 
