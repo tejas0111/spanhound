@@ -146,25 +146,6 @@ export function parseMaybeJson(raw: unknown): Record<string, unknown> {
   return { value: raw };
 }
 
-/** Rough per-million-token pricing used only when a known hosted model is named. */
-const PRICING: Record<string, { input: number; output: number }> = {
-  "gpt-4o-mini": { input: 0.15, output: 0.6 },
-  "gpt-4o": { input: 2.5, output: 10 },
-  "gpt-4.1-mini": { input: 0.4, output: 1.6 },
-  "claude-sonnet-4-5": { input: 3, output: 15 },
-  "claude-haiku-4-5": { input: 1, output: 5 },
-};
-
-export function estimateCostUsd(
-  model: string,
-  inputTokens: number,
-  outputTokens: number,
-): number | undefined {
-  const price = PRICING[model];
-  if (!price) return undefined;
-  return (inputTokens / 1e6) * price.input + (outputTokens / 1e6) * price.output;
-}
-
 function isModelSpan(span: SpanRecord): boolean {
   const op = span.attributes["gen_ai.operation.name"];
   return span.op.startsWith("gen_ai.chat") || op === "chat" || span.op === "ai_client";
@@ -303,8 +284,15 @@ export function buildRunGraph(
   );
   usage.totalTokens = usage.inputTokens + usage.outputTokens;
   const primaryModel = modelCalls[0]?.model ?? "unknown-model";
-  const cost = estimateCostUsd(primaryModel, usage.inputTokens, usage.outputTokens);
-  if (cost !== undefined) usage.costUsd = Number(cost.toFixed(6));
+  // Cost comes from Sentry's own cost attribute when the SDK or provider reports one.
+  // No local price table: stale prices are worse than no number, and Sentry owns estimation.
+  let reportedCost: number | undefined;
+  for (const span of modelCallSpans) {
+    const cost = num(span.attributes["gen_ai.cost.total_tokens"]);
+    if (cost === undefined) continue;
+    reportedCost = (reportedCost ?? 0) + cost;
+  }
+  if (reportedCost !== undefined) usage.costUsd = Number(reportedCost.toFixed(6));
 
   const lastCall = modelCalls[modelCalls.length - 1];
   const rawFinal =

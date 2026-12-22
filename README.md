@@ -264,7 +264,7 @@ Read this before citing the demo as production proof:
 - **This build environment had no Sentry DSN.** The code initializes the real Sentry SDK and emits real `gen_ai` span envelopes; without a DSN they are captured to a local spool (`spool/<runId>.json`) instead of being sent. With `SENTRY_DSN` set, the same instrumentation sends to Sentry.
 - **There are no Sentry dashboard screenshots in the repo yet**, because no Sentry account was available in the build environment.
 
-Also worth knowing: the demo runs are frozen fixtures, the pricing table used for optional cost estimates is a small static map, and the web console is a local demo UI rather than a multi-tenant product. Detector results are only as good as the spans they are given - missing attributes mean estimated tokens or skipped checks, not magic recovery.
+Also worth knowing: the demo runs are frozen fixtures, cost is only shown when a span carries Sentry's own `gen_ai.cost.total_tokens` attribute (no local price table), and the web console is a local demo UI rather than a multi-tenant product. Detector results are only as good as the spans they are given - missing attributes mean estimated tokens or skipped checks, not magic recovery.
 
 ## Roadmap
 

@@ -138,6 +138,17 @@ describe("buildRunGraph", () => {
     expect(graph.startedAtMs).toBe(1000);
   });
 
+  it("uses Sentry's reported cost attribute instead of guessing prices", () => {
+    const c = chat({
+      attributes: { ...chat().attributes, "gen_ai.cost.total_tokens": 0.012 },
+    });
+    expect(buildRunGraph([c]).usage.costUsd).toBe(0.012);
+  });
+
+  it("reports no cost when the spans carry none", () => {
+    expect(buildRunGraph([chat()]).usage.costUsd).toBeUndefined();
+  });
+
   it("returns an empty graph instead of throwing when there are no spans", () => {
     const graph = buildRunGraph([]);
     expect(graph.modelCalls).toEqual([]);
