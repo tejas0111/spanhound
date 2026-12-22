@@ -189,6 +189,12 @@ summary because `30-day` and `30 days` normalized differently. The trace showed 
 not the agent. That is the point of tracing an agent that reads traces: the defect moves up a level
 and the method still finds it.
 
+**Calibration, not vibes.** `npm run eval:detectors` runs every detector over a labelled corpus
+where the labels come from the planted conditions, not from detector output: **8 true positives, 0
+false positives, 1 miss across 5 runs - 100% precision, 88.9% recall**. The miss is
+`truncated_context`, which only fires when the model visibly complains about missing data. I kept it
+conservative instead of tuning it to the demo.
+
 ## Traces and Screenshots
 
 Real captures of the running console:

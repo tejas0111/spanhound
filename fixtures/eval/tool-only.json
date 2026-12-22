@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "runId": "tool-only",
+  "agentName": "Minimal",
+  "source": "local-spool",
+  "items": [
+    {
+      "type": "span",
+      "payload": {
+        "name": "invoke_agent Minimal",
+        "span_id": "aaaaaaaaaaaaaaa1",
+        "trace_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1",
+        "start_timestamp": 1797900000.0,
+        "end_timestamp": 1797900001.0,
+        "status": "ok",
+        "attributes": {
+          "sentry.op": "gen_ai.invoke_agent",
+          "gen_ai.operation.name": "invoke_agent",
+          "gen_ai.agent.name": "Minimal",
+          "gen_ai.input.messages": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"read two files\"}]}]"
+        }
+      }
+    },
+    {
+      "type": "span",
+      "payload": {
+        "name": "execute_tool read_file",
+        "span_id": "aaaaaaaaaaaaaaa2",
+        "parent_span_id": "aaaaaaaaaaaaaaa1",
+        "trace_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1",
+        "start_timestamp": 1797900000.1,
+        "end_timestamp": 1797900000.2,
+        "status": "ok",
+        "attributes": {
+          "sentry.op": "gen_ai.execute_tool",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "read_file",
+          "gen_ai.tool.call.arguments": "{\"path\":\"a.txt\"}",
+          "gen_ai.tool.call.result": "alpha"
+        }
+      }
+    },
+    {
+      "type": "span",
+      "payload": {
+        "name": "execute_tool read_file",
+        "span_id": "aaaaaaaaaaaaaaa3",
+        "parent_span_id": "aaaaaaaaaaaaaaa1",
+        "trace_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1",
+        "start_timestamp": 1797900000.3,
+        "end_timestamp": 1797900000.4,
+        "status": "ok",
+        "attributes": {
+          "sentry.op": "gen_ai.execute_tool",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "read_file",
+          "gen_ai.tool.call.arguments": "{\"path\":\"b.txt\"}",
+          "gen_ai.tool.call.result": "beta"
+        }
+      }
+    }
+  ]
+}

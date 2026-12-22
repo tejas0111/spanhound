@@ -19,6 +19,7 @@
     "lint": "oxlint src tests web/src",
     "demo": "tsx src/cli.ts demo",
     "sentry:demo": "tsx scripts/sentry-demo.ts",
+    "eval:detectors": "tsx scripts/eval-detectors.ts --write",
     "analyze": "tsx src/cli.ts analyze",
     "replay": "tsx src/cli.ts replay"
   },

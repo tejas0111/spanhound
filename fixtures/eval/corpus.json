@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "note": "Expected labels are derived from the planted conditions in each run (the buggy/fixed tool contracts, the duplicated detector pass), never from detector output. Add a trace only with an independent reason for its label.",
+  "entries": [
+    {
+      "id": "patient-buggy",
+      "trace": "fixtures/traces/shelfmate-damaged-return-buggy.json",
+      "patient": "Shelfmate",
+      "expected": [
+        "retry_storm",
+        "duplicate_tool_call",
+        "context_bloat",
+        "silent_empty_result",
+        "ungrounded_claim",
+        "ignored_tool_error",
+        "truncated_context"
+      ],
+      "note": "Four planted tool-contract bugs (schema mismatch, silent cut, empty success, verbose uncached results) plus an answer built on them."
+    },
+    {
+      "id": "patient-fixed",
+      "trace": "fixtures/traces/shelfmate-damaged-return-fixed.json",
+      "patient": "Shelfmate",
+      "expected": [],
+      "note": "Same task with repaired contracts and grounded rules."
+    },
+    {
+      "id": "investigator-before",
+      "trace": "fixtures/traces/spanhound-investigation-broken.json",
+      "patient": "Spanhound",
+      "expected": ["duplicate_tool_call", "context_bloat"],
+      "note": "The investigator ran run_detectors twice and re-sent one large payload."
+    },
+    {
+      "id": "investigator-after",
+      "trace": "fixtures/traces/spanhound-investigation-fixed.json",
+      "patient": "Spanhound",
+      "expected": [],
+      "note": "Observation budget and compact tool output applied."
+    },
+    {
+      "id": "tool-only",
+      "trace": "fixtures/eval/tool-only.json",
+      "patient": "Minimal",
+      "expected": [],
+      "note": "Two successful tool spans and no model calls: nothing pathological, and nothing may crash."
+    }
+  ]
+}
