@@ -7,11 +7,12 @@ import { buildRunGraph } from "../trace/runGraph.js";
 import { parseTrace } from "../trace/parse.js";
 import type { RunGraph } from "../trace/types.js";
 import { runShelfmate, type DemoTask } from "./shelfmate.js";
-import type { PatientMode } from "./tools.js";
+import type { PatientBugs, PatientMode } from "./tools.js";
 
 export interface PatientRunOptions {
   task: DemoTask;
   mode: PatientMode;
+  bugs?: PatientBugs;
   model: ModelAdapter;
   spoolDir: string;
   runId?: string;
@@ -45,6 +46,7 @@ export async function runPatientScenario(options: PatientRunOptions): Promise<Pa
     const agent = await runShelfmate({
       task: options.task.prompt,
       mode: options.mode,
+      ...(options.bugs ? { bugs: options.bugs } : {}),
       model: options.model,
       ...(options.modelName ? { modelName: options.modelName } : {}),
       ...(options.provider ? { provider: options.provider } : {}),

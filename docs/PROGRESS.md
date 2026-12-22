@@ -290,6 +290,18 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   with cosmetic changes. Tests remain 75/75 and the live site is clean.
 - **Next target:** unchanged - Sentry cloud evidence needs credentials.
 
+### Iteration 27 · 2026-12-22 (goal-loop cycle 24)
+- Per-bug toggles in the patient (`PatientBugs`, `bugsForMode`) so a single contract fix can be measured
+  in isolation; two tests cover the mapping and a mixed configuration.
+- Ablation run (`scripts/ablate-fixes.ts` → `docs/fix-ablation.md`), agent behaviour held constant:
+  baseline 3,251 tokens / 3 errors / 6 findings; `lookup_order` fixed 4,175 / 0 / 4;
+  `check_policy` fixed 3,316 / 3 / 5; `get_order_history` fixed 3,043 / 3 / 5.
+- Counterintuitive result written into the post and README: the obvious fix removed findings but
+  **added 924 tokens**, because retries continued and each success re-sent a larger payload. Only the
+  history fix saved tokens (-208). This is the trace-first method earning its keep.
+- Suite is 77 tests.
+- **Next target:** unchanged - cloud Sentry evidence needs credentials.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

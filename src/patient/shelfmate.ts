@@ -1,6 +1,6 @@
 import { runAgentLoop, type AgentRunResult } from "../agent/loop.js";
 import type { ModelAdapter } from "../agent/types.js";
-import { createShelfmateTools, type PatientMode } from "./tools.js";
+import { createShelfmateTools, type PatientBugs, type PatientMode } from "./tools.js";
 
 export interface DemoTask {
   id: string;
@@ -45,6 +45,8 @@ const FIXED_RULES = [
 export interface ShelfmateOptions {
   task: string;
   mode: PatientMode;
+  /** Overrides the mode's bug set, for ablation runs. */
+  bugs?: PatientBugs;
   model: ModelAdapter;
   modelName?: string;
   provider?: string;
@@ -59,7 +61,10 @@ export async function runShelfmate(options: ShelfmateOptions): Promise<AgentRunR
     provider: options.provider ?? "pollinations",
     persona: PERSONA,
     task: options.task,
-    tools: createShelfmateTools({ mode: options.mode }),
+    tools: createShelfmateTools({
+      mode: options.mode,
+      ...(options.bugs ? { bugs: options.bugs } : {}),
+    }),
     maxSteps: options.maxSteps ?? 7,
     rules: options.mode === "buggy" ? BUGGY_RULES : FIXED_RULES,
   });

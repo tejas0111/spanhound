@@ -74,6 +74,8 @@ The interesting part is not that the fixed run is cheaper. It is that the buggy 
 
 A second task on the same harness (`cheapest-book`): **3 findings and 6,055 input tokens became 0 findings and 1,164 tokens (-81%)**, and the task went from failed to passed. Same detectors, different trace.
 
+An ablation ([`docs/fix-ablation.md`](docs/fix-ablation.md)) repairs one tool contract at a time with the agent's behaviour held constant: repairing `lookup_order` removed two findings but **added 924 input tokens** (the retries continued, each success re-sent a bigger payload), while the history cap was the only single fix that saved tokens (-208). Findings alone mislead; read both columns.
+
 ### The investigator audits itself
 
 The same detectors run on Spanhound's own investigator trace. The first investigation was captured, audited, then fixed:

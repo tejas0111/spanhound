@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createShelfmateTools } from "../../src/patient/tools.js";
+import { ALL_BUGS, NO_BUGS, bugsForMode, createShelfmateTools } from "../../src/patient/tools.js";
 
 const tool = (mode: "buggy" | "fixed", name: string) => {
   const found = createShelfmateTools({ mode }).find((t) => t.name === name);
@@ -52,6 +52,19 @@ describe("Shelfmate tools", () => {
     })) as { text: string; totalPages: number };
     expect(fixed.text).toMatch(/\[truncated: \d+ chars omitted; call get_order_history with page 2\]/);
     expect(fixed.totalPages).toBeGreaterThan(1);
+  });
+
+  it("maps modes to bug sets", () => {
+    expect(bugsForMode("buggy")).toEqual(ALL_BUGS);
+    expect(bugsForMode("fixed")).toEqual(NO_BUGS);
+  });
+
+  it("can repair one contract without repairing the others", async () => {
+    const tools = createShelfmateTools({ bugs: { ...ALL_BUGS, lookupOrder: false } });
+    const lookup = tools.find((t) => t.name === "lookup_order")!;
+    const policy = tools.find((t) => t.name === "check_policy")!;
+    await expect(lookup.execute({ orderId: 1042 })).resolves.toMatchObject({ ok: true });
+    await expect(policy.execute({ topic: "return policy" })).resolves.toEqual({ matches: [] });
   });
 
   it("search_books returns compact, cached results after the fix", async () => {

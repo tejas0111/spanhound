@@ -32,7 +32,7 @@ Then it replays the same task with the fix applied and diffs the two traces.
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
-  site, 75 tests including a real-browser end-to-end test, Docker, and CI.
+  site, 77 tests including a real-browser end-to-end test, Docker, and CI.
 
 ## Demo
 
@@ -220,6 +220,18 @@ Tool contracts first, because they were the cheapest durable fix:
 
 The result: 60% fewer input tokens, zero tool errors, zero findings, and the task passes.
 
+Which fix pays? Holding the agent's recorded behaviour constant and repairing one contract at a time:
+
+| Variant (one contract repaired) | Input tokens | Tool errors | Findings |
+| --- | --: | --: | --: |
+| none (baseline) | 3,251 | 3 | 6 |
+| `lookup_order` | 4,175 | 0 | 4 |
+| `check_policy` | 3,316 | 3 | 5 |
+| `get_order_history` | 3,043 | 3 | 5 |
+
+The obvious fix is not the cheapest. Repairing `lookup_order` erased two findings but **added 924 input tokens**: the retries continued, and each successful call returned a bigger payload to re-send. The history cap was the only single fix that reduced tokens (-208). Findings alone would have fooled me; the token column is why I read both.
+
+
 For the investigator, I capped tool observations in the conversation history
 (`maxObservationChars`), made `run_detectors` return a compact top-5, clipped `get_span` attributes,
 and fixed `context_bloat` to measure the payload that actually appears in later model inputs instead
@@ -270,7 +282,7 @@ npm ci
 npm run demo             # ranked findings, evidence and fixes for the demo run
 npm run replay           # before/after verdict
 npm run eval:detectors   # detector calibration on the labelled corpus
-npm test                 # 75 tests, including a real-browser e2e
+npm test                 # 77 tests, including a real-browser e2e
 npm run build && npm start   # the console on http://localhost:3000
 ```
 
