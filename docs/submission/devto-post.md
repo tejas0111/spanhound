@@ -33,15 +33,14 @@ each cite exact span IDs and quote the payload they blame. Every finding carries
 Then it replays the same task with the fix applied and diffs the two traces.
 
 - **Who it's for:** engineers who already have traces and are staring at a run that "succeeded"
-  but cost too much or answered wrong.
+  but cost too much or answered wrong. It runs per release and per incident, so a regression is a
+  new finding with a span attached, not a vibe in a dashboard.
 - **Model and harness:** a custom TypeScript agent loop (no agent framework), a JSON
   action-per-turn protocol, and pluggable model adapters (any OpenAI-compatible endpoint, or a
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
   site, 70 tests including a real-browser end-to-end test, Docker, and CI.
-- **Why twice:** it runs per release and per incident. The trace shape and the detectors are the
-  same every time, so a regression is a new finding with a span attached, not a vibe in a dashboard.
 
 ## Demo
 
@@ -91,10 +90,9 @@ The part I like most is a custom span, `spanhound.forensics`, which carries the 
 forensics pass as queryable attributes: `spanhound.findings`, `spanhound.detectors`,
 `spanhound.tokens_wasted`, `spanhound.waste_share`.
 
-One more production detail: because Sentry samples at the root, a flat sample rate would drop whole
-agent runs. Spanhound ships a `tracesSampler` that keeps every span with `gen_ai.operation.name` (and
-the routes that serve the agent) at 100%, inherits the parent decision otherwise, and only falls back
-to 20% for unrelated traffic.
+Because Sentry samples at the root, Spanhound ships a `tracesSampler` that keeps every
+`gen_ai` span (and the routes that serve the agent) at 100% and inherits the parent decision otherwise,
+so a whole agent run is never sampled away.
 
 ```ts
 await Sentry.startSpan({
@@ -172,7 +170,11 @@ input tokens, 82 output tokens, 0 findings, task passed.**
 
 Token usage is exact. Wall-clock latency here is milliseconds because the model conversation is
 replayed; the span durations are real but not representative of a live model. The honest latency
-proxy is structure: 6 model calls and 5 tool calls (3 failing retries) before, 3 and 2 after. Cost is
+proxy is structure: 6 model calls and 5 tool calls (3 failing retries) before, 3 and 2 after.
+
+A second task on the same harness (`cheapest-book`, 8-book catalogue): **3 findings and
+6,055 input tokens became 0 findings and 1,164 tokens (-81%)**, and the task went from
+failed to passed. Same detectors, different trace. Cost is
 $0 in the demo because the replay is local. The investigator's own run was the expensive one:
 **10,527 input tokens across 6 model calls.**
 
