@@ -138,6 +138,20 @@ where it started guessing. Finding 01 (`ignored_tool_error`) comes from the last
 error; finding 03 (`silent_empty_result`) comes from `check_policy`. That is the whole method: a
 finding is only a claim about spans you can open.
 
+One finding end to end, so you can check it yourself:
+
+```text
+span 978d881b4cccc737  gen_ai.execute_tool  check_policy  status ok
+  result: {"matches":[]}
+
+span bdc441efcf85a567  gen_ai.chat          status ok
+  output: "...damaged books can be returned within 30 days of purchase..."
+```
+
+The tool succeeded and returned nothing. The next model call answered anyway, and the number it
+used (`30`) appears in no tool result. That is `silent_empty_result` plus `ungrounded_claim`, from two
+spans and two quotes - no dashboard required.
+
 ### 1. How the agent performs (latency, tokens, cost)
 
 The broken Shelfmate run: **6 model calls, 5 tool calls (3 errors), 3,251 input tokens, 120 output
