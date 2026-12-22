@@ -224,6 +224,16 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   headless Chromium refuses (two attempts). Documented; the text evidence was kept instead.
 - **Next target:** unchanged - a Sentry DSN/dashboard would move the same spans to the cloud view.
 
+### Iteration 20 · 2026-12-22 (goal-loop cycle 17, fourth blind panel)
+- Panel 4: **meaningful use 5.3, clarity 7.7, originality 8.7**; rank upper-middle / middle /
+  upper-middle. Up from panel 3's 4.7 / 7.0 / 7.3 (`docs/judge-scorecard.md`).
+- Fixed two panel-4 flaws: removed an internal-doc reference from the post, and changed the span tree
+  to "1 root + 11 child spans" so it no longer looks contradictory with the local Sentry server's
+  "11 spans" line.
+- Docs page updated earlier this cycle for the trace diff, the self-audit and the Sentry local server.
+- **Next target:** unchanged - the cap is Sentry cloud evidence, which needs a DSN and dashboard
+  access.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

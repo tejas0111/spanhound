@@ -110,14 +110,14 @@ await Sentry.startSpan({
 ```
 
 In Sentry this lands under Explore → Agents (Conversations, Traces, LLM Calls) and the
-AI Agents dashboards; `docs/PUBLISHING.md` lists exactly which views to capture.
+AI Agents dashboards.
 
 ## What the Traces Showed
 
 How I read the run - reconstructed from the spans, in the same tree Sentry's AI Spans view shows:
 
 ```text
-invoke_agent Shelfmate                    12 spans · 13 ms · 3,251 in / 120 out
+invoke_agent Shelfmate                    1 root + 11 child spans · 13 ms · 3,251 in / 120 out
 ├── chat authored-replay ×6                3,251 input tokens, 120 output
 └── execute_tool ×5
     ├── lookup_order  error  TypeError     ×3  (identical arguments)
