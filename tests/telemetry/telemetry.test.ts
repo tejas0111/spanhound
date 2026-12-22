@@ -78,8 +78,7 @@ describe("Sentry telemetry", () => {
     expect(graph.toolCalls[0]?.args).toEqual({ limit: 5 });
   }, 20_000);
 
-  it("records tool errors with error status", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "spanhound-"));
+  it("records tool errors with error status", async () => {    const dir = mkdtempSync(join(tmpdir(), "spanhound-"));
     handle = initTelemetry({ spoolDir: dir, runId: "run-2", agentName: "Spanhound" });
 
     await expect(
@@ -99,5 +98,42 @@ describe("Sentry telemetry", () => {
     const graph = buildRunGraph(parsed.value);
     expect(graph.toolCalls[0]?.isError).toBe(true);
     expect(graph.toolCalls[0]?.resultText).toContain("must be a string");
+  }, 20_000);
+
+  it("records non-JSON-serializable tool results without marking them failed", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "spanhound-"));
+    handle = initTelemetry({ spoolDir: dir, runId: "run-3", agentName: "Spanhound" });
+
+    const value = await withToolSpan(
+      { name: "count", agentName: "Spanhound", args: {} },
+      async () => 10n,
+    );
+    expect(value).toBe(10n);
+
+    await handle.flush();
+    const parsed = parseTrace(readFileSync(join(dir, "run-3.json"), "utf8"));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    const graph = buildRunGraph(parsed.value);
+    expect(graph.toolCalls[0]?.isError).toBe(false);
+    expect(graph.toolCalls[0]?.resultText).toBe('"10"');
+  }, 20_000);
+
+  it("releases captured payloads after a flush but keeps the spool history", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "spanhound-"));
+    handle = initTelemetry({ spoolDir: dir, runId: "run-4", agentName: "Spanhound" });
+
+    await withToolSpan({ name: "first", agentName: "Spanhound", args: {} }, async () => ({ ok: 1 }));
+    expect(handle.captured.length).toBeGreaterThan(0);
+    await handle.flush();
+    expect(handle.captured.length).toBe(0);
+
+    const first = JSON.parse(readFileSync(join(dir, "run-4.json"), "utf8")) as { items: unknown[] };
+    expect(first.items.length).toBeGreaterThan(0);
+
+    await withToolSpan({ name: "second", agentName: "Spanhound", args: {} }, async () => ({ ok: 2 }));
+    await handle.flush();
+    const second = JSON.parse(readFileSync(join(dir, "run-4.json"), "utf8")) as { items: unknown[] };
+    expect(second.items.length).toBeGreaterThan(first.items.length);
   }, 20_000);
 });

@@ -38,7 +38,7 @@ Then it replays the same task with the fix applied and diffs the two traces.
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
-  site, 47 tests including a real-browser end-to-end test, Docker, and CI.
+  site, 58 tests including a real-browser end-to-end test, Docker, and CI.
 
 ## Demo
 
@@ -116,7 +116,7 @@ await Sentry.startSpan({
 ### 1. How the agent performs (latency, tokens, cost)
 
 The broken Shelfmate run: **6 model calls, 5 tool calls (3 errors), 3,251 input tokens, 120 output
-tokens, 5 findings, task failed.** The fixed run: **3 model calls, 2 tool calls (0 errors), 1,292
+tokens, 6 findings, task failed.** The fixed run: **3 model calls, 2 tool calls (0 errors), 1,292
 input tokens, 82 output tokens, 0 findings, task passed.**
 
 Token usage is exact. Wall-clock latency here is milliseconds because the model conversation is

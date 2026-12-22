@@ -83,6 +83,12 @@ export function toEpochMs(v: unknown): number | undefined {
 }
 
 function normalizeStatus(raw: unknown): SpanRecord["status"] {
+  if (typeof raw === "object" && raw !== null) {
+    const code = (raw as { code?: unknown }).code;
+    if (code === 2 || code === "2" || code === "ERROR") return "error";
+    if (code === 1 || code === 0 || code === "1" || code === "0") return "ok";
+    return "unknown";
+  }
   if (typeof raw !== "string") return "unknown";
   const s = raw.toLowerCase();
   if (s === "ok" || s === "unset" || s === "success") return "ok";

@@ -11,15 +11,15 @@ export const ignoredToolError: Detector = {
       const next = nextModelCall(graph, call.spanId);
       if (!next) continue;
 
-      const signature = call.resultText.toLowerCase().slice(0, 48).trim();
-      const errorMentioned =
-        (signature.length > 0 && next.inputText.toLowerCase().includes(signature)) ||
-        /error|failed|invalid|exception|typeerror/i.test(next.inputText);
+      // The error is necessarily in the prompt (it was fed back as an observation),
+      // so only the model's response can show whether it acted on it.
       const outputAcknowledges =
         /error|failed|invalid|could not|couldn't|unable|retry|instead/i.test(next.text) ||
-        next.toolRequests.some((req) => req.name === call.tool);
+        next.toolRequests.some((req) => req.name === call.tool) ||
+        // JSON-protocol agents name the tool in plain text instead of structured calls.
+        next.text.includes(call.tool);
 
-      if (errorMentioned || outputAcknowledges) continue;
+      if (outputAcknowledges) continue;
 
       findings.push({
         id: `ignored_tool_error:${call.tool}:${shortHash(call.spanId)}`,
@@ -28,8 +28,8 @@ export const ignoredToolError: Detector = {
         score: 84,
         title: `${call.tool} failed and the model moved on`,
         explanation:
-          `The tool span ended with an error, but the next model call neither contained the error text nor retried the tool. ` +
-          `The agent is reasoning from a result it never received.`,
+          `The tool span ended with an error, but the next model response neither mentioned it nor retried the tool. ` +
+          `The agent answered as if the call had succeeded, even though the error was in its prompt.`,
         evidence: [
           {
             spanId: call.spanId,

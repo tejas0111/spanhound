@@ -47,9 +47,9 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 
 ## Measured demo results
 
-Buggy run: 6 model calls, 5 tool calls (3 errors), 3,251 input tokens, 120 output, 5 findings, task FAILED.
+Buggy run: 6 model calls, 5 tool calls (3 errors), 3,251 input tokens, 120 output, 6 findings, task FAILED.
 Fixed run: 3 model calls, 2 tool calls (0 errors), 1,292 input tokens, 82 output, 0 findings, task PASSED.
-Delta: input tokens -60%, tool errors 3 → 0, findings 5 → 0.
+Delta: input tokens -60%, tool errors 3 → 0, findings 6 → 0.
 
 ## Decisions
 

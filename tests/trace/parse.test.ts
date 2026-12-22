@@ -106,6 +106,36 @@ describe("parseTrace", () => {
     });
   });
 
+  it("maps OTel status objects to error and ok", () => {
+    const traceWith = (code: number) => ({
+      resourceSpans: [
+        {
+          scopeSpans: [
+            {
+              spans: [
+                {
+                  spanId: `s${code}`,
+                  startTimeUnixNano: "1700000000000000000",
+                  endTimeUnixNano: "1700000001000000000",
+                  status: { code, message: "boom" },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    const errored = parseTrace(traceWith(2));
+    expect(errored.ok).toBe(true);
+    if (!errored.ok) return;
+    expect(errored.value[0]?.status).toBe("error");
+
+    const ok = parseTrace(traceWith(1));
+    expect(ok.ok).toBe(true);
+    if (!ok.ok) return;
+    expect(ok.value[0]?.status).toBe("ok");
+  });
+
   it("dedupes spans by spanId, keeping the richer record", () => {
     const result = parseTrace([
       { span_id: "x", start_timestamp: 1, timestamp: 2, op: "a" },

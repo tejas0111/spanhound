@@ -22,7 +22,7 @@ wow moment (20s), close (10s). Voice: calm, plain, no buzzwords.
    analyzes. So its own investigation shows up in the AI Agents dashboard: model calls, tool calls,
    token usage, one conversation. And when the fixed run replays, the before and after are two traces
    you can put side by side. Three thousand two hundred and fifty-one input tokens became one
-   thousand two hundred and ninety-two. Five findings became zero. The task failed, then it passed."
+   thousand two hundred and ninety-two. Six findings became zero. The task failed, then it passed."
 
 5. **close** - "Spanhound. Bring a trace, leave with a diagnosis. Open source, and the demo is live."
 
@@ -35,5 +35,5 @@ wow moment (20s), close (10s). Voice: calm, plain, no buzzwords.
 - "7 detectors · every finding cites span IDs"
 - "Traced with Sentry gen_ai spans"
 - "3,251 → 1,292 input tokens"
-- "5 → 0 findings · FAIL → PASS"
+- "6 → 0 findings · FAIL → PASS"
 - "Spanhound · bring a trace, leave with a diagnosis"

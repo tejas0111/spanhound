@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as Sentry from "@sentry/node";
 
@@ -79,6 +79,9 @@ export function initTelemetry(options: TelemetryOptions): TelemetryHandle {
     async flush() {
       await Sentry.flush(2000);
       if (handle.mode === "spool") writeSpool(handle, options);
+      // Free the payloads; the spool file keeps the full history.
+      handle.captured.length = 0;
+      handle.envelopeItems.length = 0;
     },
     async shutdown() {
       await Sentry.close(2000);
@@ -113,8 +116,15 @@ export function initTelemetry(options: TelemetryOptions): TelemetryHandle {
 
 function writeSpool(handle: TelemetryHandle, options: TelemetryOptions): void {
   mkdirSync(options.spoolDir, { recursive: true });
-  const items = handle.captured.map((payload) => ({ type: "span", payload }));
   const file = join(options.spoolDir, `${options.runId}.json`);
+  let previous: unknown[] = [];
+  try {
+    const existing = JSON.parse(readFileSync(file, "utf8")) as { items?: unknown[] };
+    previous = existing.items ?? [];
+  } catch {
+    // first flush
+  }
+  const items = [...previous, ...handle.captured.map((payload) => ({ type: "span", payload }))];
   writeFileSync(
     file,
     `${JSON.stringify(

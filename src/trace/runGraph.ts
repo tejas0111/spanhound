@@ -78,6 +78,19 @@ export function messagesText(messages: Message[]): string {
   return messages.map(messageText).filter(Boolean).join("\n");
 }
 
+/** Every part's content, including tool responses, so context checks see re-sent payloads. */
+export function messagesRawText(messages: Message[]): string {
+  return messages
+    .map((message) =>
+      message.parts
+        .map((part) => part.content ?? "")
+        .filter(Boolean)
+        .join("\n"),
+    )
+    .filter(Boolean)
+    .join("\n");
+}
+
 export function extractToolRequests(messages: Message[]): ToolRequest[] {
   const out: ToolRequest[] = [];
   for (const message of messages) {
@@ -221,7 +234,7 @@ export function buildRunGraph(
       text: messagesText(outputMessages),
       toolRequests: extractToolRequests(outputMessages),
       inputMessageCount: inputMessages.length,
-      inputText: messagesText(inputMessages),
+      inputText: messagesRawText(inputMessages),
     };
   });
 
@@ -287,14 +300,15 @@ export function buildRunGraph(
   const taskFromRoot = root
     ? messagesText(parseMessages(root.attributes["gen_ai.input.messages"]))
     : "";
+  const primary = root ?? ordered[0];
   const task =
     options.task ??
     (taskFromRoot.trim() ||
-      spanAttrString(root ?? ordered[0]!, "spanhound.task") ||
+      (primary ? spanAttrString(primary, "spanhound.task") : undefined) ||
       "(no task recorded)");
   const patient =
     options.patient ??
-    spanAttrString(root ?? ordered[0]!, "gen_ai.agent.name") ??
+    (primary ? spanAttrString(primary, "gen_ai.agent.name") : undefined) ??
     root?.name.replace(/^invoke_agent\s*/, "") ??
     "unknown-agent";
 

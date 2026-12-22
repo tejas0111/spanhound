@@ -137,4 +137,28 @@ describe("buildRunGraph", () => {
     expect(graph.wallMs).toBe(4000);
     expect(graph.startedAtMs).toBe(1000);
   });
+
+  it("returns an empty graph instead of throwing when there are no spans", () => {
+    const graph = buildRunGraph([]);
+    expect(graph.modelCalls).toEqual([]);
+    expect(graph.toolCalls).toEqual([]);
+    expect(graph.task).toBe("(no task recorded)");
+    expect(graph.patient).toBe("unknown-agent");
+    expect(graph.usage.totalTokens).toBe(0);
+  });
+
+  it("includes tool response parts in the model input text", () => {
+    const c = chat({
+      attributes: {
+        ...chat().attributes,
+        "gen_ai.input.messages": JSON.stringify([
+          {
+            role: "tool",
+            parts: [{ type: "tool_call_response", id: "c1", name: "read", content: "PAYLOAD-123" }],
+          },
+        ]),
+      },
+    });
+    expect(buildRunGraph([c]).modelCalls[0]?.inputText).toContain("PAYLOAD-123");
+  });
 });

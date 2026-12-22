@@ -31,6 +31,19 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? `${error.name}: ${error.message}` : String(error);
 }
 
+/** JSON that survives BigInt and circular tool results instead of turning them into errors. */
+function safeJson(value: unknown): string {
+  try {
+    return (
+      JSON.stringify(value, (_key, item) =>
+        typeof item === "bigint" ? item.toString() : item,
+      ) ?? "null"
+    );
+  } catch {
+    return JSON.stringify(String(value));
+  }
+}
+
 function markSpanError(
   span: {
     setStatus: (status: { code: 2; message?: string }) => unknown;
@@ -135,7 +148,7 @@ export async function withToolSpan<T>(options: ToolSpanOptions, fn: () => Promis
     async (span) => {
       try {
         const result = await fn();
-        span.setAttribute("gen_ai.tool.call.result", JSON.stringify(result));
+        span.setAttribute("gen_ai.tool.call.result", safeJson(result));
         return result;
       } catch (error) {
         span.setAttribute(

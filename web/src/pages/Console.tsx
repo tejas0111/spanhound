@@ -314,7 +314,7 @@ export function Console() {
               {entry.kind === "broken" ? (
                 <div className="banner signal" role="status">
                   <span>
-                    This run looks healthy and produced an unsupported answer. Five findings below.
+                    This run looks healthy and produced an unsupported answer. {report.findings.length} findings below.
                   </span>
                   <button type="button" className="btn" style={{ padding: "2px 8px" }} onClick={() => selectRun("fixed")}>
                     Replay with fix →

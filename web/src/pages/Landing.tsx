@@ -212,7 +212,7 @@ export function Landing() {
                 <div className="panel-body">
                   <p className="mono" style={{ fontSize: 12, margin: 0 }}>
                     {comparison?.verdict ??
-                      "Task success failed before and passed after; input tokens down 60%; tool errors 3 → 0; findings 5 → 0."}
+                      "Task success failed before and passed after; input tokens down 60%; tool errors 3 → 0; findings 6 → 0."}
                   </p>
                   <div className="mt4">
                     <Link className="btn btn-signal" to="/app">

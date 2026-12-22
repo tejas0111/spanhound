@@ -4,6 +4,10 @@ import { clip } from "../util.js";
 /** Numbers (with optional currency/percent) asserted in prose. */
 const NUMBER = /(?:[$€£]\s?)?\d[\d,]*(?:\.\d+)?\s?(?:%|days?|hours?|minutes?|items?|orders?|books?)?/gi;
 
+/** Dates and dotted versions are identifiers, not assertions of quantity. */
+const DATE_OR_VERSION =
+  /\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?Z?)?\b|(?<![\$€£])\b\d+\.\d+(?:\.\d+)*\b/g;
+
 function normalize(token: string): string {
   return token
     .toLowerCase()
@@ -35,7 +39,10 @@ export const ungroundedClaim: Detector = {
     ]);
 
     // "30-day" and "30 days" are the same claim: join the unit before matching.
-    const claimText = answer.replace(/(\d)\s?-\s?(?=[a-z%])/gi, "$1 ");
+    // Dates and versions are masked first so 2024-03-05 is not read as three claims.
+    const claimText = answer
+      .replace(DATE_OR_VERSION, " ")
+      .replace(/(\d)\s?-\s?(?=[a-z%])/gi, "$1 ");
     const claims = [...claimText.matchAll(NUMBER)]
       .map((match) => match[0].trim())
       .filter((token) => /\d/.test(token))

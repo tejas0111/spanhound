@@ -67,7 +67,7 @@ The demo patient is **Shelfmate**, a support agent for an independent bookstore,
 | Tool calls | 5 (3 errors) | 2 (0 errors) | errors 3 -> 0 |
 | Input tokens | 3,251 | 1,292 | **down 60%** |
 | Output tokens | 120 | 82 | -38 |
-| Findings | 5 | 0 | **5 -> 0** |
+| Findings | 6 | 0 | **6 -> 0** |
 | Task outcome | FAILED | PASSED | fixed |
 
 The interesting part is not that the fixed run is cheaper. It is that the buggy run *looked* fine: it produced a fluent answer. The trace shows the answer was built on a failed tool call and an invented policy.

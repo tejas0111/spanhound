@@ -30,6 +30,7 @@ function base(op: string, extra: Partial<SpanRecord> = {}): SpanRecord {
 function chat(opts: {
   text?: string;
   inputText?: string;
+  inputParts?: unknown[];
   toolCalls?: Array<{ name: string; args: Record<string, unknown> }>;
   inputTokens?: number;
 }): SpanRecord {
@@ -46,7 +47,10 @@ function chat(opts: {
       "gen_ai.usage.input_tokens": opts.inputTokens ?? 100,
       "gen_ai.usage.output_tokens": 10,
       "gen_ai.input.messages": JSON.stringify([
-        { role: "user", parts: [{ type: "text", content: opts.inputText ?? "task" }] },
+        {
+          role: "user",
+          parts: opts.inputParts ?? [{ type: "text", content: opts.inputText ?? "task" }],
+        },
       ]),
       "gen_ai.output.messages": JSON.stringify([{ role: "assistant", parts }]),
     },
@@ -143,6 +147,15 @@ describe("detectors", () => {
     expect(findings[0]?.metrics.attempts).toBe(3);
   });
 
+  it("retry_storm ignores consecutive distinct calls to the same tool", () => {
+    const spans = [
+      tool({ name: "get_order", args: { id: 1 }, result: "order 1" }),
+      tool({ name: "get_order", args: { id: 2 }, result: "order 2" }),
+      tool({ name: "get_order", args: { id: 3 }, result: "order 3" }),
+    ];
+    expect(retryStorm.run(graphOf(spans))).toHaveLength(0);
+  });
+
   it("ungrounded_claim catches a number no tool returned", () => {
     const spans = [
       tool({ name: "order", result: JSON.stringify({ total: 120 }) }),
@@ -151,6 +164,48 @@ describe("detectors", () => {
     const findings = ungroundedClaim.run(graphOf(spans));
     expect(findings).toHaveLength(1);
     expect(findings[0]?.metrics.unsupportedClaims).toBe(1);
+  });
+
+  it("ungrounded_claim ignores dates and dotted versions", () => {
+    const spans = [
+      tool({ name: "order", result: JSON.stringify({ orderId: 1042, total: 120 }) }),
+      chat({ text: "Order 1042 was delivered on 2024-03-05 and cost $120." }),
+    ];
+    expect(ungroundedClaim.run(graphOf(spans))).toHaveLength(0);
+  });
+
+  it("ignored_tool_error fires when the error was in the prompt but the answer ignored it", () => {
+    const spans = [
+      tool({ name: "lookup_order", result: '{"error":"TypeError: bad id"}', error: true }),
+      chat({
+        text: "Your order is on its way.",
+        inputText: 'OBSERVATION from lookup_order: {"error":"TypeError: bad id"}',
+      }),
+    ];
+    expect(ignoredToolError.run(graphOf(spans))).toHaveLength(1);
+  });
+
+  it("context_bloat sees payloads re-sent as tool response parts", () => {
+    const big = "lorem ipsum dolor ".repeat(200);
+    const spans = [
+      tool({ name: "read_doc", result: big }),
+      chat({
+        text: "step",
+        inputTokens: 300,
+        inputParts: [{ type: "tool_call_response", id: "c1", name: "read_doc", content: big.slice(0, 600) }],
+      }),
+      chat({
+        text: "step",
+        inputTokens: 300,
+        inputParts: [{ type: "tool_call_response", id: "c1", name: "read_doc", content: big.slice(0, 600) }],
+      }),
+      chat({
+        text: "step",
+        inputTokens: 300,
+        inputParts: [{ type: "tool_call_response", id: "c1", name: "read_doc", content: big.slice(0, 600) }],
+      }),
+    ];
+    expect(contextBloat.run(graphOf(spans))).toHaveLength(1);
   });
 
   it("truncated_context fires when a cut payload is followed by not-found", () => {

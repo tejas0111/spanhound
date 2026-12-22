@@ -95,6 +95,10 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
             agentName: options.agentName,
             inputMessages: toSentryMessages(history),
             systemInstructions: system,
+            toolDefinitions: tools.map((tool) => ({
+              name: tool.name,
+              description: tool.description,
+            })),
             temperature: options.temperature ?? 0,
             ...(options.maxTokens !== undefined ? { maxTokens: options.maxTokens } : {}),
           },
@@ -108,6 +112,8 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
               });
               return {
                 ...result,
+                responseModel: result.model,
+                ...(result.id ? { responseId: result.id } : {}),
                 toolRequests: result.toolCalls,
               };
             },
@@ -183,7 +189,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
         }
 
         history.push({ role: "assistant", content: response.text });
-        const observationText = JSON.stringify(observation);
+        const observationText = JSON.stringify(observation) ?? String(observation);
         const budget = options.maxObservationChars;
         const storedObservation =
           budget !== undefined && observationText.length > budget

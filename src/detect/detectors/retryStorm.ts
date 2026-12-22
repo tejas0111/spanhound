@@ -1,6 +1,16 @@
 import type { Detector } from "../types.js";
 import { clip, shortHash, stableStringify } from "../util.js";
 
+/** Two attempts belong to the same storm only if they repeat the call or the failure. */
+function sameAttempt(
+  a: { tool: string; args: Record<string, unknown>; isError: boolean; resultText: string },
+  b: { tool: string; args: Record<string, unknown>; isError: boolean; resultText: string },
+): boolean {
+  if (a.tool !== b.tool) return false;
+  if (stableStringify(a.args) === stableStringify(b.args)) return true;
+  return a.isError && b.isError && a.resultText.slice(0, 64) === b.resultText.slice(0, 64);
+}
+
 export const retryStorm: Detector = {
   id: "retry_storm",
   title: "Retry storm",
@@ -41,7 +51,7 @@ export const retryStorm: Detector = {
 
     for (const call of graph.toolCalls) {
       const prev = run[run.length - 1];
-      if (prev && prev.tool === call.tool) run.push(call);
+      if (prev && sameAttempt(prev, call)) run.push(call);
       else {
         flush();
         run = [call];
