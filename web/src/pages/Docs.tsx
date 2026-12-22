@@ -194,12 +194,23 @@ npx tsx src/cli.ts analyze fixtures/traces/shelfmate-damaged-return-buggy.json -
             </p>
           </Section>
 
-          <Section id="replay" title="Replay">
+          <Section id="replay" title="Replay and the trace diff">
             <p>
               A finding without a measured after-state is a hypothesis. Replay applies a fix set to
               the same task, runs the patient again, and compares the traces: input tokens, model
               calls, tool errors, findings and task success. The demo's verdict is computed from the
               two frozen runs, not written by hand.
+            </p>
+            <p>
+              The console's <strong>trace diff</strong> goes one level deeper: it matches findings by
+              detector, counts tool calls per tool before and after, and shows which pathologies were
+              resolved, persisted or introduced. Select the fixed run in the console to see it.
+            </p>
+            <p>
+              Spanhound also audits itself. The investigator run is captured with the same Sentry
+              instrumentation, analyzed by the same detectors, fixed, and re-run - the console lists{" "}
+              <code>investigator · before</code> and <code>investigator · after</code> next to the
+              patient runs.
             </p>
           </Section>
 
@@ -291,7 +302,9 @@ spanhound replay [--json]`}</code>
               With <code>SENTRY_DSN</code> set, spans go to your Sentry project. Without it, the SDK
               runs against a placeholder DSN and a file transport, writing the exact same envelopes to{" "}
               <code>spool/&lt;runId&gt;.json</code>. Instrumentation is identical in both modes; only
-              the destination changes. Set <code>dataCollection.genAI</code> if you handle sensitive
+              the destination changes. <code>npm run sentry:local</code> streams the same spans into
+              Sentry's local dev server (the Sentry CLI's Local sidecar) when you want to inspect them
+              without an account. Set <code>dataCollection.genAI</code> if you handle sensitive
               prompts.
             </p>
           </Section>
