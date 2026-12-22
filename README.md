@@ -72,6 +72,8 @@ The demo patient is **Shelfmate**, a support agent for an independent bookstore,
 
 The interesting part is not that the fixed run is cheaper. It is that the buggy run *looked* fine: it produced a fluent answer. The trace shows the answer was built on a failed tool call and an invented policy.
 
+A second task on the same harness (`cheapest-book`): **3 findings and 6,055 input tokens became 0 findings and 1,164 tokens (-81%)**, and the task went from failed to passed. Same detectors, different trace.
+
 ### The investigator audits itself
 
 The same detectors run on Spanhound's own investigator trace. The first investigation was captured, audited, then fixed:

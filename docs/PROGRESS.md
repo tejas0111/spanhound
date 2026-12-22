@@ -97,6 +97,17 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - **Top open risk:** the Sentry evidence requirement. **Next target:** keep polishing clarity and
   the demo; the three credential-blocked axes stay at the top of the backlog.
 
+### Iteration 8 · 2026-12-22 (goal-loop cycle 5)
+- Disk exhaustion blocked the first video-capture attempt (ENOSPC; `/data` and `/` were both ~100%
+  from other sessions' caches). Cleared my own npm cache and retried successfully. This is the second
+  disk-caused failure in the project; documented per the rules instead of deleting other users' data.
+- Re-captured every video still against the current console (6 runs: two patient tasks, the
+  investigator before/after) and started the re-render.
+- README now reports the second task's measured numbers; added `docs/submission/README.md` as the
+  package index.
+- Scores unchanged: blind panel 4.7 / 7.0 / 8.0. **Next target:** verify the new render, then keep
+  tightening clarity and demo quality.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
