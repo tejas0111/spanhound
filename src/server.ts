@@ -111,6 +111,14 @@ export function createApp(): Hono {
   });
 
   const webDist = "./web/dist";
+  // Submission media lives with the docs; no need to duplicate it into the build.
+  app.use(
+    "/screens/*",
+    serveStatic({
+      root: "./docs/assets/screens",
+      rewriteRequestPath: (path) => path.replace(/^\/screens/, ""),
+    }),
+  );
   // The demo video lives with the other video artifacts; no need to duplicate it into the build.
   app.use(
     "/demo/*",

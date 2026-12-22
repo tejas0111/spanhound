@@ -25,6 +25,12 @@ describe("API", () => {
     expect(body.comparison.deltas.inputTokens).toBeLessThan(0);
   });
 
+  it("serves submission screenshots from docs/assets without duplicating them", async () => {
+    const res = await app.request("/screens/console-broken.png");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("image/png");
+  });
+
   it("rejects malformed trace input with a typed error", async () => {
     const res = await app.request("/api/analyze", {
       method: "POST",
@@ -36,8 +42,7 @@ describe("API", () => {
     expect(body.error.code).toBe("unrecognized_shape");
   });
 
-  it("analyzes a valid span array", async () => {
-    const res = await app.request("/api/analyze", {
+  it("analyzes a valid span array", async () => {    const res = await app.request("/api/analyze", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
