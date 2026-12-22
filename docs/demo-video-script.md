@@ -7,10 +7,10 @@ wow moment (20s), close (10s). Voice: calm, plain, no buzzwords.
 
 1. **hook** - "My agent finished. Every span was green. And the answer was still wrong."
 
-2. **problem** - "Here's what the dashboard doesn't tell you. A tool failed three times in a row,
-   and its error never reached the model. One huge tool result was re-sent on every turn. And the
-   final answer cited a return window that no tool ever returned. Nothing crashed. Nothing turned
-   red."
+2. **problem** - "Here's what the dashboard doesn't tell you. A tool failed three times in a row
+   with the same arguments, and the model kept repeating the call instead of changing it. One huge
+   tool result was re-sent on every turn. And the final answer cited a return window that no tool
+   ever returned. Nothing crashed. Nothing turned red."
 
 3. **solution** - "So I built Spanhound. It reads one agent run and rebuilds it: every model call,
    every tool call, every token. Then seven detectors go to work. Each finding cites the exact span

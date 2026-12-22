@@ -7,7 +7,7 @@ tags: devchallenge, sentrychallenge, ai, agents
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
 Every span in my support agent's trace was green. The answer was still wrong, and the trace already
-contained the reason: a failed tool call the model never saw, and a policy lookup that returned
+contained the reason: a tool call that failed three times with identical arguments, and a policy lookup that returned
 nothing and got answered anyway.
 
 So I built **Spanhound**, an agent that reads one agent run and tells you what actually went wrong,
@@ -93,7 +93,7 @@ Reading that span:
 - `status: error` plus `error.type: TypeError` - this is what fills the Tool Errors widget and marks the span red in the AI Spans view.
 - `gen_ai.tool.call.arguments` - the model passed `{"orderId":1042}`, a number, while the implementation wanted a string.
 - `gen_ai.tool.call.result` - the exact `TypeError` the model received as its next observation.
-- The next `chat` span's input does **not** contain that string, and it re-requests the same tool. That gap is finding 01.
+- The next `chat` span's input **does** contain that string - and it re-requests the same tool with the same arguments. The model saw the error and repeated the call. That is finding 01.
 
 Without an account you can still inspect the exact span payloads the SDK produced:
 
@@ -103,7 +103,7 @@ jq '[.items[].payload | select(.attributes["sentry.op"] | startswith("gen_ai"))]
 # 12 span items: 1 invoke_agent root + 6 chat + 5 execute_tool (Sentry counts the 11 children)
 ```
 
-That spool file is the same data Sentry ingests; it is what the trace excerpt above was taken from.
+That spool file is the same data Sentry ingests. The span excerpt above comes from the frozen demo trace (`fixtures/traces/shelfmate-damaged-return-buggy.json`), which was captured the same way.
 
 The part I like most is a custom span, `spanhound.forensics`, which carries the outcome of the
 forensics pass as queryable attributes: `spanhound.findings`, `spanhound.detectors`,
@@ -188,9 +188,9 @@ $0 in the demo because the replay is local. The investigator's own run was the e
 
 ### 2. What went wrong
 
-- **A retry loop with an error the model never saw.** `lookup_order` was called three times with
-  identical arguments. The tool threw `TypeError: orderId must be a string, received number`, and the
-  next model calls neither contained that error nor changed strategy.
+- **A retry loop over an error the model kept ignoring.** `lookup_order` was called three times with
+  identical arguments. The tool threw `TypeError: orderId must be a string, received number`; the error
+  was fed back in the next prompt, and the model repeated the same call anyway.
 - **A silent empty result answered as fact.** `check_policy` returned `{ matches: [] }` with a
   success status. Two model calls later the answer stated a 30-day return window.
 - **An ungrounded claim.** The final answer asserted `30 days` and `3-5 business days`; no tool

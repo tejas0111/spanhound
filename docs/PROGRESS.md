@@ -234,6 +234,18 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - **Next target:** unchanged - the cap is Sentry cloud evidence, which needs a DSN and dashboard
   access.
 
+### Iteration 21 · 2026-12-22 (goal-loop cycle 18, fifth blind panel)
+- Panel 5: **meaningful use 5.7, clarity 7.3, originality 8.0**; rank upper-middle / upper-middle /
+  middle (`docs/judge-scorecard.md`).
+- Two real factual errors were caught and fixed:
+  - The opening and the retry bullet said the model "never saw" the tool error. The fixture shows
+    the error was in its prompt and the model repeated the identical call anyway. Corrected in the
+    post, the span annotation and the video narration (re-rendered).
+  - The span excerpt was attributed to `spool/sentry-demo-buggy.json`; that span lives in the frozen
+    demo trace `fixtures/traces/shelfmate-damaged-return-buggy.json`. The post now says so.
+- The sandbox restarted mid-cycle; the app server and the video render were restarted.
+- **Next target:** unchanged - cloud Sentry evidence needs a DSN and dashboard access.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
