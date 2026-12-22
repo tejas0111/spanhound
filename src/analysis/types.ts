@@ -1,4 +1,5 @@
 import type { Finding, RunScore } from "../detect/types.js";
+import type { TraceDiff } from "./diff.js";
 
 export interface SpanView {
   spanId: string;
@@ -53,6 +54,7 @@ export interface ComparisonReport {
     findings: number;
     steps: number;
   };
+  diff: TraceDiff;
   verdict: string;
 }
 

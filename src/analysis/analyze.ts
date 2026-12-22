@@ -2,6 +2,7 @@ import type { Investigation } from "../agent/investigator.js";
 import { runDetectors } from "../detect/engine.js";
 import { scoreRun } from "../detect/rank.js";
 import type { RunGraph, SpanRecord } from "../trace/types.js";
+import { diffReports } from "./diff.js";
 import type {
   AnalysisReport,
   ComparisonReport,
@@ -170,6 +171,7 @@ export function compareReports(
       findings: after.score.total - before.score.total,
       steps: after.run.steps - before.run.steps,
     },
+    diff: diffReports(before, after),
     verdict:
       `Task success ${taskSuccess.before ? "passed" : "failed"} before and ${taskSuccess.after ? "passed" : "failed"} after; ` +
       `input tokens ${pct <= 0 ? "down" : "up"} ${Math.abs(pct)}% (${Math.abs(inputTokens).toLocaleString()}); ` +

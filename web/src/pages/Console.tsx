@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { analyzeTrace, getDemo } from "../api";
 import { Severity } from "../components/FindingCard";
 import { Waterfall, tagsFromFindings } from "../components/Waterfall";
-import type { AnalysisReport, RunEntry, SpanView } from "../types";
+import type { AnalysisReport, RunEntry, SpanView, TraceDiff } from "../types";
 
 type MobileTab = "run" | "findings" | "evidence";
 
@@ -81,6 +81,63 @@ function SpanInspector({ span, onClose }: { span: SpanView; onClose: () => void 
           <div key={key} style={{ borderTop: "1px dotted var(--console-rule)", padding: "4px 0" }}>
             <div style={{ color: "var(--console-60)", fontSize: 9, textTransform: "uppercase" }}>{key}</div>
             <div style={{ overflowWrap: "anywhere", color: "var(--console-ink)" }}>{value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TraceDiffPanel({ diff }: { diff: TraceDiff }) {
+  const row = (label: string, before: number, after: number, suffix?: string) => (
+    <div className="compare-row" key={label}>
+      <span>{label}</span>
+      <span>
+        {before.toLocaleString()} → {after.toLocaleString()}{" "}
+        <span className={after <= before ? "pass" : "fail"}>{suffix ?? (after <= before ? "better" : "worse")}</span>
+      </span>
+    </div>
+  );
+  return (
+    <div className="panel" style={{ marginBottom: 16 }}>
+      <div className="panel-head">
+        <span>
+          <span className="dot" /> Trace diff
+        </span>
+        <span>same task · patched config</span>
+      </div>
+      <div className="panel-body" style={{ fontFamily: "var(--mono)", fontSize: 11 }}>
+        {row(
+          "input tokens",
+          diff.inputTokens.before,
+          diff.inputTokens.after,
+          `-${diff.inputTokens.savedPct}%`,
+        )}
+        {row("model calls", diff.modelCalls.before, diff.modelCalls.after)}
+        {row("tool errors", diff.toolErrors.before, diff.toolErrors.after)}
+        {row("steps", diff.steps.before, diff.steps.after)}
+        <div className="metric-label" style={{ marginTop: 12 }}>
+          Findings resolved
+        </div>
+        {diff.findings.length === 0 ? <div className="muted">none</div> : null}
+        {diff.findings.map((finding) => (
+          <div className="compare-row" key={finding.key}>
+            <span>{finding.key}</span>
+            <span>
+              {finding.before} →{" "}
+              <span className={finding.after === 0 ? "pass" : "fail"}>{finding.after}</span>
+            </span>
+          </div>
+        ))}
+        <div className="metric-label" style={{ marginTop: 12 }}>
+          Tool calls
+        </div>
+        {diff.tools.map((tool) => (
+          <div className="compare-row" key={tool.key}>
+            <span>{tool.key}</span>
+            <span>
+              {tool.before} → {tool.after}
+            </span>
           </div>
         ))}
       </div>
@@ -396,6 +453,10 @@ export function Console() {
         >
           {selectedSpan ? (
             <SpanInspector span={selectedSpan} onClose={() => setSelectedSpanId(undefined)} />
+          ) : null}
+
+          {entry?.kind === "fixed" && report?.comparison?.diff ? (
+            <TraceDiffPanel diff={report.comparison.diff} />
           ) : null}
 
           {report ? (

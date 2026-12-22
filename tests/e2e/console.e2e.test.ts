@@ -91,6 +91,11 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     await visible(page.getByText("No findings"));
     expect(await page.locator(".side-finding").count()).toBe(0);
 
+    // The span-level diff explains what the fix changed.
+    await visible(page.getByText("Trace diff"));
+    await visible(page.locator(".compare-row", { hasText: "retry_storm" }));
+    await visible(page.locator(".compare-row", { hasText: "input tokens" }));
+
     expect(errors).toEqual([]);
     await page.close();
   }, 90_000);

@@ -26,6 +26,17 @@ describe("demo bundle", () => {
       }
     }
   });
+
+  it("produces a span-level diff that explains the replay", () => {
+    const diff = bundle.comparison.diff;
+    expect(diff.inputTokens.saved).toBeGreaterThan(0);
+    expect(diff.inputTokens.savedPct).toBeGreaterThan(50);
+    const retry = diff.findings.find((finding) => finding.key === "retry_storm");
+    expect(retry).toEqual({ key: "retry_storm", before: 1, after: 0 });
+    const lookup = diff.tools.find((tool) => tool.key === "lookup_order");
+    expect(lookup?.after).toBeLessThan(lookup?.before ?? 0);
+    expect(diff.toolErrors.after).toBe(0);
+  });
 });
 
 describe("markdown report", () => {

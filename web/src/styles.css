@@ -1440,6 +1440,22 @@ button {
   color: var(--console-60);
 }
 
+.console-page .compare-row {
+  border-bottom-color: var(--console-rule);
+}
+
+.console-page .compare-row span:first-child {
+  color: var(--console-60);
+}
+
+.console-page .pass {
+  color: #8fbfa3;
+}
+
+.console-page .fail {
+  color: #f0a08c;
+}
+
 .console-page .metric-value {
   font-family: var(--mono);
   font-size: 1.3rem;

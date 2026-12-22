@@ -65,6 +65,21 @@ export interface RunScore {
   topFindingId?: string;
 }
 
+export interface CountDelta {
+  key: string;
+  before: number;
+  after: number;
+}
+
+export interface TraceDiff {
+  findings: CountDelta[];
+  tools: CountDelta[];
+  modelCalls: CountDelta;
+  toolErrors: CountDelta;
+  steps: CountDelta;
+  inputTokens: { before: number; after: number; saved: number; savedPct: number };
+}
+
 export interface ComparisonReport {
   before: { runId: string; taskSuccess: boolean; summary: RunSummary; score: RunScore };
   after: { runId: string; taskSuccess: boolean; summary: RunSummary; score: RunScore };
@@ -76,6 +91,7 @@ export interface ComparisonReport {
     findings: number;
     steps: number;
   };
+  diff: TraceDiff;
   verdict: string;
 }
 
