@@ -13,7 +13,7 @@ applied where possible; environmental blockers are stated, not hidden.
 | Demo impact | 8 | 85s captioned 1080p video plus a live public console. | Video rendered from real console captures; public URL deployed. | The demo model conversation is a labelled authored replay, and Sentry's dashboard cannot be shown. |
 | Code quality | 9 | Strict TypeScript, pure modules, 58 tests including a real-browser e2e, lint and typecheck clean, typed errors. | Detector precision fixes driven by the self-audit. | - |
 | Documentation | 9 | README, 4 ADRs, architecture with 3 Mermaid diagrams, product spec, design system, docs site with API reference and tutorial, honesty section. | README updated with live URL, screenshots, video and self-audit table. | - |
-| Reproducibility | 9 | One-command demo with no key, Docker + compose, CI matrix, lockfile validated with `npm ci --dry-run`, seeded fixtures. | - | Docker image not built here (no Docker daemon in the sandbox). |
+| Reproducibility | 9 | One-command demo with no key, Docker + compose, CI matrix, lockfile validated with `npm ci --dry-run`, seeded fixtures. Verified in a clean clone: `npm ci` → typecheck → 58/58 tests → production build. | - | Docker image not built here (no Docker daemon in the sandbox). |
 
 Average: **8.9**. Two axes below 9: Sentry integration quality and demo impact, both limited by the
 same missing credential. They cannot be fixed from inside this environment; the submission draft
