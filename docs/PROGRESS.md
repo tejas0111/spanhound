@@ -167,6 +167,15 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Re-verified: 70/70 tests; live site has no console errors and no dead same-origin links.
 - **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or a public repo token.
 
+### Iteration 15 · 2026-12-22 (goal-loop cycle 12)
+- Bonus section made concrete, since the challenge explicitly rewards it: the three broken
+  `lookup_order` span IDs with the shared TypeError, the 27% / ~40% wasted-token numbers with the
+  10,527 → 4,452 (-58%) fix, and how `setConversationId` groups each run into one conversation.
+- Re-verified: 70/70 tests; live site with no console errors and no dead same-origin links.
+- Fresh-clone verification repeated after the recent changes: `git clone` → `npm ci` (124 packages) → typecheck → 70/70 tests → production build. All green.
+- Dispatched an independent accessibility audit (subagent); findings applied when they arrive.
+- **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
