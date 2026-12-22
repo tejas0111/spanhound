@@ -313,6 +313,15 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - No further non-credential improvement remains that would change the judged outcome. The loop is
   blocked on Sentry access, a model endpoint and a public repository.
 
+### Iteration 30 · 2026-12-22 (goal-loop cycle 27, seventh blind panel)
+- Panel 7: **meaningful use 4.3, clarity 7.0, originality 7.3**. The Sentry engineer ranked the entry
+  **bottom**, citing that it is the only submission they saw that never sent a span to Sentry.
+- Trimmed the post back to its evidence (2,375 → 2,285 words): removed the reproduce section, which
+  duplicated the README, and tightened the local-server paragraph.
+- Six blind panels now agree on the same conclusion. The decisive axis needs a Sentry DSN plus
+  dashboard access; a model endpoint and `GITHUB_TOKEN` would close the other two flaws.
+- **Next target:** blocked on those credentials (documented in `docs/CREDENTIALS-PLAN.md`).
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
