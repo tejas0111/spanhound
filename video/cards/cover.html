@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="cards.css" />
+    <style>
+      html,
+      body {
+        width: 1000px;
+        height: 420px;
+      }
+      .frame {
+        width: 1000px;
+        height: 420px;
+        padding: 44px 52px;
+      }
+      h1 {
+        font-size: 64px;
+        line-height: 0.98;
+        margin: 14px 0 0;
+        max-width: 15ch;
+      }
+      .eyebrow {
+        font-size: 12px;
+        gap: 10px;
+      }
+      .eyebrow::before {
+        width: 26px;
+      }
+      .foot {
+        font-size: 11px;
+        padding-top: 12px;
+        margin-top: auto;
+      }
+      .rowline {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border: 1px solid #15140f;
+        padding: 3px 8px;
+      }
+      .chip.red {
+        border-color: #c63d24;
+        color: #c63d24;
+      }
+      .chip.green {
+        border-color: #2e4a3b;
+        color: #2e4a3b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="eyebrow">Trace forensics for AI agents</div>
+      <h1>The trace was green. The answer was wrong.</h1>
+      <div class="rowline">
+        <span class="chip red">6 findings</span>
+        <span class="chip red">3 tool errors</span>
+        <span class="chip green">0 after the fix</span>
+        <span class="chip">-60% input tokens</span>
+      </div>
+      <div class="foot">
+        <span>Spanhound</span>
+        <span>MIT · open source</span>
+      </div>
+    </div>
+  </body>
+</html>

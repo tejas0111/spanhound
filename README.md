@@ -248,6 +248,12 @@ DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents 
 
 Every finding carries `evidence[]` entries of `{ spanId, kind, quote, metric? }`, where `quote` is an exact excerpt from the span payload, never a paraphrase.
 
+**Calibration:** `npm run eval:detectors` scores the detectors against a labelled corpus
+(`fixtures/eval/corpus.json`) whose labels come from the planted conditions in each run, not from
+detector output. Current result: **100% precision, 88.9% recall over 5 runs**; the single miss is
+`truncated_context`, which only fires when the model visibly complains about missing data. See
+[`docs/detector-eval.md`](docs/detector-eval.md).
+
 ## What is real, and what is not (yet)
 
 Read this before citing the demo as production proof:

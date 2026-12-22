@@ -10,7 +10,8 @@ tags: devchallenge, sentrychallenge, ai, agents
 2. [ ] Upload video/out/spanhound-demo.mp4 (or host it) and replace the relative video links.
 3. [ ] Publish the repository and replace the Code section placeholder with the URL.
 4. [ ] Confirm the live URL is still up, or replace it with the final deployment.
-5. [ ] Re-read the Limits section: every caveat must still be true at publish time.
+5. [ ] Upload docs/assets/cover.png as the post cover image.
+6. [ ] Re-read the Limits section: every caveat must still be true at publish time.
 -->
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
