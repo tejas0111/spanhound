@@ -207,6 +207,13 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   The palette audit grew from 14 to 22 real combinations.
 - Suite is 72 tests. **Next target:** unchanged - needs a Sentry DSN/account, an LLM endpoint, or `GITHUB_TOKEN`.
 
+### Iteration 18 · 2026-12-22 (goal-loop cycle 15)
+- Added `START-HERE.md`: a 60-second handoff covering what is done, what needs credentials, and the
+  local tour.
+- Full re-verification: 72/72 tests, 22/22 contrast pairs, 20/20 Markdown links across 32 files, live
+  site with no console errors, 375px with no overflow.
+- **Next target:** unchanged - needs Sentry access, a model endpoint or `GITHUB_TOKEN`.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
