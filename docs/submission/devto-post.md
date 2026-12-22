@@ -231,8 +231,8 @@ not the agent. That is the point of tracing an agent that reads traces: the defe
 and the method still finds it.
 
 **Calibration, not vibes.** `npm run eval:detectors` runs every detector over a labelled corpus
-where the labels come from the planted conditions, not from detector output: **11 true positives, 0
-false positives, 1 miss across 7 runs - 100% precision, 91.7% recall**. The miss is
+where the labels come from the planted conditions, not from detector output: **20 true positives, 0
+false positives, 2 misses across 10 runs - 100% precision, 90.9% recall**. Both misses are
 `truncated_context`, which only fires when the model visibly complains about missing data. I kept it
 conservative instead of tuning it to the demo.
 

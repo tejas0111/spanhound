@@ -12,20 +12,23 @@ Labels come from the planted conditions in each run, not from detector output.
 | cheapest-buggy | 3 | 3 | none | none |
 | cheapest-fixed | 0 | 0 | none | none |
 | tool-only | 0 | 0 | none | none |
+| patient-buggy-otel | 7 | 6 | none | `truncated_context` |
+| patient-fixed-otel | 0 | 0 | none | none |
+| cheapest-buggy-otel | 3 | 3 | none | none |
 
-**Aggregate:** 11 true positives, 0 false positives, 1 missed · **precision 100.0%** · **recall 91.7%**.
+**Aggregate:** 20 true positives, 0 false positives, 2 missed · **precision 100.0%** · **recall 90.9%**.
 
 ## Per detector
 
 | Detector | In corpus | TP | FP | FN |
 | --- | --: | --: | --: | --: |
-| `duplicate_tool_call` | 3 | 3 | 0 | 0 |
-| `ignored_tool_error` | 1 | 1 | 0 | 0 |
-| `silent_empty_result` | 2 | 2 | 0 | 0 |
-| `context_bloat` | 3 | 3 | 0 | 0 |
-| `retry_storm` | 1 | 1 | 0 | 0 |
-| `ungrounded_claim` | 1 | 1 | 0 | 0 |
-| `truncated_context` | 1 | 0 | 0 | 1 |
+| `duplicate_tool_call` | 5 | 5 | 0 | 0 |
+| `ignored_tool_error` | 2 | 2 | 0 | 0 |
+| `silent_empty_result` | 4 | 4 | 0 | 0 |
+| `context_bloat` | 5 | 5 | 0 | 0 |
+| `retry_storm` | 2 | 2 | 0 | 0 |
+| `ungrounded_claim` | 2 | 2 | 0 | 0 |
+| `truncated_context` | 2 | 0 | 0 | 2 |
 
 A missed detector is kept as a known limitation rather than tuned until the demo is perfect:
 `truncated_context` only fires when the model's next reply visibly complains about missing data.

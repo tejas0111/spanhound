@@ -270,6 +270,14 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - **Next target:** the Sentry evidence axis. Repeated polish now moves scores by less than panel noise;
   the next real gain needs `SENTRY_DSN` with dashboard access, a model endpoint or `GITHUB_TOKEN`.
 
+### Iteration 25 · 2026-12-22 (goal-loop cycle 22)
+- Strengthened calibration: `scripts/to-otel.ts` converts Sentry spool traces to OTel
+  `resourceSpans`; the OTel versions of three demo runs were added to the labelled corpus. The
+  round-trip is exact (12 spans, 3,251 tokens, same findings), so the corpus now proves format
+  independence: 10 runs, 100% precision, 90.9% recall (both misses are `truncated_context`).
+- Full verification before the change: 75/75 tests, 22/22 contrast, 20/20 links, live and 375px clean.
+- **Next target:** unchanged - the Sentry cloud evidence cap needs credentials.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

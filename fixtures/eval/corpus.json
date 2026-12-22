@@ -28,7 +28,10 @@
       "id": "investigator-before",
       "trace": "fixtures/traces/spanhound-investigation-broken.json",
       "patient": "Spanhound",
-      "expected": ["duplicate_tool_call", "context_bloat"],
+      "expected": [
+        "duplicate_tool_call",
+        "context_bloat"
+      ],
       "note": "The investigator ran run_detectors twice and re-sent one large payload."
     },
     {
@@ -42,7 +45,11 @@
       "id": "cheapest-buggy",
       "trace": "fixtures/traces/shelfmate-cheapest-book-buggy.json",
       "patient": "Shelfmate",
-      "expected": ["silent_empty_result", "context_bloat", "duplicate_tool_call"],
+      "expected": [
+        "silent_empty_result",
+        "context_bloat",
+        "duplicate_tool_call"
+      ],
       "note": "A broad listing searched twice, an empty search answered anyway, and one payload re-sent."
     },
     {
@@ -58,6 +65,39 @@
       "patient": "Minimal",
       "expected": [],
       "note": "Two successful tool spans and no model calls: nothing pathological, and nothing may crash."
+    },
+    {
+      "id": "patient-buggy-otel",
+      "trace": "fixtures/eval/shelfmate-damaged-return-buggy.otel.json",
+      "patient": "Shelfmate",
+      "expected": [
+        "retry_storm",
+        "duplicate_tool_call",
+        "context_bloat",
+        "silent_empty_result",
+        "ungrounded_claim",
+        "ignored_tool_error",
+        "truncated_context"
+      ],
+      "note": "Same run as patient-buggy, exported in OTel resourceSpans format: parser and detectors must agree."
+    },
+    {
+      "id": "patient-fixed-otel",
+      "trace": "fixtures/eval/shelfmate-damaged-return-fixed.otel.json",
+      "patient": "Shelfmate",
+      "expected": [],
+      "note": "Same run as patient-fixed, OTel format."
+    },
+    {
+      "id": "cheapest-buggy-otel",
+      "trace": "fixtures/eval/shelfmate-cheapest-book-buggy.otel.json",
+      "patient": "Shelfmate",
+      "expected": [
+        "silent_empty_result",
+        "context_bloat",
+        "duplicate_tool_call"
+      ],
+      "note": "Same run as cheapest-buggy, OTel format."
     }
   ]
 }
