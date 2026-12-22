@@ -145,9 +145,13 @@ spans and two quotes - no dashboard required.
 
 ### 1. How the agent performs (latency, tokens, cost)
 
-The broken Shelfmate run: **6 model calls, 5 tool calls (3 errors), 3,251 input tokens, 120 output
-tokens, 6 findings, task failed.** The fixed run: **3 model calls, 2 tool calls (0 errors), 1,292
-input tokens, 82 output tokens, 0 findings, task passed.**
+| | broken | fixed |
+| --- | --: | --: |
+| model calls | 6 | 3 |
+| tool calls | 5 (3 errors) | 2 (0 errors) |
+| input / output tokens | 3,251 / 120 | 1,292 / 82 |
+| findings | 6 | 0 |
+| task | failed | passed |
 
 Token usage is exact. Wall-clock latency here is milliseconds because the model conversation is
 replayed; the span durations are real but not representative of a live model. The honest latency
