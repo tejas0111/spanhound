@@ -52,6 +52,18 @@ token usage set after. Every tool execution is a `gen_ai.execute_tool` span with
 result. I call `Sentry.setConversationId()` so all turns of a run group in the Conversations view,
 and I capture errors with the run id and patient attached as context.
 
+Sentry's local dev server (the Sentry CLI's Local sidecar, formerly Spotlight - not the cloud
+dashboard) ingested the demo during development via `npm run sentry:local`. Its summary of the two
+runs:
+
+```text
+[TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [11 spans, 3 failed]
+[TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [5 spans]
+```
+
+Eleven child spans and three failures for the broken run; five spans and no failures after the fix.
+(Trace ids omitted.) That is the tree the rest of this post reads.
+
 Here is a real tool span from the local spool (trimmed), with the attributes Sentry reads:
 
 ```json
@@ -75,12 +87,20 @@ Here is a real tool span from the local spool (trimmed), with the attributes Sen
 }
 ```
 
+Reading that span:
+
+- `span_id` / `parent_span_id` - the tool is a child of the agent span `9ae7945832596198`; Sentry nests it under the run.
+- `status: error` plus `error.type: TypeError` - this is what fills the Tool Errors widget and marks the span red in the AI Spans view.
+- `gen_ai.tool.call.arguments` - the model passed `{"orderId":1042}`, a number, while the implementation wanted a string.
+- `gen_ai.tool.call.result` - the exact `TypeError` the model received as its next observation.
+- The next `chat` span's input does **not** contain that string, and it re-requests the same tool. That gap is finding 01.
+
 Without an account you can still inspect the exact span payloads the SDK produced:
 
 ```bash
 npm run sentry:demo
 jq '[.items[].payload | select(.attributes["sentry.op"] | startswith("gen_ai"))] | length' spool/sentry-demo-buggy.json
-# 12 spans: 1 invoke_agent, 6 chat, 5 execute_tool
+# 12 span items: 1 invoke_agent root + 6 chat + 5 execute_tool (Sentry counts the 11 children)
 ```
 
 That spool file is the same data Sentry ingests; it is what the trace excerpt above was taken from.
@@ -223,17 +243,6 @@ Real captures of the running console (served from the live demo):
 ![Spanhound console: the fixed run replayed, with the span-level trace diff](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-fixed.png)
 
 ![Spanhound console: the investigator auditing its own run - 10,527 input tokens, two findings on itself](https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/screens/console-self-audit.png)
-
-Sentry's local dev server also ingested the run during development. From `npm run sentry:local`
-(the Sentry CLI's Local sidecar, formerly Spotlight - not the cloud dashboard):
-
-```text
-[TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [11 spans, 3 failed] [trace:309fa373]
-[TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [5 spans] [trace:309fa373]
-```
-
-The first line is the broken run (11 spans, 3 failed tool calls), the second the fixed one (5 spans,
-no failures).
 
 **No Sentry dashboard screenshots are included.** This build environment had no Sentry account or
 DSN, so while the span data above is real SDK output, it was captured to a local spool rather than
