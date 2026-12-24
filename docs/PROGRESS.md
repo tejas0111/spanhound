@@ -359,6 +359,22 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - **Next target:** schema conformance fixes + clearer Sentry-view mapping; Sentry cloud capture when
   a DSN with dashboard access exists.
 
+### Iteration 35 · 2026-12-24 (goal-loop cycle 32 - Sentry schema conformance)
+- Research subagent audited `src/telemetry/spans.ts` + `src/agent/loop.ts` against Sentry's official
+  AI Agents Insights spec (https://develop.sentry.dev/sdk/telemetry/traces/modules/ai-agents/),
+  Node manual instrumentation guide, Conversations and Costs docs. Found three real gaps.
+- TDD (3 new tests in `tests/telemetry/conformance.test.ts`, all red first, then green) and fixes:
+  1. `gen_ai.invoke_agent` now records `gen_ai.output.messages` and aggregate
+     `gen_ai.usage.input_tokens` / `output_tokens` / `total_tokens`.
+  2. Native tool calls and tool responses share one `id` (`tool_call` ↔ `tool_call_response`,
+     `role: "tool"`) for Sentry's Conversations transcript; authored replay keeps the exact
+     existing user-observation message, so all frozen fixtures and detectors are unchanged.
+  3. `gen_ai.cost.total_tokens` forwards provider-reported USD cost when present (never guessed)
+     plus `gen_ai.usage.total_tokens`; updated `CapturedSpan` for v11 streaming span shape.
+- Documented the mapping in the submission with official docs links (2,362 words).
+- Verification: 79/79 unit+integration tests, typecheck, lint, build, 22/22 relative links.
+- **Next target:** Sentry cloud capture when a DSN with dashboard access exists.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
