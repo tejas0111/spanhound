@@ -1,6 +1,9 @@
 export interface ChatMessage {
-  role: "system" | "user" | "assistant";
+  role: "system" | "user" | "assistant" | "tool";
   content: string;
+  /** Shared with the originating assistant tool_call part in Sentry transcripts. */
+  id?: string;
+  name?: string;
 }
 
 export interface ModelToolDef {
@@ -26,7 +29,12 @@ export interface ModelToolCall {
 export interface ModelResponse {
   text: string;
   toolCalls: ModelToolCall[];
-  usage: { inputTokens: number; outputTokens: number; cachedInputTokens?: number };
+  usage: {
+    inputTokens: number;
+    outputTokens: number;
+    cachedInputTokens?: number;
+    costUsd?: number;
+  };
   finishReason?: string;
   model: string;
   id?: string;

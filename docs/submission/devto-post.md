@@ -130,7 +130,15 @@ await Sentry.startSpan({
 ```
 
 In Sentry this lands under Explore → Agents (Conversations, Traces, LLM Calls) and the
-AI Agents dashboards.
+AI Agents dashboards. A schema pass against
+[Sentry's AI Agents spec](https://develop.sentry.dev/sdk/telemetry/traces/modules/ai-agents/) and
+[manual instrumentation guide](https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/manual-instrumentation/)
+kept three details exact: `gen_ai.conversation.id` is stamped by Sentry's `ConversationId` integration
+on every `gen_ai.*` span so a run groups in Conversations; the root `gen_ai.invoke_agent` span carries
+`gen_ai.output.messages` plus aggregate `gen_ai.usage.*`; and when a model returns native tool calls,
+the assistant `tool_call` part and the later `tool_call_response` part share one `id` so Sentry can
+reconstruct the exchange. `gen_ai.cost.total_tokens` is forwarded only when the provider reports a
+real USD cost - never estimated from a stale price table.
 
 ## What the Traces Showed
 

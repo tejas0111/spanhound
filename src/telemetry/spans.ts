@@ -1,3 +1,4 @@
+import type { Span } from "@sentry/node";
 import { Sentry } from "./sentry.js";
 import type { Message } from "../trace/runGraph.js";
 import type { ToolRequest } from "../trace/types.js";
@@ -17,7 +18,13 @@ export interface ChatSpanOptions {
 export interface ChatSpanResult {
   text: string;
   toolRequests: ToolRequest[];
-  usage: { inputTokens: number; outputTokens: number; cachedInputTokens?: number };
+  usage: {
+    inputTokens: number;
+    outputTokens: number;
+    cachedInputTokens?: number;
+    /** Real USD cost from the provider, when it reports one. Never estimated here. */
+    costUsd?: number;
+  };
   finishReason?: string;
   responseModel?: string;
   responseId?: string;
@@ -107,6 +114,10 @@ export async function withChatSpan<T extends ChatSpanResult>(
           "gen_ai.output.messages": JSON.stringify([{ role: "assistant", parts }]),
           "gen_ai.usage.input_tokens": result.usage.inputTokens,
           "gen_ai.usage.output_tokens": result.usage.outputTokens,
+          "gen_ai.usage.total_tokens": result.usage.inputTokens + result.usage.outputTokens,
+          ...(result.usage.costUsd !== undefined
+            ? { "gen_ai.cost.total_tokens": result.usage.costUsd }
+            : {}),
         });
         if (result.usage.cachedInputTokens !== undefined) {
           span.setAttribute("gen_ai.usage.cache_read.input_tokens", result.usage.cachedInputTokens);
@@ -171,7 +182,7 @@ export interface AgentSpanOptions {
 /** Root span for one agent run (gen_ai.invoke_agent). */
 export async function withAgentSpan<T>(
   options: AgentSpanOptions,
-  fn: () => Promise<T>,
+  fn: (span: Span) => Promise<T>,
 ): Promise<T> {
   const attributes: Record<string, string> = {
     "gen_ai.operation.name": "invoke_agent",
@@ -184,7 +195,7 @@ export async function withAgentSpan<T>(
     { op: "gen_ai.invoke_agent", name: `invoke_agent ${options.name}`, attributes },
     async (span) => {
       try {
-        return await fn();
+        return await fn(span);
       } catch (error) {
         markSpanError(span, error);
         throw error;

@@ -57,10 +57,21 @@ export interface AgentRunResult {
 }
 
 function toSentryMessages(messages: ChatMessage[]): Message[] {
-  return messages.map((message) => ({
-    role: message.role,
-    parts: [{ type: "text", content: message.content }],
-  }));
+  return messages.map((message) =>
+    message.role === "tool"
+      ? {
+          role: "tool",
+          parts: [
+            {
+              type: "tool_call_response",
+              ...(message.id ? { id: message.id } : {}),
+              ...(message.name ? { name: message.name } : {}),
+              content: message.content,
+            },
+          ],
+        }
+      : { role: message.role, parts: [{ type: "text", content: message.content }] },
+  );
 }
 
 /**
@@ -84,7 +95,18 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
       inputMessages: [{ role: "user", parts: [{ type: "text", content: options.task }] }],
       pipelineName: "spanhound",
     },
-    async () => {
+    async (span) => {
+      const recordOutcome = (finalText: string) => {
+        span.setAttributes({
+          "gen_ai.output.messages": JSON.stringify([
+            { role: "assistant", parts: [{ type: "text", content: finalText }] },
+          ]),
+          "gen_ai.usage.input_tokens": usage.inputTokens,
+          "gen_ai.usage.output_tokens": usage.outputTokens,
+          "gen_ai.usage.total_tokens": usage.inputTokens + usage.outputTokens,
+        });
+      };
+
       for (let index = 0; index < maxSteps; index++) {
         let response;
         try {
@@ -140,6 +162,7 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
         steps.push(step);
 
         if (action.kind === "final") {
+          recordOutcome(action.answer);
           return { steps, finalText: action.answer, usage, status: "finished" as const };
         }
 
@@ -195,15 +218,25 @@ export async function runAgentLoop(options: AgentLoopOptions): Promise<AgentRunR
           budget !== undefined && observationText.length > budget
             ? `${observationText.slice(0, budget)}… [truncated ${observationText.length - budget} chars]`
             : observationText;
-        history.push({
-          role: "user",
-          content: `OBSERVATION${tool ? ` from ${tool.name}` : ""}: ${storedObservation}`,
-        });
+        const observationContent = `OBSERVATION${tool ? ` from ${tool.name}` : ""}: ${storedObservation}`;
+        const nativeCallId = response.toolRequests[0]?.id;
+        history.push(
+          nativeCallId
+            ? {
+                role: "tool",
+                id: nativeCallId,
+                ...(tool ? { name: tool.name } : {}),
+                content: observationContent,
+              }
+            : { role: "user", content: observationContent },
+        );
       }
 
+      const finalText = steps[steps.length - 1]?.modelText ?? "";
+      recordOutcome(finalText);
       return {
         steps,
-        finalText: steps[steps.length - 1]?.modelText ?? "",
+        finalText,
         usage,
         status: "step_cap" as const,
       };

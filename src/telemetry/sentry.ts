@@ -19,12 +19,18 @@ export interface CapturedSpan {
   span_id?: string;
   trace_id?: string;
   parent_span_id?: string;
+  /** v1 span shape. */
   op?: string;
   description?: string;
-  start_timestamp?: number | string;
   timestamp?: number | string;
-  status?: string;
   data?: Record<string, unknown>;
+  /** v11 streaming span shape (standalone `span` envelope items). */
+  name?: string;
+  attributes?: Record<string, unknown>;
+  start_timestamp?: number | string;
+  end_timestamp?: number | string;
+  is_segment?: boolean;
+  status?: string;
   [key: string]: unknown;
 }
 
