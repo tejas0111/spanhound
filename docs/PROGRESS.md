@@ -345,6 +345,20 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - No further non-credential improvement remains that would move the judged outcome. The decisive
   axis needs Sentry cloud access; the other flaw needs a live model endpoint.
 
+### Iteration 34 · 2026-12-24 (goal-loop cycle 31 - strategy change on the Sentry axis)
+- Tried a second path to real Sentry UI evidence without cloud credentials: Sentry CLI's `sentry local`
+  (the official successor to Spotlight, https://cli.sentry.dev/migrating-from-spotlight/). It exposes a
+  hosted viewer at `local.sentry.dev` and injects a real `SENTRY_DSN` for `--session`, which our
+  `initTelemetry` already honors.
+- **Blocked (second failure of this path):** `npx @sentry/cli local daemon start` hangs before writing
+  `/data/home/.config/sentry/local-control-plane.json` (only `cli.db` and `local-control-plane.lock`
+  are created); `local run --session spanhound` loops on the missing state file. Documented; moving on.
+- New non-credential axis: audit `src/telemetry/spans.ts` against the official Sentry AI Agents
+  Insights / Conversations attribute schema, so the instrumentation is provably conformant when a
+  DSN arrives, and sharpen the post's explanation of how each span populates Sentry's AI views.
+- **Next target:** schema conformance fixes + clearer Sentry-view mapping; Sentry cloud capture when
+  a DSN with dashboard access exists.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
