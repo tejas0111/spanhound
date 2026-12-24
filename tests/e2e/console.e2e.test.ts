@@ -43,7 +43,7 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     });
     browser = await chromium.launch({
       executablePath: CHROME_CANDIDATES[0],
-      args: ["--no-sandbox", "--disable-gpu"],
+      args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"],
     });
   }, 120_000);
 
