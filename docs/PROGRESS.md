@@ -375,6 +375,14 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Verification: 79/79 unit+integration tests, typecheck, lint, build, 22/22 relative links.
 - **Next target:** Sentry cloud capture when a DSN with dashboard access exists.
 
+### Iteration 36 · 2026-12-24 (goal-loop cycle 33)
+- **Full CI green on GitHub's runner** for both the conformance commit (`51672728048`) and the
+  latest commit (`51686865527`): Lint, Typecheck, Test (all 80 tests incl. Playwright e2e), Build.
+- Local e2e was timing out because this VM is heavily loaded by unrelated `avalanchego` processes
+  (load average 52-105); added `--disable-dev-shm-usage` to the e2e Chromium launch as a harmless
+  robustness improvement and verified on clean CI instead.
+- **Next target:** Sentry cloud capture when a DSN with dashboard access exists.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
