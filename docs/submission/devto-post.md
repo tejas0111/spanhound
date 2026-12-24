@@ -47,7 +47,7 @@ The code is at https://github.com/tejas0111/spanhound.
 ## How I Traced My Agent with Sentry
 
 I used `@sentry/node` 11 and instrumented the agent manually, following Sentry's Node.js agent
-tracing guide. The root of a run is one `gen_ai.invoke_agent` span. Every model request is a sibling
+tracing guide. The root of a run is one `gen_ai.invoke_agent` span. Every model request is a child
 `gen_ai.chat` span with the request attributes set before the call and the response attributes and
 token usage set after. Every tool execution is a `gen_ai.execute_tool` span with its arguments and
 result. I call `Sentry.setConversationId()` so all turns of a run group in the Conversations view,
