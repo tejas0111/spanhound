@@ -53,8 +53,9 @@ token usage set after. Every tool execution is a `gen_ai.execute_tool` span with
 result. I call `Sentry.setConversationId()` so all turns of a run group in the Conversations view,
 and I capture errors with the run id and patient attached as context.
 
-Sentry's local dev server (the Sentry CLI's Local sidecar, not the cloud dashboard) ingested the
-demo during development via `npm run sentry:local`:
+Sentry's local dev server (`@spotlightjs/spotlight`, the local envelope viewer that preceded
+`sentry local` - not a Sentry project) ingested the demo during development via
+`npm run sentry:local`:
 
 ```text
 [TRACE] [SERVER] [gen_ai] invoke_agent Shelfmate [11 spans, 3 failed]
@@ -64,7 +65,9 @@ demo during development via `npm run sentry:local`:
 Eleven child spans and three failures for the broken run; five spans and no failures after the fix.
 (Trace ids omitted.)
 
-Here is a real tool span from the local spool (trimmed), with the attributes Sentry reads:
+Here is a real tool span from the frozen demo trace
+(`fixtures/traces/shelfmate-damaged-return-buggy.json`), produced by the same `@sentry/node`
+instrumentation that writes the spool, with the attributes Sentry reads (trimmed):
 
 ```json
 {
@@ -93,7 +96,7 @@ Reading that span:
 - `status: error` plus `error.type: TypeError` - this is what fills the Tool Errors widget and marks the span red in the AI Spans view.
 - `gen_ai.tool.call.arguments` - the model passed `{"orderId":1042}`, a number, while the implementation wanted a string.
 - `gen_ai.tool.call.result` - the exact `TypeError` the model received as its next observation.
-- The next `chat` span's input **does** contain that string - and it re-requests the same tool with the same arguments. The model saw the error and repeated the call. That is finding 01.
+- The next `chat` span's input **does** contain that string - and it re-requests the same tool with the same arguments. The model saw the error and repeated the call. That is finding 01, `ignored_tool_error`.
 
 Without an account you can still inspect the exact span payloads the SDK produced:
 
@@ -103,7 +106,9 @@ jq '[.items[].payload | select(.attributes["sentry.op"] | startswith("gen_ai"))]
 # 12 span items: 1 invoke_agent root + 6 chat + 5 execute_tool (Sentry counts the 11 children)
 ```
 
-That spool file is the same data Sentry ingests. The span excerpt above comes from the frozen demo trace (`fixtures/traces/shelfmate-damaged-return-buggy.json`), which was captured the same way.
+That spool file has the same span shape as a Sentry ingest envelope; the excerpt above uses the
+frozen demo trace so its span IDs stay stable across runs, whereas a fresh `npm run sentry:demo`
+generates new run-specific IDs.
 
 The part I like most is a custom span, `spanhound.forensics`, which carries the outcome of the
 forensics pass as queryable attributes: `spanhound.findings`, `spanhound.detectors`,
@@ -114,23 +119,29 @@ Because Sentry samples at the root, Spanhound ships a `tracesSampler` that keeps
 so a whole agent run is never sampled away.
 
 ```ts
-await Sentry.startSpan({
-  op: "gen_ai.chat",
-  name: `chat ${model}`,
-  attributes: { "gen_ai.operation.name": "chat", "gen_ai.request.model": model },
-}, async (span) => {
-  const result = await model.chat(messages);
-  span.setAttributes({
-    "gen_ai.output.messages": JSON.stringify(result.messages),
-    "gen_ai.usage.input_tokens": result.usage.inputTokens,
-    "gen_ai.usage.output_tokens": result.usage.outputTokens,
-  });
-  return result;
-});
+return Sentry.startSpan(
+  { op: "gen_ai.chat", name: `chat ${model}`, attributes },
+  async (span) => {
+    const result = await fn();
+    span.setAttributes({
+      "gen_ai.response.model": result.responseModel ?? model,
+      "gen_ai.output.messages": JSON.stringify([
+        { role: "assistant", parts: [{ type: "text", content: result.text }] },
+      ]),
+      "gen_ai.usage.input_tokens": result.usage.inputTokens,
+      "gen_ai.usage.output_tokens": result.usage.outputTokens,
+      "gen_ai.usage.total_tokens": result.usage.inputTokens + result.usage.outputTokens,
+    });
+    return result;
+  },
+);
 ```
 
-In Sentry this lands under Explore → Agents (Conversations, Traces, LLM Calls) and the
-AI Agents dashboards. A schema pass against
+(Trimmed from `src/telemetry/spans.ts`; the real function also records tool-call parts, cached
+tokens, finish reasons and provider-reported USD cost when present.)
+
+Those attributes are what Sentry's AI Agents dashboards and Conversations view read
+(Explore → Agents in current Sentry); I could not verify the rendered dashboard here. A schema pass against
 [Sentry's AI Agents spec](https://develop.sentry.dev/sdk/telemetry/traces/modules/ai-agents/) and
 [manual instrumentation guide](https://docs.sentry.io/platforms/javascript/guides/node/agent-tracing/manual-instrumentation/)
 kept three details exact: `gen_ai.conversation.id` is stamped by Sentry's `ConversationId` integration
@@ -208,7 +219,7 @@ $0 in the demo because the replay is local. The investigator's own run was the e
 - **Duplicate calls.** The same `lookup_order` request appeared three times with byte-identical
   arguments.
 - **On Spanhound itself:** the investigator ran `run_detectors` twice with identical arguments, and
-  one tool result accounted for ~40% of its input tokens.
+  one tool result accounted for 30% of its input tokens (1,057 tokens × 3 re-sends / 10,527).
 
 ### 3. How I fixed it
 
@@ -275,8 +286,8 @@ sent to a Sentry project. I would rather show that than fabricate a dashboard.
   the error nor changed the arguments. The errors were real, the retries were not informed.
 - **Wasted tokens:** 27% of the Shelfmate run's input tokens were one 1,200-character order-history
   payload re-sent on every later turn. In the investigator, a 1,057-token detector payload was
-  re-sent three times (~40% of that run). Capping observations in the history cut the investigator's
-  input tokens by 58% (10,527 → 4,452).
+  re-sent three times (3,171 of 10,527 input tokens, ~30%). Capping observations in the history cut
+  the investigator's input tokens by 58% (10,527 → 4,452).
 - **Conversations:** `Sentry.setConversationId(runId)` runs before any AI call, so every span in a
   run shares one `gen_ai.conversation.id` and Sentry can replay the whole chat instead of showing
   scattered spans. The first user message becomes the conversation title.
@@ -286,7 +297,9 @@ sent to a Sentry project. I would rather show that than fabricate a dashboard.
 - The demo model conversation is a labelled authored replay (`fixtures/recorded/*.json`,
   `source: "authored"`). The agent loop, tool execution and Sentry spans are real, and token counts
   are recounted from the exact strings exchanged. A live OpenAI-compatible model can be configured
-  instead.
+  instead. One sentence in the authored investigator narrative shown in the self-audit screenshot
+  ("the error never reached the model") is wrong: the Shelfmate trace shows the `TypeError` was fed
+  back into the next prompt and ignored. That is a script error, not a detector result.
 - No Sentry DSN was available here; the SDK writes the same envelopes to a local spool.
 - The live URL depends on the sandbox staying up.
 

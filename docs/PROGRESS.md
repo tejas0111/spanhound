@@ -383,6 +383,21 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
   robustness improvement and verified on clean CI instead.
 - **Next target:** Sentry cloud capture when a DSN with dashboard access exists.
 
+### Iteration 37 · 2026-12-25 (goal-loop cycle 34 - eighth blind panel and contradiction sweep)
+- Panel 8b (three fresh blind judges, local-only scope because VM load reached 109-121):
+  **meaningful use 5.0, clarity 8.0, originality 8.0**; all ranked middle. Clarity improved from
+  p7's 7.0; the decisive Sentry-use objection is unchanged.
+- Fixed every factual/precision issue the judges cited in `docs/submission/devto-post.md`:
+  30% (not ~40%) self-audit context waste with exact arithmetic; exact provenance of the tool span
+  excerpt (frozen trace vs local spool); explicit `ignored_tool_error` label; real `spans.ts` code
+  snippet; documented (not claimed-as-verified) Sentry UI mapping; exact `@spotlightjs/spotlight`
+  description; honest Limits note about the one wrong sentence in the authored investigator narrative.
+- Checked regenerating the investigator fixtures under current code: token counts shift
+  (10,527 → 9,459) because the code changed since the frozen fixtures were built, which would
+  desync the post, video and screenshot; reverted to keep published numbers consistent.
+- Verification: 22/22 relative links, 2,491-word post, unit/integration suites green.
+- **Next target:** Sentry cloud capture when a DSN with dashboard access exists.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.

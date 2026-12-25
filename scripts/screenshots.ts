@@ -16,7 +16,10 @@ const url = await new Promise<string>((resolve) => {
   serve({ fetch: createApp().fetch, port: 0 }, (info) => resolve(`http://127.0.0.1:${info.port}`));
 });
 
-const browser = await chromium.launch({ executablePath: chrome, args: ["--no-sandbox", "--disable-gpu"] });
+const browser = await chromium.launch({
+  executablePath: chrome,
+  args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"],
+});
 
 async function shot(
   file: string,
