@@ -296,11 +296,9 @@ sent to a Sentry project. I would rather show that than fabricate a dashboard.
 - The demo model conversation is a labelled authored replay (`fixtures/recorded/*.json`,
   `source: "authored"`). The agent loop, tool execution and Sentry spans are real, and token counts
   are recounted from the exact strings exchanged. A live OpenAI-compatible model can be configured
-  instead. One sentence in the authored investigator narrative shown in the self-audit screenshot
-  ("the error never reached the model") is wrong: the Shelfmate trace shows the `TypeError` was fed
-  back into the next prompt and ignored. That is a script error, not a detector result.
+  instead.
 - No Sentry DSN was available here; the SDK writes the same envelopes to a local spool.
-- The live URL depends on the sandbox staying up.
+- The GitHub Pages demo uses bundled traces. Trace import needs the local server.
 
 ## What I Learned
 

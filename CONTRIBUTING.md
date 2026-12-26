@@ -7,7 +7,7 @@ Thanks for helping. Spanhound is a trace-forensics tool, so the bar for a change
 Requirements: Node.js 22+ and npm.
 
 ```bash
-git clone <repo-url> spanhound
+git clone https://github.com/tejas0111/spanhound.git spanhound
 cd spanhound
 npm ci
 cp .env.example .env   # optional; the demo works without it

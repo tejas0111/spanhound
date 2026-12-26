@@ -11,12 +11,11 @@ Do not publish until every item is done or consciously waived.
    - Dashboards → AI Agents → **Overview**, **Models**, **Tools**
    Insert them in "Traces and Screenshots" and replace the paragraph that says no Sentry
    screenshots are included. The table of Sentry views in the post can then describe what was seen.
-2. **Code link.** Publish the repository and replace the Code section with its URL. No public
-   remote exists in this environment (`GITHUB_TOKEN` is unset).
-3. **Video.** The post links to
-   `https://tejas0111.github.io/spanhound/demo/spanhound-demo.mp4`. That URL only
-   works while the sandbox runs; upload the MP4 to dev.to or a permanent host and replace both links.
-4. **Live URL.** Same caveat. Keep it or replace it with a permanent deployment.
+2. **Code link.** Confirm the Code section links to https://github.com/tejas0111/spanhound.
+3. **Video.** Confirm the linked 76-second walkthrough and 51-second cut play correctly
+   (the Pages deployment also serves them under `/spanhound/demo/`).
+4. **Live site.** Confirm https://tejas0111.github.io/spanhound/ and its `/app/` and `/docs/`
+   routes load.
 5. **Cover image.** Upload `docs/assets/cover.png` as the post cover.
 6. **Final read.** Re-check the Limits section and every number against the current
-   `npm run demo` output. Delete this file from the post's orbit if the repo is shared publicly.
+   `npm run demo` output.

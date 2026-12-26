@@ -34,7 +34,6 @@ In short:
 1. `SENTRY_DSN` -> sends the real spans to your Sentry project (`npm run sentry:demo`).
 2. Sentry dashboard access -> capture the AI Agents views and insert them in the post.
 3. An OpenAI-compatible model endpoint -> replaces the authored replay with a live run.
-4. `GITHUB_TOKEN` -> publishes the repository and fills the post's Code section.
 
 ## The 60-second local tour
 
@@ -42,7 +41,7 @@ In short:
 npm ci
 npm run demo        # ranked findings for the broken demo run
 npm run replay      # the same task after the fixes
-npm run dev         # API + built console on http://localhost:3000
+npm run build && npm start   # API + console on http://localhost:3000
 ```
 
 Nothing local needs a key or an account.

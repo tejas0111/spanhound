@@ -66,9 +66,10 @@ export function Docs() {
               for the demo path.
             </p>
             <pre className="code">
-              <code>{`git clone <repo> spanhound && cd spanhound
-npm install
-npm run dev
+              <code>{`git clone https://github.com/tejas0111/spanhound.git spanhound && cd spanhound
+npm ci
+npm run build
+npm start
 # open http://localhost:3000`}</code>
             </pre>
             <p>
@@ -291,9 +292,9 @@ curl -s -X POST localhost:3000/api/analyze \\
 
           <Section id="cli" title="CLI">
             <pre className="code">
-              <code>{`spanhound demo [--json] [--out <file>]
-spanhound analyze <trace.json> [--json] [--out <file>]
-spanhound replay [--json]`}</code>
+              <code>{`npm run demo -- [--json] [--out <file>]
+npm run analyze -- <trace.json> [--json] [--out <file>]
+npm run replay -- [--json]`}</code>
             </pre>
             <p>
               <code>analyze</code> accepts the same trace shapes as the API. Markdown is the default
