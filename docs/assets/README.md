@@ -10,4 +10,11 @@ built app:
 - `screens/console-mobile.png`
 - `screens/docs.png`
 
+`sentry/` holds captures from the live Sentry project (`na-ers/spanhound`):
+
+- `trace-buggy-waterfall.png`, `trace-buggy-span.png`, `trace-buggy-activity.png`
+- `conversation-buggy.png`, `conversations.png`
+- `trace-fixed-waterfall.png`
+- `ai-agents-dashboard.png`, `spanhound-dashboard.png`
+
 The demo video, poster and captions live in `video/out/`.

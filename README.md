@@ -212,7 +212,25 @@ The self-audit, where Spanhound investigates its own investigator run:
 
 At 375px: [landing](docs/assets/screens/landing-mobile.png), [console](docs/assets/screens/console-mobile.png).
 
-Sentry dashboard screenshots are not in this repository yet; the demo was captured to a local spool without a Sentry account.
+### Sentry screenshots
+
+Captured from the live Sentry project after `npm run sentry:demo` with `SENTRY_DSN` set:
+
+| Broken run trace (`buggy-config`, 13 spans) | Failing tool span |
+| --- | --- |
+| ![Sentry trace waterfall for the broken run](docs/assets/sentry/trace-buggy-waterfall.png) | ![Sentry span details: lookup_order TypeError](docs/assets/sentry/trace-buggy-span.png) |
+
+| Agent Activity (6 LLM calls, 3 errors) | Conversation transcript |
+| --- | --- |
+| ![Sentry Agent Activity timeline](docs/assets/sentry/trace-buggy-activity.png) | ![Sentry conversation showing the repeated lookup_order call](docs/assets/sentry/conversation-buggy.png) |
+
+| Conversations (buggy 12 errors, fixed 0) | Fixed run trace (7 spans) |
+| --- | --- |
+| ![Sentry Conversations list](docs/assets/sentry/conversations.png) | ![Sentry trace waterfall for the fixed run](docs/assets/sentry/trace-fixed-waterfall.png) |
+
+| AI Agents Overview dashboard | Findings by configuration (6 vs 0) |
+| --- | --- |
+| ![Sentry AI Agents Overview dashboard](docs/assets/sentry/ai-agents-dashboard.png) | ![Sentry dashboard: avg spanhound.findings by environment](docs/assets/sentry/spanhound-dashboard.png) |
 
 ## Live demo
 
@@ -274,7 +292,6 @@ Read this before citing the demo as production proof:
 
 - **The demo model conversation is an explicitly-labelled authored replay** (`fixtures/recorded/*.json`, `source: "authored"`). The agent loop, tool execution and Sentry spans are real, and token counts are recounted from the exact strings exchanged. A live OpenAI-compatible model can be configured instead (`src/agent/adapters/openaiCompatible.ts`).
 - **The demo runs without a Sentry account.** The code initializes the real Sentry SDK and emits `gen_ai` span envelopes; without `SENTRY_DSN` they are written to a local spool (`spool/<runId>.json`) rather than sent. With `SENTRY_DSN` set, the same instrumentation sends them to Sentry.
-- **There are no Sentry dashboard screenshots in the repo yet.**
 
 Also worth knowing: the demo runs are frozen fixtures, cost is only shown when a span carries Sentry's own `gen_ai.cost.total_tokens` attribute (no local price table), and the web console is a local demo UI rather than a multi-tenant product. Detector results are only as good as the spans they are given - missing attributes mean estimated tokens or skipped checks, not magic recovery.
 
@@ -282,7 +299,7 @@ Also worth knowing: the demo runs are frozen fixtures, cost is only shown when a
 
 - [x] Deploy a public demo and add the hosted URL.
 - [x] Capture console screenshots and a walkthrough video.
-- [ ] Verify the Sentry path end-to-end against a real Sentry project and add dashboard screenshots.
+- [x] Verify the Sentry path end-to-end against a real Sentry project and add dashboard screenshots.
 - [x] Analyze arbitrary uploaded traces in the console, not only the bundled Shelfmate pair.
 - [ ] More model adapters, including local inference.
 - [ ] Detector calibration against a corpus of real-world traces; expose per-detector precision notes.
