@@ -2,6 +2,8 @@
 
 **Trace forensics for AI agents.** Point Spanhound at one agent run and it reconstructs what happened, finds the pathologies with span-level evidence, and recommends a fix you can replay.
 
+[Live console](https://tejas0111.github.io/spanhound/app/) · [Docs](https://tejas0111.github.io/spanhound/docs/) · [76-second demo video](video/out/spanhound-demo.mp4)
+
 [![CI](https://github.com/tejas0111/spanhound/actions/workflows/ci.yml/badge.svg)](https://github.com/tejas0111/spanhound/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522-339933.svg)](https://nodejs.org)

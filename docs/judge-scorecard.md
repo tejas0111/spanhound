@@ -1,6 +1,6 @@
 # Judge simulation scorecard
 
-Latest panel: **three blind subagent judges (panel 8b)**, 2026-12-25. They saw only the submission,
+Latest panel: **three blind astra subagents (panel 9, `xingchiapi/gpt-6.3-astra`)**, 2026-12-26: 4.3 / 7.7 / 8.7, all ranked middle. Previous panel: three blind subagent judges (panel 8b), 2026-12-25. They saw only the submission,
 the repo files, the demo assets and the official criteria - never earlier scores or my reasoning.
 
 | Criterion | Sentry engineer | Veteran judge | Skeptical user | Mean |

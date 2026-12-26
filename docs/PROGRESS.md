@@ -398,6 +398,25 @@ Updated 2026-12-22. Keep this current; it is the project's working memory.
 - Verification: 22/22 relative links, 2,491-word post, unit/integration suites green.
 - **Next target:** Sentry cloud capture when a DSN with dashboard access exists.
 
+### Iteration 38 · 2026-12-26 (goal-loop cycle 35 - professional hosting, rebuilt film, astra sweep)
+- **Astra panel** (`xingchiapi/gpt-6.3-astra` subagents): meaningful use 4.3, clarity 7.7,
+  originality 8.7; all ranked middle. Astra also ran a release audit.
+- **Static site on GitHub Pages** (durable, professional URL):
+  `https://tejas0111.github.io/spanhound/` with `/app/` and `/docs/` served as real pages (200),
+  `demo.json` baked from `buildDemoBundle()`, SPA fallback, video + poster copied in. Added
+  `scripts/build-static.ts` (`npm run build:static`), subpath-aware router and API fallback,
+  and `.github/workflows/pages.yml`. Repo homepage now points at Pages.
+- **Video rebuilt after copy fixes**: hook and cover no longer claim "every span was green"
+  (the buggy trace has 3 failed spans). Astra re-recorded all 5 VO segments with edge-tts
+  (`en-US-AndrewNeural`), regenerated poster/SRT/cover, new durations **75.8s** master and
+  **51.4s** cut; end card now shows the Pages URL.
+- **Docs sweep** (astra findings applied): fixed all stale numbers to the current fixture
+  (9,459 -> 4,404 input tokens, -53%, 27% payload), test count 85, video durations, real clone
+  URL and real CLI commands in CONTRIBUTING/Docs, removed obsolete sandbox/`GITHUB_TOKEN` text.
+- Verification: CI green (4 jobs, 85 tests incl. e2e) on the latest commit; Pages deploy green;
+  Pages `/`, `/app/`, `/docs/` 200; headless Chromium renders the public console ("3,251", "6 findings").
+- **Next target:** still blocked on Sentry cloud credentials for the decisive criterion.
+
 ## Done
 
 - Phase 0: challenge page fetched; brief written to `docs/challenge-brief.md`.
