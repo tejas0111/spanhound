@@ -184,7 +184,15 @@ This is a real excerpt from [`src/telemetry/spans.ts`](src/telemetry/spans.ts) -
 
 After the model responds, the same span records `gen_ai.response.model`, `gen_ai.output.messages`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, cached input tokens, finish reasons and the response ID. Tool spans record their arguments and result (or error) the same way.
 
-With `SENTRY_DSN` set, these spans and error events go to Sentry. `npm run sentry:local` streams them into Sentry's local envelope viewer for inspection without an account. Without a DSN, `initTelemetry` still initializes the real SDK, using a placeholder DSN with a file transport that writes captured spans to `spool/<runId>.json`; with a DSN the local spool copy is kept too, so the console and replay work in both modes. See [`src/telemetry/sentry.ts`](src/telemetry/sentry.ts) and [ADR 0004](docs/adr/0004-local-spool-without-dsn.md).
+With `SENTRY_DSN` set, these spans and error events go to Sentry. `npm run sentry:demo` sends one trace per run, labelled by environment (`buggy-config` / `fixed-config` for Shelfmate, `investigator-broken` / `investigator-fixed` for the self-audit), and each run adds a `spanhound.forensics` span whose attributes make the outcome queryable in Sentry Explore:
+
+| Attribute | Meaning |
+| --- | --- |
+| `spanhound.findings` | number of findings the detectors produced for the run |
+| `spanhound.tokens_wasted` / `spanhound.waste_share` | re-sent tool-payload tokens and their share of input tokens |
+| `spanhound.task_success` | whether the task's success check passed |
+
+For example, `avg(tags[spanhound.findings,number])` grouped by `environment` returns 6 for `buggy-config` and 0 for `fixed-config`. Without a DSN, `initTelemetry` still initializes the real SDK, using a placeholder DSN with a file transport that writes captured spans to `spool/<runId>.json`; with a DSN the local spool copy is kept too, so the console and replay work in both modes. See [`src/telemetry/sentry.ts`](src/telemetry/sentry.ts) and [ADR 0004](docs/adr/0004-local-spool-without-dsn.md).
 
 ## Screenshots
 
