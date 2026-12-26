@@ -313,9 +313,9 @@ export function Landing() {
             <div className="metric">
               <span className="metric-label">Investigator input tokens</span>
               <div className="metric-value">
-                4,452<small> from 10,527</small>
+                4,404<small> from 9,459</small>
               </div>
-              <span className="metric-delta">-58% after the fixes</span>
+              <span className="metric-delta">-53% after the fixes</span>
             </div>
             <div className="metric">
               <span className="metric-label">Findings on itself</span>

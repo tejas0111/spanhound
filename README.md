@@ -83,10 +83,10 @@ The same detectors run on Spanhound's own investigator trace. The first investig
 
 | Metric | First investigation | After fixes | Delta |
 | --- | ---: | ---: | --- |
-| Input tokens | 10,527 | 4,452 | **down 58%** |
+| Input tokens | 9,459 | 4,404 | **down 53%** |
 | Model calls | 6 | 5 | -1 |
 | Tool calls | 5 | 4 | -1 |
-| Findings on itself | 2 (duplicate detector pass, 40% context waste) | 0 | **2 -> 0** |
+| Findings on itself | 2 (duplicate detector pass, 27% context waste) | 0 | **2 -> 0** |
 
 What the self-audit changed in the product: detector observations are now capped in the conversation history
 (`maxObservationChars`), `run_detectors` returns a compact top-5, `get_span` clips long attributes, and

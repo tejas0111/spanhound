@@ -105,7 +105,9 @@ export function initTelemetry(options: TelemetryOptions): TelemetryHandle {
     envelopeItems: [],
     async flush() {
       await Sentry.flush(2000);
-      if (handle.mode === "spool") writeSpool(handle, options);
+      // Always keep a local spool copy: the console, replay and self-audit read it,
+      // whether or not the same envelopes were also delivered to Sentry.
+      writeSpool(handle, options);
       // Free the payloads; the spool file keeps the full history.
       handle.captured.length = 0;
       handle.envelopeItems.length = 0;
@@ -119,11 +121,10 @@ export function initTelemetry(options: TelemetryOptions): TelemetryHandle {
   if (handle.mode === "off") return handle;
 
   // A run id identifies one run: start its spool file fresh. Within a process,
-  // later flushes append to it.
-  if (handle.mode === "spool") {
-    mkdirSync(options.spoolDir, { recursive: true });
-    rmSync(join(options.spoolDir, `${options.runId}.json`), { force: true });
-  }
+  // later flushes append to it. This also applies with a real DSN, where the
+  // spool is the local audit copy of what was sent.
+  mkdirSync(options.spoolDir, { recursive: true });
+  rmSync(join(options.spoolDir, `${options.runId}.json`), { force: true });
 
   Sentry.init({
     dsn: options.dsn ?? SPOOL_DSN,

@@ -40,7 +40,14 @@ const model = loadRecordedModel(
   join(process.cwd(), "fixtures", "recorded", `spanhound-investigation-${variant}.json`),
 );
 
-const telemetry = initTelemetry({ spoolDir, runId, agentName: "Spanhound", conversationId: runId });
+const telemetry = initTelemetry({
+  dsn: process.env.SENTRY_DSN,
+  spoolDir,
+  runId,
+  agentName: "Spanhound",
+  conversationId: runId,
+});
+console.log(telemetry.mode === "sentry" ? "Sending spans to Sentry." : "No SENTRY_DSN: capturing spans to spool/.");
 let investigation;
 try {
   investigation = await runInvestigator({

@@ -6,15 +6,14 @@ tags: devchallenge, sentrychallenge, ai, agents
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
-Every span in my support agent's trace was green. The answer was still wrong, and the trace already
-contained the reason: a tool call that failed three times with identical arguments, and a policy lookup that returned
-nothing and got answered anyway.
+The answer was wrong, and the trace already contained the reason: a tool call failed three times
+with identical arguments, and a policy lookup that returned nothing got answered anyway.
 
 So I built **Spanhound**, an agent that reads one agent run and tells you what actually went wrong,
 with the span IDs to prove it. Then I pointed the same forensic loop at Spanhound itself. (The investigator
 chooses what to inspect and explains it; the detectors produce the findings, so the model cannot invent
 one.) What came
-back was less flattering: 10,527 input tokens, a detector pass run twice, and a false positive in my
+back was less flattering: 9,459 input tokens, a detector pass run twice, and a false positive in my
 own grounding check.
 
 ## What I Built
@@ -203,7 +202,7 @@ A second task on the same harness (`cheapest-book`, 8-book catalogue): **3 findi
 6,055 input tokens became 0 findings and 1,164 tokens (-81%)**, and the task went from
 failed to passed. Same detectors, different trace. Cost is
 $0 in the demo because the replay is local. The investigator's own run was the expensive one:
-**10,527 input tokens across 6 model calls.**
+**9,459 input tokens across 6 model calls.**
 
 ### 2. What went wrong
 
@@ -219,7 +218,7 @@ $0 in the demo because the replay is local. The investigator's own run was the e
 - **Duplicate calls.** The same `lookup_order` request appeared three times with byte-identical
   arguments.
 - **On Spanhound itself:** the investigator ran `run_detectors` twice with identical arguments, and
-  one tool result accounted for 30% of its input tokens (1,057 tokens × 3 re-sends / 10,527).
+  one tool result accounted for 27% of its input tokens (853 tokens × 3 re-sends / 9,459).
 
 ### 3. How I fixed it
 
@@ -252,7 +251,7 @@ The obvious fix is not the cheapest. Repairing `lookup_order` erased two finding
 For the investigator, I capped tool observations in the conversation history
 (`maxObservationChars`), made `run_detectors` return a compact top-5, clipped `get_span` attributes,
 and fixed `context_bloat` to measure the payload that actually appears in later model inputs instead
-of assuming a full re-send. The second investigation: **4,452 input tokens (-58%), 0 findings.**
+of assuming a full re-send. The second investigation: **4,404 input tokens (-53%), 0 findings.**
 
 The best bug was in the detector, not the agent. My `ungrounded_claim` check flagged Spanhound's own
 summary because `30-day` and `30 days` normalized differently. The trace showed the check was wrong,
@@ -273,7 +272,7 @@ Real captures of the running console (served from the live demo):
 
 ![Spanhound console: the fixed run replayed, with the span-level trace diff](https://raw.githubusercontent.com/tejas0111/spanhound/master/docs/assets/screens/console-fixed.png)
 
-![Spanhound console: the investigator auditing its own run - 10,527 input tokens, two findings on itself](https://raw.githubusercontent.com/tejas0111/spanhound/master/docs/assets/screens/console-self-audit.png)
+![Spanhound console: the investigator auditing its own run - 9,459 input tokens, two findings on itself](https://raw.githubusercontent.com/tejas0111/spanhound/master/docs/assets/screens/console-self-audit.png)
 
 **No Sentry dashboard screenshots are included.** This build environment had no Sentry account or
 DSN, so while the span data above is real SDK output, it was captured to a local spool rather than
@@ -285,9 +284,9 @@ sent to a Sentry project. I would rather show that than fabricate a dashboard.
   `a893a5c8f2ded59a`) failed with the same `TypeError`, and the following model turns neither quoted
   the error nor changed the arguments. The errors were real, the retries were not informed.
 - **Wasted tokens:** 27% of the Shelfmate run's input tokens were one 1,200-character order-history
-  payload re-sent on every later turn. In the investigator, a 1,057-token detector payload was
-  re-sent three times (3,171 of 10,527 input tokens, ~30%). Capping observations in the history cut
-  the investigator's input tokens by 58% (10,527 → 4,452).
+  payload re-sent on every later turn. In the investigator, an 853-token detector payload was
+  re-sent three times (2,559 of 9,459 input tokens, ~27%). Capping observations in the history cut
+  the investigator's input tokens by 53% (9,459 → 4,404).
 - **Conversations:** `Sentry.setConversationId(runId)` runs before any AI call, so every span in a
   run shares one `gen_ai.conversation.id` and Sentry can replay the whole chat instead of showing
   scattered spans. The first user message becomes the conversation title.
