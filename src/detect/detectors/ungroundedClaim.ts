@@ -41,6 +41,9 @@ export const ungroundedClaim: Detector = {
     // "30-day" and "30 days" are the same claim: join the unit before matching.
     // Dates and versions are masked first so 2024-03-05 is not read as three claims.
     const claimText = answer
+      // Normalize unicode dashes/non-breaking hyphens (e.g. "14‑day" from gpt-oss) before
+      // joining the unit to the number.
+      .replace(/[\u2010-\u2015\u2212]/g, "-")
       .replace(DATE_OR_VERSION, " ")
       .replace(/(\d)\s?-\s?(?=[a-z%])/gi, "$1 ");
     const claims = [...claimText.matchAll(NUMBER)]

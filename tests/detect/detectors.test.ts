@@ -166,6 +166,14 @@ describe("detectors", () => {
     expect(findings[0]?.metrics.unsupportedClaims).toBe(1);
   });
 
+  it("ungrounded_claim treats unicode non-breaking hyphens as hyphens", () => {
+    const spans = [
+      tool({ name: "check_policy", result: JSON.stringify({ text: "Returns are accepted within 14 days. Refunds take 5 days." }) }),
+      chat({ text: "You can return it within the 14\u2011day window. The refund takes 5 days." }),
+    ];
+    expect(ungroundedClaim.run(graphOf(spans))).toHaveLength(0);
+  });
+
   it("ungrounded_claim ignores dates and dotted versions", () => {
     const spans = [
       tool({ name: "order", result: JSON.stringify({ orderId: 1042, total: 120 }) }),
