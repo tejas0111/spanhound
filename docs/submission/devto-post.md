@@ -31,14 +31,14 @@ Then it replays the same task with the fix applied and diffs the two traces.
   recorded conversation for deterministic replay). The demo patient is Shelfmate, a bookstore
   support agent with four planted tool-contract bugs.
 - **What ships:** a CLI (`spanhound demo|analyze|replay`), a Hono API, a React console, a docs
-  site, 77 tests including a real-browser end-to-end test, Docker, and CI.
+  site, 85 tests including a real-browser end-to-end test, Docker, and CI.
 
 ## Demo
 
-- **Live console and docs:** https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (served while the
-  sandbox runs).
+- **Live console:** <https://tejas0111.github.io/spanhound/app/> · **docs:** <https://tejas0111.github.io/spanhound/docs/> · **home:** <https://tejas0111.github.io/spanhound/>
+  (static build with the demo bundle baked in; trace import needs the local server).
 - **Video:** [![Spanhound demo](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/poster.jpg)](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo.mp4)
-  ([84-second walkthrough](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo.mp4), [54-second cut](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo-60s.mp4))
+  ([76-second walkthrough](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo.mp4), [51-second cut](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo-60s.mp4))
 
 ## Code
 

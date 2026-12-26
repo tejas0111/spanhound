@@ -231,7 +231,7 @@ export function Landing() {
           <div className="section-head">
             <div>
               <p className="eyebrow">Demo</p>
-              <h2 className="section-title">Ninety seconds, one run, no slides.</h2>
+              <h2 className="section-title">Seventy-six seconds, one run, no slides.</h2>
             </div>
             <p className="section-kicker">Recorded in the console: load, inspect, fix, replay.</p>
           </div>

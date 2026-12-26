@@ -97,8 +97,8 @@ npx tsx src/cli.ts analyze fixtures/traces/shelfmate-damaged-return-buggy.json -
             </p>
             <p>
               Prefer watching?{" "}
-              <a href="/demo/spanhound-demo.mp4">84-second demo</a> ·{" "}
-              <a href="/demo/spanhound-demo-60s.mp4">54-second cut</a>.
+              <a href={`${import.meta.env.BASE_URL}demo/spanhound-demo.mp4`}>76-second demo</a> ·{" "}
+              <a href={`${import.meta.env.BASE_URL}demo/spanhound-demo-60s.mp4`}>51-second cut</a>.
             </p>
           </Section>
 

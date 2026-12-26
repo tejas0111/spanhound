@@ -1,1 +1,1 @@
-My agent finished. Every span was green. And the answer was still wrong.
+My agent got it wrong. The trace showed three failed tool calls, all with the same error.

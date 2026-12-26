@@ -28,6 +28,12 @@ writeFileSync(join(dist, "demo.json"), `${JSON.stringify(bundle)}\n`);
 console.log(`wrote demo.json (${bundle.buggy.findings.length} buggy / ${bundle.fixed.findings.length} fixed findings)`);
 
 copyFileSync(join(dist, "index.html"), join(dist, "404.html"));
+// Trailing-slash routes served as real directories, so direct links return 200
+// on GitHub Pages instead of relying on the 404 fallback.
+for (const route of ["app", "docs"]) {
+  mkdirSync(join(dist, route), { recursive: true });
+  copyFileSync(join(dist, "index.html"), join(dist, route, "index.html"));
+}
 writeFileSync(join(dist, ".nojekyll"), "");
 
 mkdirSync(join(dist, "demo"), { recursive: true });

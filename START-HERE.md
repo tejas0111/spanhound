@@ -7,7 +7,7 @@ Spanhound - trace forensics for AI agents. A submission for the
 
 [![Spanhound demo](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/poster.jpg)](https://raw.githubusercontent.com/tejas0111/spanhound/master/video/out/spanhound-demo.mp4)
 
-84-second demo · 54-second cut in `video/out/`.
+76-second demo · 51-second cut in `video/out/`.
 
 Repository: https://github.com/tejas0111/spanhound
 
@@ -16,17 +16,17 @@ Repository: https://github.com/tejas0111/spanhound
 - Working product: trace parser (Sentry / OTel / JSON), 7 pure detectors with span-level evidence,
   a traced investigator agent, two patient tasks with before/after replay, a web console, docs, CLI
   and API.
-- `72` tests pass, including a real-browser e2e. Typecheck, lint, build, a clean-clone run, the
+- 85 tests pass, including a real-browser e2e. Typecheck, lint, build, a clean-clone run, the
   375px check, the link check and a 22-pair WCAG contrast audit all pass.
-- Demo video (82s master, 54s cut), captions, screenshots, cover image.
+- Demo video (76s master, 51s cut), captions, screenshots, cover image.
 - Submission post: `docs/submission/devto-post.md` (not published).
-- Live demo: https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech (lives while the sandbox runs).
+- Live demo: https://tejas0111.github.io/spanhound/ · console https://tejas0111.github.io/spanhound/app/ · docs https://tejas0111.github.io/spanhound/docs/
 
 ## What needs you
 
 The challenge requires Sentry-delivered traces and Sentry dashboard screenshots in the post.
-This build environment has no Sentry account, DSN, model endpoint or GitHub token, so those steps
-could not be done here. Details and exact commands: `docs/CREDENTIALS-PLAN.md` and
+This build environment has no Sentry account or DSN and no live model endpoint, so those steps
+could not be done here. (The repository is public at https://github.com/tejas0111/spanhound.) Details and exact commands: `docs/CREDENTIALS-PLAN.md` and
 `docs/submission/PUBLISHING.md`.
 
 In short:

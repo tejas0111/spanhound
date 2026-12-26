@@ -18,7 +18,7 @@
         font-size: 64px;
         line-height: 0.98;
         margin: 14px 0 0;
-        max-width: 15ch;
+        max-width: 100%;
       }
       .eyebrow {
         font-size: 12px;
@@ -50,7 +50,7 @@
         border-color: #c63d24;
         color: #c63d24;
       }
-      .chip.green {
+      .chip.fixed {
         border-color: #2e4a3b;
         color: #2e4a3b;
       }
@@ -59,11 +59,11 @@
   <body>
     <div class="frame">
       <div class="eyebrow">Trace forensics for AI agents</div>
-      <h1>The trace was green. The answer was wrong.</h1>
+      <h1>The answer was wrong.<br />The trace knew why.</h1>
       <div class="rowline">
         <span class="chip red">6 findings</span>
         <span class="chip red">3 tool errors</span>
-        <span class="chip green">0 after the fix</span>
+        <span class="chip fixed">0 after the fix</span>
         <span class="chip">-60% input tokens</span>
       </div>
       <div class="foot">

@@ -25,6 +25,7 @@ const H = 1080;
 const PLEX = join(fonts, "plex-mono.ttf");
 
 function run(command, args) {
+  if (command === "ffmpeg") args.unshift("-cpucount", "1", "-filter_threads", "1");
   execFileSync(command, args, { stdio: ["ignore", "pipe", "pipe"] });
 }
 
@@ -99,7 +100,7 @@ function clipFor(scene, index) {
   const fade = `fade=t=in:st=0:d=0.3,fade=t=out:st=${(scene.seconds - 0.3).toFixed(3)}:d=0.3`;
   const filter = [
     `scale=3840:2160`,
-    `zoompan=z='${zoomExpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${FPS}`,
+    `zoompan=z='${zoomExpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=${FPS}`,
     `format=yuv420p`,
     fade,
     ...(caption ? [caption] : []),
@@ -107,7 +108,7 @@ function clipFor(scene, index) {
   ].join(",");
   const file = join(clips, `${String(index).padStart(2, "0")}-${scene.image}.mp4`);
   run("ffmpeg", [
-    "-y", "-loop", "1", "-i", join(shots, `${scene.image}.png`),
+    "-y", "-i", join(shots, `${scene.image}.png`),
     "-t", scene.seconds.toFixed(3),
     "-vf", filter,
     "-r", String(FPS),
@@ -123,8 +124,7 @@ writeFileSync(listFile, files.map((file) => `file '${file}'`).join("\n") + "\n")
 const videoOnly = join(out, "video-only.mp4");
 run("ffmpeg", [
   "-y", "-f", "concat", "-safe", "0", "-i", listFile,
-  "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-  "-r", String(FPS), videoOnly,
+  "-c:v", "copy", videoOnly,
 ]);
 
 // Ambience: three detuned sines plus a soft noise floor, very low.
@@ -207,9 +207,9 @@ const cutClips = cutScenes.map((scene, index) => {
     ? `,drawtext=fontfile=${PLEX}:text='${esc(scene.caption)}':fontcolor=#15140F:fontsize=27:x=124:y=${H - 128}:box=1:boxcolor=#F1EDE2@0.92:boxborderw=16`
     : "";
   run("ffmpeg", [
-    "-y", "-loop", "1", "-i", join(shots, `${scene.image}.png`),
+    "-y", "-i", join(shots, `${scene.image}.png`),
     "-t", scene.seconds.toFixed(3),
-    "-vf", `scale=3840:2160,zoompan=z='${zoomExpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${FPS},format=yuv420p,fade=t=in:st=0:d=0.25,fade=t=out:st=${(scene.seconds - 0.25).toFixed(3)}:d=0.25${caption},setsar=1`,
+    "-vf", `scale=3840:2160,zoompan=z='${zoomExpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=${FPS},format=yuv420p,fade=t=in:st=0:d=0.25,fade=t=out:st=${(scene.seconds - 0.25).toFixed(3)}:d=0.25${caption},setsar=1`,
     "-r", String(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
     file,
   ]);
@@ -218,7 +218,7 @@ const cutClips = cutScenes.map((scene, index) => {
 const cutList = join(clips, "cut-list.txt");
 writeFileSync(cutList, cutClips.map((file) => `file '${file}'`).join("\n") + "\n");
 const cutVideo = join(out, "cut-video.mp4");
-run("ffmpeg", ["-y", "-f", "concat", "-safe", "0", "-i", cutList, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", String(FPS), cutVideo]);
+run("ffmpeg", ["-y", "-f", "concat", "-safe", "0", "-i", cutList, "-c:v", "copy", cutVideo]);
 
 const cutStarts = {};
 for (const scene of cutScenes) {

@@ -207,7 +207,7 @@ DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents 
 
 ## Live demo
 
-- Public: <https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech> (served while the sandbox runs)
+- Hosted preview: <https://tejas0111.github.io/spanhound/> · console <https://tejas0111.github.io/spanhound/app/> · docs <https://tejas0111.github.io/spanhound/docs/> (static build with the demo bundle baked in; trace import needs the local server)
 - Local: <http://localhost:3000> after `npm run build && npm start` (during development the Vite console runs at <http://localhost:5173>).
 
 ## Demo video
@@ -215,7 +215,7 @@ DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents 
 [![Spanhound demo](video/out/poster.jpg)](video/out/spanhound-demo.mp4)
 
 [`video/out/spanhound-demo.mp4`](video/out/spanhound-demo.mp4) - 82 seconds, 1920x1080, captioned, with the
-[60-second cut](video/out/spanhound-demo-60s.mp4) and an SRT next to it. Script:
+[51-second cut](video/out/spanhound-demo-60s.mp4) and an SRT next to it. Script:
 [`docs/demo-video-script.md`](docs/demo-video-script.md).
 
 ## Tech stack, and why

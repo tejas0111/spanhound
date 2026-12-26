@@ -14,7 +14,7 @@ Do not publish until every item is done or consciously waived.
 2. **Code link.** Publish the repository and replace the Code section with its URL. No public
    remote exists in this environment (`GITHUB_TOKEN` is unset).
 3. **Video.** The post links to
-   `https://3000-agrij76ilu7td2ow75y7y46w24.instabox.tech/demo/spanhound-demo.mp4`. That URL only
+   `https://tejas0111.github.io/spanhound/demo/spanhound-demo.mp4`. That URL only
    works while the sandbox runs; upload the MP4 to dev.to or a permanent host and replace both links.
 4. **Live URL.** Same caveat. Keep it or replace it with a permanent deployment.
 5. **Cover image.** Upload `docs/assets/cover.png` as the post cover.
