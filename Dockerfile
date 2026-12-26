@@ -24,6 +24,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY --chown=node:node --from=build /app/dist ./dist
 COPY --chown=node:node --from=build /app/web/dist ./web/dist
 COPY --chown=node:node --from=build /app/fixtures ./fixtures
+COPY --chown=node:node --from=build /app/video/out ./video/out
 RUN mkdir -p spool && chown node:node spool
 
 USER node

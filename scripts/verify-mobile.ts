@@ -1,20 +1,21 @@
 /**
  * Verifies the live site at a 375px viewport: no horizontal overflow, no
- * console errors, and every route renders. Screenshots go to docs/assets/screens.
+ * console errors, and every route renders. Screenshots go to the OS temp directory.
  *
  *   LIVE_URL=https://... npx tsx scripts/verify-mobile.ts
  */
 import { mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
 const base = process.env.LIVE_URL ?? "http://localhost:3000";
-const outDir = join(process.cwd(), "docs", "assets", "screens");
+const outDir = process.env.SCREENSHOT_DIR ?? join(tmpdir(), "spanhound-screens");
 mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH ?? "/usr/bin/chromium",
-  args: ["--no-sandbox", "--disable-gpu"],
+  args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"],
 });
 const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2 });
 const problems: string[] = [];

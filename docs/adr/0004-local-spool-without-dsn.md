@@ -6,7 +6,7 @@
 
 ## Context
 
-The build environment had no Sentry DSN or account, yet the instrumentation path - not a mock of it - still had to be exercised and inspected. Developers also want offline runs. The span code should be identical whether or not a real project is configured.
+Not every developer has a Sentry project configured, yet the instrumentation path - not a mock of it - still has to be exercised and inspected locally. The span code should be identical whether or not a real project is configured.
 
 ## Decision
 

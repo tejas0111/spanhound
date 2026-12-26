@@ -14,17 +14,18 @@ mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH ?? "/usr/bin/chromium",
-  args: ["--no-sandbox", "--disable-gpu"],
+  args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"],
 });
 const page = await browser.newPage({
   viewport: { width: 1920, height: 1080 },
   deviceScaleFactor: 2,
 });
 
-async function open(path: string): Promise<void> {
-  await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
+async function open(path: string, selector?: string): Promise<void> {
+  await page.goto(`${base}${path}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  if (selector) await page.waitForSelector(selector, { timeout: 30_000 });
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(600);
 }
 
 async function shot(name: string): Promise<void> {
@@ -41,14 +42,14 @@ async function card(name: string): Promise<void> {
 
 await card("title");
 
-await open("/app");
+await open("/app", ".side-finding-head");
 await shot("console-broken");
 await page.locator(".side-finding-head").first().click();
 await page.locator(".side-finding-body .ev-row").first().click();
 await page.waitForTimeout(300);
 await shot("console-evidence");
 
-await open("/");
+await open("/", "h1");
 await shot("landing");
 await page.getByText("Built on the gen_ai schema").first().scrollIntoViewIfNeeded();
 await page.waitForTimeout(400);
@@ -57,12 +58,12 @@ await page.getByText("The trace said fine").first().scrollIntoViewIfNeeded();
 await page.waitForTimeout(400);
 await shot("landing-finding");
 
-await open("/app");
+await open("/app", ".side-finding-head");
 await page.getByRole("button", { name: /Replay with fix/i }).click();
 await page.waitForTimeout(400);
 await shot("console-fixed");
 
-await open("/docs");
+await open("/docs", "h2");
 await shot("docs");
 
 await card("end");

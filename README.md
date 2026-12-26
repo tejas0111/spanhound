@@ -27,7 +27,7 @@ Dashboards show latency and cost. They do not show causality. Spanhound reads th
 
 ## 60-second quick start
 
-Requires Node.js 22+ and npm. No API key and no Sentry account are needed for the demo: it replays recorded conversations and captures spans to a local spool.
+Requires Node.js 22+ and npm. The demo analyzes bundled traces offline; no API key or Sentry account is required.
 
 ```bash
 git clone https://github.com/tejas0111/spanhound.git spanhound
@@ -58,7 +58,7 @@ npm run lint
 npm run build
 ```
 
-Copy `.env.example` to `.env` only if you want to point at a real Sentry project or a live OpenAI-compatible model. Everything has an offline default.
+Export the variables documented in `.env.example` before running telemetry or live-model scripts. Everything has an offline default.
 
 ## Measured demo: Shelfmate, a bookstore support agent
 
@@ -184,7 +184,7 @@ This is a real excerpt from [`src/telemetry/spans.ts`](src/telemetry/spans.ts) -
 
 After the model responds, the same span records `gen_ai.response.model`, `gen_ai.output.messages`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, cached input tokens, finish reasons and the response ID. Tool spans record their arguments and result (or error) the same way.
 
-With `SENTRY_DSN` set, these spans and error events go to Sentry. `npm run sentry:local` streams them into Sentry's local dev server (the Sentry CLI's Local sidecar) for inspection without an account. Without a DSN, `initTelemetry` still initializes the real SDK, using a placeholder DSN plus a file transport that writes the exact same envelopes to `spool/<runId>.json`. The instrumentation path is identical in both modes; only the transport changes. See [`src/telemetry/sentry.ts`](src/telemetry/sentry.ts) and [ADR 0004](docs/adr/0004-local-spool-without-dsn.md).
+With `SENTRY_DSN` set, these spans and error events go to Sentry. `npm run sentry:local` streams them into Sentry's local envelope viewer for inspection without an account. Without a DSN, `initTelemetry` still initializes the real SDK, using a placeholder DSN with a file transport that writes captured spans to `spool/<runId>.json`; with a DSN the local spool copy is kept too, so the console and replay work in both modes. See [`src/telemetry/sentry.ts`](src/telemetry/sentry.ts) and [ADR 0004](docs/adr/0004-local-spool-without-dsn.md).
 
 ## Screenshots
 
@@ -204,8 +204,7 @@ The self-audit, where Spanhound investigates its own investigator run:
 
 At 375px: [landing](docs/assets/screens/landing-mobile.png), [console](docs/assets/screens/console-mobile.png).
 
-Sentry dashboard screenshots are **not** in this repository: the build environment had no Sentry account or
-DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents and the trace view.
+Sentry dashboard screenshots are not in this repository yet; the demo was captured to a local spool without a Sentry account.
 
 ## Live demo
 
@@ -216,9 +215,8 @@ DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents 
 
 [![Spanhound demo](video/out/poster.jpg)](video/out/spanhound-demo.mp4)
 
-[`video/out/spanhound-demo.mp4`](video/out/spanhound-demo.mp4) - 76 seconds, 1920x1080, captioned, with the
-[51-second cut](video/out/spanhound-demo-60s.mp4) and an SRT next to it. Script:
-[`docs/demo-video-script.md`](docs/demo-video-script.md).
+[`video/out/spanhound-demo.mp4`](video/out/spanhound-demo.mp4) - 76 seconds, 1920x1080, with a
+[51-second cut](video/out/spanhound-demo-60s.mp4) and [captions](video/out/spanhound-demo.srt).
 
 ## Tech stack, and why
 
@@ -228,7 +226,6 @@ DSN. Once `SENTRY_DSN` is set, run the demo and capture Dashboards -> AI Agents 
 | Runtime | Node.js 22 | Native `fetch`, modern ESM, and the same runtime in CI, Docker and the CLI. |
 | API | [Hono](https://hono.dev) + `@hono/node-server` | Tiny, fast, typed routes; easy to read and to mount a static console. |
 | Console | React 19 + Vite | Fast dev loop for the demo UI; static build served by the same Node process in production. |
-| Validation | [Zod](https://zod.dev) | Runtime validation at the trace boundary, where data is untrusted. |
 | Token counting | `gpt-tokenizer` | Exact counts for authored replays and for estimating usage when a span omits token attributes. |
 | Telemetry | `@sentry/node` | Real gen_ai spans from the real SDK; the product is instrumented with its own subject matter. |
 | Tests | Vitest | Fast unit tests for pure detectors and the trace pipeline. |
@@ -263,13 +260,13 @@ detector output. Current result: **100% precision, 90.9% recall over 10 runs (Se
 `truncated_context`, which only fires when the model visibly complains about missing data. See
 [`docs/detector-eval.md`](docs/detector-eval.md).
 
-## What is real, and what is not (yet)
+## Demo limitations
 
 Read this before citing the demo as production proof:
 
 - **The demo model conversation is an explicitly-labelled authored replay** (`fixtures/recorded/*.json`, `source: "authored"`). The agent loop, tool execution and Sentry spans are real, and token counts are recounted from the exact strings exchanged. A live OpenAI-compatible model can be configured instead (`src/agent/adapters/openaiCompatible.ts`).
-- **This build environment had no Sentry DSN.** The code initializes the real Sentry SDK and emits real `gen_ai` span envelopes; without a DSN they are captured to a local spool (`spool/<runId>.json`) instead of being sent. With `SENTRY_DSN` set, the same instrumentation sends to Sentry.
-- **There are no Sentry dashboard screenshots in the repo yet**, because no Sentry account was available in the build environment.
+- **The demo runs without a Sentry account.** The code initializes the real Sentry SDK and emits `gen_ai` span envelopes; without `SENTRY_DSN` they are written to a local spool (`spool/<runId>.json`) rather than sent. With `SENTRY_DSN` set, the same instrumentation sends them to Sentry.
+- **There are no Sentry dashboard screenshots in the repo yet.**
 
 Also worth knowing: the demo runs are frozen fixtures, cost is only shown when a span carries Sentry's own `gen_ai.cost.total_tokens` attribute (no local price table), and the web console is a local demo UI rather than a multi-tenant product. Detector results are only as good as the spans they are given - missing attributes mean estimated tokens or skipped checks, not magic recovery.
 
@@ -278,7 +275,7 @@ Also worth knowing: the demo runs are frozen fixtures, cost is only shown when a
 - [x] Deploy a public demo and add the hosted URL.
 - [x] Capture console screenshots and a walkthrough video.
 - [ ] Verify the Sentry path end-to-end against a real Sentry project and add dashboard screenshots.
-- [x] Replay arbitrary uploaded traces, not only the bundled Shelfmate pair (console import).
+- [x] Analyze arbitrary uploaded traces in the console, not only the bundled Shelfmate pair.
 - [ ] More model adapters, including local inference.
 - [ ] Detector calibration against a corpus of real-world traces; expose per-detector precision notes.
 - [ ] Export findings as SARIF / GitHub annotations for CI.

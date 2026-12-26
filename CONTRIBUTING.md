@@ -10,10 +10,9 @@ Requirements: Node.js 22+ and npm.
 git clone https://github.com/tejas0111/spanhound.git spanhound
 cd spanhound
 npm ci
-cp .env.example .env   # optional; the demo works without it
 ```
 
-`npm ci` installs from the committed `package-lock.json`. `.env` is gitignored - never commit it.
+`npm ci` installs from the committed `package-lock.json`. The demo needs no environment variables; see `.env.example` for the optional Sentry and live-model settings, and export them in your shell.
 
 ## Commands
 
@@ -22,7 +21,7 @@ cp .env.example .env   # optional; the demo works without it
 | `npm run demo` | Analyze the bundled Shelfmate runs and print the Markdown report. |
 | `npm run analyze -- <trace.json>` | Analyze an arbitrary trace file. |
 | `npm run replay` | Print the buggy-vs-fixed verdict. |
-| `npm run dev` | Hono API + built console on <http://localhost:3000>. |
+| `npm run dev` | Hono API on <http://localhost:3000> (serves the built console after `npm run build`). |
 | `npm run dev:web` | Vite dev server for the console. |
 | `npm test` | Vitest, one shot. |
 | `npm run test:watch` | Vitest in watch mode while you work. |
@@ -41,7 +40,7 @@ This project is developed test-first:
 2. **Green** - write the smallest implementation that makes it pass.
 3. **Refactor** - clean up while the test stays green.
 
-A PR that changes behavior without a test is not ready. Detectors are pure functions, so there is no excuse for untested detector logic. Bug fixes should include a regression test that fails on the old code.
+Include regression tests for behavior changes and screenshots for UI changes. Bug fixes should add a test that fails on the old code.
 
 ## Code style
 

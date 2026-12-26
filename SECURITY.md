@@ -40,7 +40,7 @@ Spanhound analyzes traces, which are full of sensitive text. Keep these properti
 
 With `SENTRY_DSN` set, Spanhound sends spans and error events to Sentry through `@sentry/node`. The gen_ai spans include model messages, system instructions, tool definitions, tool arguments and tool results - potentially personal or confidential data.
 
-Without a DSN, the same envelopes are written to the local spool instead, so "no Sentry" does not mean "no data at rest".
+Without a DSN, captured spans are written to the local spool (`spool/<runId>.json`) instead, so "no Sentry" does not mean "no data at rest".
 
 If you send real traces, you are responsible for:
 
