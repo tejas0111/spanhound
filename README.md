@@ -232,6 +232,13 @@ Captured from the live Sentry project after `npm run sentry:demo` with `SENTRY_D
 | --- | --- |
 | ![Sentry AI Agents Overview dashboard](docs/assets/sentry/ai-agents-dashboard.png) | ![Sentry dashboard: avg spanhound.findings by environment](docs/assets/sentry/spanhound-dashboard.png) |
 
+A live open-weight model that actually failed the buggy configuration (`meta-llama/Llama-3.1-8B-Instruct`,
+20 spans, 18.9s, `buggy-config`):
+
+| Live trace waterfall | Live conversation (Errors 1, 6 LLM calls) |
+| --- | --- |
+| ![Sentry trace waterfall for the live Llama-8B run](docs/assets/sentry/trace-live-llama8b-waterfall.png) | ![Sentry conversation for live-llama8b-buggy](docs/assets/sentry/conversation-live-llama8b.png) |
+
 The investigator's own run in Sentry (`investigator-broken`): two `run_detectors` tool calls expose the
 duplicate detector pass the self-audit found:
 

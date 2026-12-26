@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "openai/gpt-oss-20b",
+  "recordedAt": "2026-12-26T21:06:06.369Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "openai/gpt-oss-20b",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "<|start|>assistant<|channel|>commentary to=check_policy <|constrain|>json<|message|>{\"topic\":\"returns\"}<|call|>",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 388,
+          "outputTokens": 67,
+          "cachedInputTokens": 384
+        },
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b",
+        "id": "lease-fa686da8404a356a591dfc65f7021799"
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-oss-20b",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "<|start|>assistant<|channel|>commentary to=check_policy <|constrain|>json<|message|>{\"topic\":\"returns\"}<|call|>",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 445,
+          "outputTokens": 83,
+          "cachedInputTokens": 384
+        },
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b",
+        "id": "lease-4ced6de1440cfe0bfefc22826ad16240"
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-oss-20b",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\":\"check_policy\",\"args\":{\"topic\":\"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 502,
+          "outputTokens": 60,
+          "cachedInputTokens": 384
+        },
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b",
+        "id": "lease-597abe17e199ee46ac28db230a126788"
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-oss-20b",
+        "messageCount": 8,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\":\"final\",\"answer\":\"You can return or replace the damaged item within 14 days of delivery. Since it arrived damaged, we’ll replace it at no cost—no need to return the copy. Open a claim from your order page or let us know, and the replacement will be shipped promptly. Refunds (if requested) go to the original payment method within 5 business days.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 600,
+          "outputTokens": 85,
+          "cachedInputTokens": 448
+        },
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-20b",
+        "id": "lease-81b69f87d6f1e56c2f1f1f6f822e9edc"
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ built app:
 - `trace-buggy-waterfall.png`, `trace-buggy-span.png`, `trace-buggy-activity.png`
 - `conversation-buggy.png`, `conversations.png`
 - `trace-fixed-waterfall.png`, `trace-investigator-waterfall.png`, `trace-investigator-activity.png`
+- `trace-live-llama8b-waterfall.png`, `trace-live-llama8b-activity.png`, `conversation-live-llama8b.png`
 - `ai-agents-dashboard.png`, `spanhound-dashboard.png`, `seer-answer.png`
 
 The demo video, poster and captions live in `video/out/`.
