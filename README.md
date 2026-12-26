@@ -232,6 +232,11 @@ Captured from the live Sentry project after `npm run sentry:demo` with `SENTRY_D
 | --- | --- |
 | ![Sentry AI Agents Overview dashboard](docs/assets/sentry/ai-agents-dashboard.png) | ![Sentry dashboard: avg spanhound.findings by environment](docs/assets/sentry/spanhound-dashboard.png) |
 
+The investigator's own run in Sentry (`investigator-broken`): two `run_detectors` tool calls expose the
+duplicate detector pass the self-audit found:
+
+![Sentry trace waterfall for the investigator run: 12 spans, two run_detectors calls](docs/assets/sentry/trace-investigator-waterfall.png)
+
 ## Live demo
 
 - Hosted preview: <https://tejas0111.github.io/spanhound/> · console <https://tejas0111.github.io/spanhound/app/> · docs <https://tejas0111.github.io/spanhound/docs/> (static build with the demo bundle baked in; trace import needs the local server)
