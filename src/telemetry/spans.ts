@@ -209,6 +209,7 @@ export interface ForensicsSpanResult {
   detectors: number;
   tokensWasted: number;
   wasteShare: number;
+  taskSuccess?: boolean;
 }
 
 /**
@@ -234,6 +235,9 @@ export async function withForensicsSpan<T>(
           "spanhound.detectors": result.detectors,
           "spanhound.tokens_wasted": result.tokensWasted,
           "spanhound.waste_share": result.wasteShare,
+          ...(result.taskSuccess !== undefined
+            ? { "spanhound.task_success": result.taskSuccess }
+            : {}),
         });
         return result;
       } catch (error) {

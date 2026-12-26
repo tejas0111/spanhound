@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "openai",
+  "recordedAt": "2026-12-26T13:31:50.469Z",
+  "source": "live",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "turns": [
+    {
+      "request": {
+        "model": "openai",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": 1042}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 339,
+          "outputTokens": 21,
+          "cachedInputTokens": 0
+        },
+        "finishReason": "stop",
+        "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+        "id": "pllns_5f533f7ad9888520595472316d29e754"
+      }
+    },
+    {
+      "request": {
+        "model": "openai",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 499,
+          "outputTokens": 17,
+          "cachedInputTokens": 338
+        },
+        "finishReason": "stop",
+        "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+        "id": "pllns_e1af7f39c2f4f19e4ebe541a91a7edea"
+      }
+    },
+    {
+      "request": {
+        "model": "openai",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"final\", \"answer\": \"Yes, you can return order 1042. Damaged items are replaced at no cost within 14 days of delivery. Do not return the damaged copy; open a claim from the order page or contact support. Refunds, if applicable, are processed to your original payment method within 5 business days.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 608,
+          "outputTokens": 78,
+          "cachedInputTokens": 498
+        },
+        "finishReason": "stop",
+        "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+        "id": "pllns_42d433e75d2f2902ebb1179f74809c8e"
+      }
+    }
+  ]
+}

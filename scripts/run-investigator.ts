@@ -46,6 +46,8 @@ const telemetry = initTelemetry({
   runId,
   agentName: "Spanhound",
   conversationId: runId,
+  environment: variant === "broken" ? "investigator-broken" : "investigator-fixed",
+  release: "spanhound-investigator",
 });
 console.log(telemetry.mode === "sentry" ? "Sending spans to Sentry." : "No SENTRY_DSN: capturing spans to spool/.");
 let investigation;

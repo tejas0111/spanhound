@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AgentRunResult } from "../agent/loop.js";
 import type { ModelAdapter } from "../agent/types.js";
-import { initTelemetry } from "../telemetry/sentry.js";
+import { runDetectors } from "../detect/engine.js";
+import { defaultDetectors } from "../detect/engine.js";
+import { tokenWaste } from "../detect/rank.js";
+import { initTelemetry, Sentry } from "../telemetry/sentry.js";
+import { withForensicsSpan } from "../telemetry/spans.js";
 import { buildRunGraph } from "../trace/runGraph.js";
 import { parseTrace } from "../trace/parse.js";
 import type { RunGraph } from "../trace/types.js";
@@ -19,6 +23,10 @@ export interface PatientRunOptions {
   modelName?: string;
   provider?: string;
   maxSteps?: number;
+  /** Sentry environment label; defaults to buggy-config / fixed-config so the runs can be compared. */
+  environment?: string;
+  /** Sentry release label. */
+  release?: string;
 }
 
 export interface PatientRunOutput {
@@ -40,9 +48,13 @@ export async function runPatientScenario(options: PatientRunOptions): Promise<Pa
     runId,
     agentName: "Shelfmate",
     conversationId: runId,
+    environment:
+      options.environment ?? (options.mode === "buggy" ? "buggy-config" : "fixed-config"),
+    release: options.release ?? "spanhound-demo",
   });
 
   try {
+    return await Sentry.startNewTrace(async () => {
     const agent = await runShelfmate({
       task: options.task.prompt,
       mode: options.mode,
@@ -69,13 +81,24 @@ export async function runPatientScenario(options: PatientRunOptions): Promise<Pa
       // no spool (real DSN mode): the graph is only used for local display
     }
 
-    return {
-      runId,
-      agent,
-      graph,
-      success: options.task.success(agent.finalText),
-      spoolFile,
-    };
+    const success = options.task.success(agent.finalText);
+    // One span carries the forensics outcome as queryable attributes, so Sentry
+    // can compare environments (avg(spanhound.findings) grouped by environment).
+    const waste = tokenWaste(graph);
+    await withForensicsSpan(runId, async () => {
+      const { findings } = runDetectors(graph);
+      return {
+        findings: findings.length,
+        detectors: defaultDetectors.length,
+        tokensWasted: waste.wasted,
+        wasteShare: waste.share,
+        taskSuccess: success,
+      };
+    });
+    await telemetry.flush();
+
+    return { runId, agent, graph, success, spoolFile };
+    });
   } finally {
     await telemetry.shutdown();
   }

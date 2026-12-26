@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "openai",
+  "recordedAt": "2026-12-26T13:28:39.067Z",
+  "source": "live",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "turns": [
+    {
+      "request": {
+        "model": "openai",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": 1042}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 326,
+          "outputTokens": 21,
+          "cachedInputTokens": 0
+        },
+        "finishReason": "stop",
+        "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+        "id": "pllns_b1ab6be914e7852997d18859652bf8c4"
+      }
+    },
+    {
+      "request": {
+        "model": "openai",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": \"1042\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 388,
+          "outputTokens": 21,
+          "cachedInputTokens": 325
+        },
+        "finishReason": "stop",
+        "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+        "id": "pllns_416bc50f6bf06fd071645c9483441d0e"
+      }
+    },
+    {
+      "request": {
+        "model": "openai",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 542,
+          "outputTokens": 17,
+          "cachedInputTokens": 387
+        },
+        "finishReason": "stop",
+        "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+        "id": "pllns_e3445d3ebad62410c327518384adf06f"
+      }
+    },
+    {
+      "request": {
+        "model": "openai",
+        "messageCount": 8,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"final\", \"answer\": \"Yes, you can return order 1042. Damaged items are replaced at no cost within 14 days of delivery. Do not return the damaged copy; open a claim from the order page or contact support. Refunds, if applicable, are processed to your original payment method within 5 business days.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 644,
+          "outputTokens": 78,
+          "cachedInputTokens": 541
+        },
+        "finishReason": "stop",
+        "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+        "id": "pllns_65a7d7c32f07da46e9ee06f38ab726f0"
+      }
+    }
+  ]
+}

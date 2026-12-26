@@ -60,6 +60,7 @@ export function agentTracesSampler(context: SamplingContext): number {
   if (context.name && /\/(api\/(analyze|replay|demo|runs)|invoke_agent)/.test(context.name)) {
     return 1;
   }
+  if (context.name && /forensics/i.test(context.name)) return 1;
   if (context.inheritOrSampleWith) return context.inheritOrSampleWith(0.2);
   return 0.2;
 }
