@@ -6,6 +6,8 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
   root,
+  // "/" for the local server; VITE_BASE=/spanhound/ for the GitHub Pages build.
+  base: process.env.VITE_BASE ?? "/",
   plugins: [react()],
   build: {
     outDir: "dist",

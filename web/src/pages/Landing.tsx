@@ -86,7 +86,7 @@ export function Landing() {
         <div>
           <HeroTrace />
           <p className="mono muted" style={{ fontSize: 10, marginTop: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-            Live from /api/demo · the console runs the real detector engine
+            From /api/demo · the console runs the real detector engine
           </p>
         </div>
       </div>
@@ -236,8 +236,13 @@ export function Landing() {
             <p className="section-kicker">Recorded in the console: load, inspect, fix, replay.</p>
           </div>
           <div className="video-frame">
-            <video controls preload="metadata" poster="/demo/poster.svg" aria-label="Spanhound demo video">
-              <source src="/demo/spanhound-demo.mp4" type="video/mp4" />
+            <video
+              controls
+              preload="metadata"
+              poster={`${import.meta.env.BASE_URL}demo/poster.svg`}
+              aria-label="Spanhound demo video"
+            >
+              <source src={`${import.meta.env.BASE_URL}demo/spanhound-demo.mp4`} type="video/mp4" />
               Your browser cannot play this video. The same walkthrough is in the docs.
             </video>
           </div>
