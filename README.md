@@ -237,6 +237,10 @@ duplicate detector pass the self-audit found:
 
 ![Sentry trace waterfall for the investigator run: 12 spans, two run_detectors calls](docs/assets/sentry/trace-investigator-waterfall.png)
 
+Sentry's Seer assistant, asked on the same trace whether the model repeated the failed call:
+
+![Sentry Ask Seer answer: lookup_order failed three times with the identical argument](docs/assets/sentry/seer-answer.png)
+
 ## Live demo
 
 - Hosted preview: <https://tejas0111.github.io/spanhound/> · console <https://tejas0111.github.io/spanhound/app/> · docs <https://tejas0111.github.io/spanhound/docs/> (static build with the demo bundle baked in; trace import needs the local server)
