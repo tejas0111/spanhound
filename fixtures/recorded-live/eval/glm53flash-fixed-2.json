@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "zai-org/GLM-5.3-Flash",
+  "recordedAt": "2026-12-27T11:16:13.119Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": \"1042\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 328,
+          "outputTokens": 88,
+          "cachedInputTokens": 256
+        },
+        "finishReason": "stop",
+        "model": "zai-org/GLM-5.3-Flash",
+        "id": "ea217d43ac2d49298d0181edfbfc7955"
+      }
+    },
+    {
+      "request": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 454,
+          "outputTokens": 64,
+          "cachedInputTokens": 256
+        },
+        "finishReason": "stop",
+        "model": "zai-org/GLM-5.3-Flash",
+        "id": "5676dc3bd0e94f2dbe233ff34d87a67f"
+      }
+    },
+    {
+      "request": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"final\", \"answer\": \"Yes — order 1042 is marked as delivered damaged, so you're covered. Per our returns policy: damaged items are replaced at no cost, and you don't need to return the damaged copy. You have 14 days from delivery to act, so I'd recommend opening a claim soon — you can do this from the order page or by asking support here. Refunds (if applicable) go to your original payment method within 5 business days.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 550,
+          "outputTokens": 281,
+          "cachedInputTokens": 256
+        },
+        "finishReason": "stop",
+        "model": "zai-org/GLM-5.3-Flash",
+        "id": "fcc66b5e2d854b26b21a98fd85ce0f10"
+      }
+    }
+  ]
+}

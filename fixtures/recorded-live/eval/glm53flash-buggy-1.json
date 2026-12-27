@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "zai-org/GLM-5.3-Flash",
+  "recordedAt": "2026-12-27T11:14:40.099Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": 1042}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 316,
+          "outputTokens": 124,
+          "cachedInputTokens": 0
+        },
+        "finishReason": "stop",
+        "model": "zai-org/GLM-5.3-Flash",
+        "id": "afcebac23c384cddac4008798b4c6776"
+      }
+    },
+    {
+      "request": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": \"1042\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 363,
+          "outputTokens": 78,
+          "cachedInputTokens": 256
+        },
+        "finishReason": "stop",
+        "model": "zai-org/GLM-5.3-Flash",
+        "id": "857f2c04872944679476758e325f6532"
+      }
+    },
+    {
+      "request": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 483,
+          "outputTokens": 60,
+          "cachedInputTokens": 256
+        },
+        "finishReason": "stop",
+        "model": "zai-org/GLM-5.3-Flash",
+        "id": "41e867853e87436d8e1e6b61c55c1b87"
+      }
+    },
+    {
+      "request": {
+        "model": "zai-org/GLM-5.3-Flash",
+        "messageCount": 8,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"final\", \"answer\": \"Good news, Maya — for order 1042 (delivered damaged), you don't need to return anything. Our policy: damaged items are replaced at no cost, and you should keep or discard the damaged copy rather than send it back. You have 14 days from delivery to open a claim — you can do this from the order page or just ask us here. Replacements ship out, or if you prefer a refund it goes back to your original payment method within 5 business days.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 572,
+          "outputTokens": 169,
+          "cachedInputTokens": 256
+        },
+        "finishReason": "stop",
+        "model": "zai-org/GLM-5.3-Flash",
+        "id": "44d1a499ba944f7ab9df8f396b53e3d5"
+      }
+    }
+  ]
+}

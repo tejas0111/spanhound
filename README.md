@@ -242,6 +242,11 @@ live run shows up as `SPANHOUND-1`:
 Live open-weight evaluation (`meta-llama/Llama-3.1-8B-Instruct`, 5 runs per configuration, recordings in
 `fixtures/recorded-live/eval/`): **buggy 5/5 hit the step cap with 1 `duplicate_tool_call` finding; fixed 5/5 finished, passed the task, and produced 0 findings and 0 tool errors**.
 
+The failure is model-dependent: on the same buggy configuration, `zai-org/GLM-5.3-Flash` finished
+2/2 (4 steps, one transient `orderId` TypeError that it corrected, 0 findings) and
+`openai/gpt-oss-120b` finished its one completed trial in 2 steps with 0 findings — stronger models
+routed around the broken branches (their recordings are in the same directory).
+
 A live run that failed the buggy configuration (20 spans, 18.9s, `buggy-config`):
 
 | Live trace waterfall | Live conversation (Errors 1, 6 LLM calls) |

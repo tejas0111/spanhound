@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "openai/gpt-oss-120b",
+  "recordedAt": "2026-12-27T11:11:51.920Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "openai/gpt-oss-120b",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 376,
+          "outputTokens": 82,
+          "cachedInputTokens": 64
+        },
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b",
+        "id": "lease-769dba6a6328581122ede28900e38bfa"
+      }
+    },
+    {
+      "request": {
+        "model": "openai/gpt-oss-120b",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"final\", \"answer\": \"Yes, you can have the damaged item replaced. Returns (or replacements) must be requested within 14 days of delivery. For damaged copies you don’t need to send the item back—just open a claim for order 1042 and we’ll ship a replacement at no cost.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 470,
+          "outputTokens": 162,
+          "cachedInputTokens": 320
+        },
+        "finishReason": "stop",
+        "model": "openai/gpt-oss-120b",
+        "id": "lease-1b93c5e159eee4bffb0d71016416ff7c"
+      }
+    }
+  ]
+}

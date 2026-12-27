@@ -1,0 +1,21 @@
+[
+ {
+  "mode": "buggy",
+  "i": 1,
+  "status": "finished",
+  "success": true,
+  "steps": 2,
+  "calls": 2,
+  "tools": 1,
+  "toolErrors": 0,
+  "input": 846,
+  "output": 244,
+  "findings": [],
+  "final": "Yes, you can have the damaged item replaced. Returns (or replacements) must be requested within 14 days of delivery. For damaged copies you don’t need to send t"
+ },
+ {
+  "mode": "fixed",
+  "i": 1,
+  "error": "Model request failed (400): {\"error\":{\"code\":400,\"message\":\"You have passed a message containing \\u003c|channel|\\u003e tags in the content field. Instead of doing this, you should pass analysis messages (the string between '\\u003c|message|\\u003e' and '\\u003c|end|\\u003e') in the 'thinking' field, and final messages (the string "
+ }
+]

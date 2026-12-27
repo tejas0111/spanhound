@@ -1,0 +1,58 @@
+[
+ {
+  "mode": "buggy",
+  "i": 1,
+  "status": "finished",
+  "success": true,
+  "steps": 4,
+  "calls": 4,
+  "tools": 3,
+  "toolErrors": 1,
+  "input": 1734,
+  "output": 431,
+  "findings": [],
+  "final": "Good news, Maya — for order 1042 (delivered damaged), you don't need to return anything. Our policy: damaged items are replaced at no cost, and you should keep "
+ },
+ {
+  "mode": "fixed",
+  "i": 1,
+  "status": "finished",
+  "success": true,
+  "steps": 3,
+  "calls": 3,
+  "tools": 2,
+  "toolErrors": 0,
+  "input": 1332,
+  "output": 383,
+  "findings": [],
+  "final": "Yes — order 1042 qualifies. Since the items arrived damaged, our policy is to replace them at no cost (you don't need to send the damaged copies back). Claims c"
+ },
+ {
+  "mode": "buggy",
+  "i": 2,
+  "status": "finished",
+  "success": true,
+  "steps": 4,
+  "calls": 4,
+  "tools": 3,
+  "toolErrors": 1,
+  "input": 1734,
+  "output": 385,
+  "findings": [],
+  "final": "Good news about order 1042: since it arrived damaged, you don't need to return it at all. Our policy is that damaged items are replaced at no cost — just keep o"
+ },
+ {
+  "mode": "fixed",
+  "i": 2,
+  "status": "finished",
+  "success": true,
+  "steps": 3,
+  "calls": 3,
+  "tools": 2,
+  "toolErrors": 0,
+  "input": 1332,
+  "output": 433,
+  "findings": [],
+  "final": "Yes — order 1042 is marked as delivered damaged, so you're covered. Per our returns policy: damaged items are replaced at no cost, and you don't need to return "
+ }
+]
