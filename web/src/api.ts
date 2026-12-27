@@ -2,8 +2,11 @@ import type { AnalysisReport, DemoBundle } from "./types";
 
 const cache = new Map<string, Promise<unknown>>();
 
-/** True when the console is being served as a static site (no API server behind it). */
-let staticPreview = false;
+/**
+ * True when the console is being served as a static site (no API server behind it).
+ * The Pages build sets a non-root VITE_BASE, so it skips the API probe entirely.
+ */
+let staticPreview = Boolean(import.meta.env.BASE_URL && import.meta.env.BASE_URL !== "/");
 
 export function isStaticPreview(): boolean {
   return staticPreview;
@@ -26,15 +29,15 @@ async function getJson<T>(path: string): Promise<T> {
 }
 
 export async function getDemo(): Promise<DemoBundle> {
+  const base = import.meta.env.BASE_URL || "/";
+  // Static preview (GitHub Pages): the demo bundle is baked next to index.html.
+  if (staticPreview) return getJson<DemoBundle>(`${base}demo.json`);
   try {
     return await getJson<DemoBundle>("/api/demo");
   } catch (error) {
-    // Static preview (GitHub Pages): the demo bundle is baked next to index.html.
-    const base = import.meta.env.BASE_URL || "/";
+    staticPreview = true;
     try {
-      const bundle = await getJson<DemoBundle>(`${base}demo.json`);
-      staticPreview = true;
-      return bundle;
+      return await getJson<DemoBundle>(`${base}demo.json`);
     } catch {
       throw error;
     }
@@ -43,9 +46,22 @@ export async function getDemo(): Promise<DemoBundle> {
 
 export async function analyzeTrace(trace: unknown): Promise<AnalysisReport> {
   if (staticPreview) {
-    throw new Error(
-      "Trace import needs the local server. Run `npm start` and open http://localhost:3000/app to analyze your own traces.",
-    );
+    // GitHub Pages has no server: the parser, detectors and ranking run in the browser.
+    // Loaded on demand so the console's first paint doesn't carry the token vocabulary.
+    try {
+      const [{ analyzeGraph }, { buildRunGraph }, { parseTrace }] = await Promise.all([
+        import("../../src/analysis/analyze.js"),
+        import("../../src/trace/runGraph.js"),
+        import("../../src/trace/parse.js"),
+      ]);
+      const parsed = parseTrace(trace);
+      if (!parsed.ok) throw new Error(parsed.error.message);
+      return analyzeGraph(buildRunGraph(parsed.value));
+    } catch (error) {
+      throw new Error(
+        `Could not analyze that trace: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
   }
   const response = await fetch("/api/analyze", {
     method: "POST",

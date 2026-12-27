@@ -6,10 +6,14 @@
  * Skipped automatically when none is installed.
  */
 import { execSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { join } from "node:path";import { serve } from "@hono/node-server";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import { extname, join, normalize } from "node:path";
+import { serve } from "@hono/node-server";
 import { chromium, type Browser, type Locator } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { buildDemoBundle } from "../../src/analysis/demo.js";
 import { createApp } from "../../src/server.js";
 
 const CHROME_CANDIDATES = [
@@ -24,6 +28,44 @@ const distIndex = join(process.cwd(), "web", "dist", "index.html");
 async function visible(locator: Locator, timeout = 20_000): Promise<Locator> {
   await locator.first().waitFor({ state: "visible", timeout });
   return locator.first();
+}
+
+const CONTENT_TYPES: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
+  ".woff2": "font/woff2",
+};
+
+/** Serves web/dist like GitHub Pages: static files only, SPA fallback, no /api. */
+function serveStaticSite(): Promise<{ server: Server; url: string }> {
+  const dist = join(process.cwd(), "web", "dist");
+  const demoPath = join(dist, "demo.json");
+  if (!existsSync(demoPath)) writeFileSync(demoPath, JSON.stringify(buildDemoBundle()));
+  return new Promise((resolve) => {
+    const server = createServer((request, response) => {
+      const pathname = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
+      let file = join(dist, normalize(pathname).replace(/^[/\\]+/, ""));
+      if (!file.startsWith(dist) || !existsSync(file) || statSync(file).isDirectory()) {
+        file = join(dist, "index.html");
+      }
+      if (!existsSync(file)) {
+        response.writeHead(404).end("not found");
+        return;
+      }
+      response.writeHead(200, { "content-type": CONTENT_TYPES[extname(file)] ?? "application/octet-stream" });
+      response.end(readFileSync(file));
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const address = server.address() as AddressInfo;
+      resolve({ server, url: `http://127.0.0.1:${address.port}` });
+    });
+  });
 }
 
 describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
@@ -129,4 +171,32 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     expect(errors).toEqual([]);
     await page.close();
   }, 90_000);
+
+  it("analyzes an imported trace in the browser when served as a static site (no API)", async () => {
+    const { server: staticServer, url: staticUrl } = await serveStaticSite();
+    const page = await browser!.newPage({ viewport: { width: 1440, height: 1000 } });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(String(error)));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    try {
+      await page.goto(`${staticUrl}/app`, { waitUntil: "domcontentloaded" });
+      await visible(page.locator(".side-finding-head"));
+      expect(await page.locator(".side-finding").count()).toBeGreaterThanOrEqual(3);
+
+      // The static build has no /api/analyze: parse, detectors and ranking run in the browser.
+      await page
+        .locator('input[type="file"]')
+        .setInputFiles(join(process.cwd(), "fixtures", "traces", "shelfmate-cheapest-book-buggy.json"));
+      await visible(page.getByText(/Imported trace · analyzed in this session/));
+      const selected = await page.locator("#run-select option:checked").textContent();
+      expect(selected).toContain("shelfmate-cheapest-book-buggy.json");
+      expect(await page.locator(".side-finding").count()).toBeGreaterThanOrEqual(1);
+      expect(errors).toEqual([]);
+    } finally {
+      await page.close();
+      staticServer.close();
+    }
+  }, 60_000);
 });

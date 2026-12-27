@@ -259,7 +259,7 @@ Sentry's Seer assistant, asked on the same trace whether the model repeated the 
 
 ## Live demo
 
-- Hosted preview: <https://tejas0111.github.io/spanhound/> · console <https://tejas0111.github.io/spanhound/app/> · docs <https://tejas0111.github.io/spanhound/docs/> (static build with the demo bundle baked in; trace import needs the local server)
+- Hosted preview: <https://tejas0111.github.io/spanhound/> · console <https://tejas0111.github.io/spanhound/app/> · docs <https://tejas0111.github.io/spanhound/docs/> (static build with the demo bundle baked in; imported traces are parsed and analyzed in the browser, no server needed)
 - Local: <http://localhost:3000> after `npm run build && npm start` (during development the Vite console runs at <http://localhost:5173>).
 
 ## Demo video

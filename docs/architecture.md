@@ -102,7 +102,10 @@ Shelfmate trace and writes the trace to `fixtures/traces/spanhound-investigation
 | `GET /api/runs` | List bundled runs |
 
 The static GitHub Pages build bakes `demo.json` (the `GET /api/demo` payload) next to `index.html`
-so the console works without a server; trace import requires the local API.
+so the console works without a server. Trace import also works there: when the build detects a
+static base (or the API probe fails), `analyzeTrace` lazy-loads the same parser, `RunGraph` builder,
+detectors and ranking modules from `src/` and runs them in the browser. Only the agent loop's model
+replay needs the local server.
 
 ## Data model
 
