@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "recordedAt": "2026-12-27T11:19:38.538Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 345,
+          "outputTokens": 21,
+          "cachedInputTokens": 128
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-c49da62d8d91055bf48d16366660fe6d"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 421,
+          "outputTokens": 21,
+          "cachedInputTokens": 320
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-fba128178696aed4aa1fdd8dea17c0ce"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 497,
+          "outputTokens": 21,
+          "cachedInputTokens": 384
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-d373bf6ef0c96885d00f9738e919962a"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 8,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"final\", \"answer\": \"The Pragmatic Programmer by Andrew Hunt, David Thomas costs $42.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 573,
+          "outputTokens": 27,
+          "cachedInputTokens": 512
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-60aeaa64380af7287465f78fdb02bad7"
+      }
+    }
+  ]
+}

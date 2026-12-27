@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "recordedAt": "2026-12-27T11:19:01.676Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"cheapest\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 333,
+          "outputTokens": 24,
+          "cachedInputTokens": 0
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-b695c36e09bb9767aae0342f348b9a20"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"discounted\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 375,
+          "outputTokens": 24,
+          "cachedInputTokens": 320
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-638615139173167ea3dea2547b9d5e63"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"bestseller\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 417,
+          "outputTokens": 24,
+          "cachedInputTokens": 384
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-cc2acc2e06bfda591f6328ba3d355e6c"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 8,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"under 10\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 459,
+          "outputTokens": 25,
+          "cachedInputTokens": 384
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-2a955f6a5ee9a02f3b81b386ad82917d"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 10,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"free\", \"limit\": 1}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 502,
+          "outputTokens": 23,
+          "cachedInputTokens": 448
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-465c26f60f7633069499a557d0623aeb"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 12,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"search_books\", \"args\": {\"query\": \"free\", \"limit\": 1, \"sort\": \"price\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 543,
+          "outputTokens": 29,
+          "cachedInputTokens": 512
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-2d3bbc590cb1b08612fdb19b777d2772"
+      }
+    }
+  ]
+}

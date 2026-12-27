@@ -247,6 +247,11 @@ The failure is model-dependent: on the same buggy configuration, `zai-org/GLM-5.
 `openai/gpt-oss-120b` finished its one completed trial in 2 steps with 0 findings — stronger models
 routed around the broken branches (their recordings are in the same directory).
 
+On the second task (`cheapest-book`), live Llama-3.1-8B failed both configurations 3/3: buggy hit the
+step cap with 5 `silent_empty_result` findings; fixed finished but named the wrong book and Spanhound
+flagged it (`retry_storm`, `duplicate_tool_call` from three identical `search_books` calls). A green
+config does not guarantee a green run.
+
 A live run that failed the buggy configuration (20 spans, 18.9s, `buggy-config`):
 
 | Live trace waterfall | Live conversation (Errors 1, 6 LLM calls) |

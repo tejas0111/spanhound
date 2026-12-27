@@ -1,0 +1,113 @@
+[
+ {
+  "mode": "buggy",
+  "i": 1,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 0,
+  "input": 2629,
+  "output": 149,
+  "findings": [
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result"
+  ],
+  "final": "{\"action\": \"search_books\", \"args\": {\"query\": \"free\", \"limit\": 1, \"sort\": \"price\"}}"
+ },
+ {
+  "mode": "fixed",
+  "i": 1,
+  "status": "finished",
+  "success": false,
+  "steps": 4,
+  "calls": 4,
+  "tools": 3,
+  "toolErrors": 0,
+  "input": 1836,
+  "output": 90,
+  "findings": [
+   "retry_storm",
+   "duplicate_tool_call"
+  ],
+  "final": "The Pragmatic Programmer by Andrew Hunt, David Thomas costs $42."
+ },
+ {
+  "mode": "buggy",
+  "i": 2,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 0,
+  "input": 2629,
+  "output": 149,
+  "findings": [
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result"
+  ],
+  "final": "{\"action\": \"search_books\", \"args\": {\"query\": \"free\", \"limit\": 1, \"sort\": \"price\"}}"
+ },
+ {
+  "mode": "fixed",
+  "i": 2,
+  "status": "finished",
+  "success": false,
+  "steps": 4,
+  "calls": 4,
+  "tools": 3,
+  "toolErrors": 0,
+  "input": 1836,
+  "output": 90,
+  "findings": [
+   "retry_storm",
+   "duplicate_tool_call"
+  ],
+  "final": "The Pragmatic Programmer by Andrew Hunt, David Thomas costs $42."
+ },
+ {
+  "mode": "buggy",
+  "i": 3,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 0,
+  "input": 2629,
+  "output": 149,
+  "findings": [
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result",
+   "silent_empty_result"
+  ],
+  "final": "{\"action\": \"search_books\", \"args\": {\"query\": \"free\", \"limit\": 1, \"sort\": \"price\"}}"
+ },
+ {
+  "mode": "fixed",
+  "i": 3,
+  "status": "finished",
+  "success": false,
+  "steps": 4,
+  "calls": 4,
+  "tools": 3,
+  "toolErrors": 0,
+  "input": 1836,
+  "output": 90,
+  "findings": [
+   "retry_storm",
+   "duplicate_tool_call"
+  ],
+  "final": "The Pragmatic Programmer by Andrew Hunt, David Thomas costs $42."
+ }
+]
