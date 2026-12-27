@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { initTelemetry, type TelemetryHandle } from "../../src/telemetry/sentry.js";
 import {
+  captureRunError,
   withAgentSpan,
   withChatSpan,
   withForensicsSpan,
@@ -76,6 +77,19 @@ describe("Sentry telemetry", () => {
     expect(chat?.outputTokens).toBe(3);
     expect(graph.toolCalls[0]?.tool).toBe("list_spans");
     expect(graph.toolCalls[0]?.args).toEqual({ limit: 5 });
+  }, 20_000);
+
+  it("sends an error event with run context when a run fails", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "spanhound-"));
+    handle = initTelemetry({ spoolDir: dir, runId: "run-error", agentName: "Spanhound" });
+    captureRunError(new Error("Shelfmate task failed: damaged-return (buggy)"), {
+      runId: "run-error",
+      mode: "buggy",
+    });
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    const event = handle.envelopeItems.find((item) => item.type === "event");
+    expect(event).toBeTruthy();
+    expect(JSON.stringify(event?.payload)).toContain("Shelfmate task failed");
   }, 20_000);
 
   it("records tool errors with error status", async () => {    const dir = mkdtempSync(join(tmpdir(), "spanhound-"));

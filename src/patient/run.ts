@@ -6,7 +6,7 @@ import { runDetectors } from "../detect/engine.js";
 import { defaultDetectors } from "../detect/engine.js";
 import { tokenWaste } from "../detect/rank.js";
 import { initTelemetry, Sentry } from "../telemetry/sentry.js";
-import { withForensicsSpan } from "../telemetry/spans.js";
+import { withForensicsSpan, captureRunError } from "../telemetry/spans.js";
 import { buildRunGraph } from "../trace/runGraph.js";
 import { parseTrace } from "../trace/parse.js";
 import type { RunGraph } from "../trace/types.js";
@@ -87,6 +87,15 @@ export async function runPatientScenario(options: PatientRunOptions): Promise<Pa
     const waste = tokenWaste(graph);
     await withForensicsSpan(runId, async () => {
       const { findings } = runDetectors(graph);
+      if (!success) {
+        // A failed run should show up in Sentry Issues, linked to this trace.
+        captureRunError(new Error(`Shelfmate task failed: ${options.task.id} (${options.mode})`), {
+          runId,
+          mode: options.mode,
+          agent: "Shelfmate",
+          status: agent.status,
+        });
+      }
       return {
         findings: findings.length,
         detectors: defaultDetectors.length,

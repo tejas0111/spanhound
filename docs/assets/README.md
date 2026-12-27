@@ -17,5 +17,6 @@ built app:
 - `trace-fixed-waterfall.png`, `trace-investigator-waterfall.png`, `trace-investigator-activity.png`
 - `trace-live-llama8b-waterfall.png`, `trace-live-llama8b-activity.png`, `conversation-live-llama8b.png`
 - `ai-agents-dashboard.png`, `spanhound-dashboard.png`, `seer-answer.png`
+- `issues-list.png`, `issue-shelfmate-failed.png`
 
 The demo video, poster and captions live in `video/out/`.

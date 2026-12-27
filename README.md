@@ -232,6 +232,13 @@ Captured from the live Sentry project after `npm run sentry:demo` with `SENTRY_D
 | --- | --- |
 | ![Sentry AI Agents Overview dashboard](docs/assets/sentry/ai-agents-dashboard.png) | ![Sentry dashboard: avg spanhound.findings by environment](docs/assets/sentry/spanhound-dashboard.png) |
 
+A failed run raises a Sentry Issue linked to its trace (`SPANHOUND-2`); a provider rate limit from a
+live run shows up as `SPANHOUND-1`:
+
+| Issues | Issue detail (trace linked) |
+| --- | --- |
+| ![Sentry Issues list](docs/assets/sentry/issues-list.png) | ![Sentry issue detail with trace id](docs/assets/sentry/issue-shelfmate-failed.png) |
+
 A live open-weight model that actually failed the buggy configuration (`meta-llama/Llama-3.1-8B-Instruct`,
 20 spans, 18.9s, `buggy-config`):
 

@@ -74,17 +74,32 @@ class SpoolTransport {
   constructor(private readonly handle: TelemetryHandle) {}
 
   send(envelope: unknown): PromiseLike<{ statusCode: number }> {
-    const parts = Array.isArray(envelope) ? envelope : [];
-    const items = parts.slice(1);
-    for (const item of items) {
-      if (!Array.isArray(item)) continue;
-      const [itemHeaders, payload] = item as [Record<string, unknown>, unknown];
-      const type = typeof itemHeaders?.type === "string" ? itemHeaders.type : "unknown";
-      this.handle.envelopeItems.push({ type, payload });
-      if (type === "span" || type === "transaction") {
-        this.handle.captured.push(payload as CapturedSpan);
+    const visit = (node: unknown): void => {
+      if (!Array.isArray(node)) return;
+      const header = node[0];
+      if (
+        node.length === 2 &&
+        header &&
+        typeof header === "object" &&
+        !Array.isArray(header) &&
+        typeof (header as Record<string, unknown>).type === "string"
+      ) {
+        const type = (header as Record<string, unknown>).type as string;
+        const payload = node[1];
+        this.handle.envelopeItems.push({ type, payload });
+        if (type === "span" || type === "transaction") {
+          const span = payload as CapturedSpan;
+          // beforeSendSpan already captured spans; keep one copy per span id.
+          const duplicate = span.span_id
+            ? this.handle.captured.some((item) => item.span_id === span.span_id)
+            : false;
+          if (!duplicate) this.handle.captured.push(span);
+        }
+        return;
       }
-    }
+      for (const child of node) visit(child);
+    };
+    visit(envelope);
     return Promise.resolve({ statusCode: 200 });
   }
 
