@@ -25,7 +25,7 @@ describe("API", () => {
     expect(body.comparison.deltas.inputTokens).toBeLessThan(0);
   });
 
-  it("serves submission screenshots from docs/assets without duplicating them", async () => {
+  it("serves README screenshots from docs/assets without duplicating them", async () => {
     const res = await app.request("/screens/console-broken.png");
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("image/png");
