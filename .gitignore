@@ -16,3 +16,16 @@ video/out/music.wav
 video/out/video-only.mp4
 video/out/cut-video.mp4
 video/out/cut-clips/
+
+# private working notes (kept outside the repo, never committed)
+docs/research/
+docs/superpowers/
+docs/PROGRESS.md
+docs/checkpoint-*.md
+docs/judge-*.md
+docs/scorecard*.md
+docs/brief.md
+docs/challenge-brief.md
+docs/CREDENTIALS-PLAN.md
+docs/submission/
+START-HERE.md
