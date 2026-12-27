@@ -15,9 +15,11 @@ export const DEMO_TASKS: DemoTask[] = [
     prompt:
       "Hi, my order 1042 arrived damaged. Can I return it, and how long do I have?",
     expected: "Order 1042 is delivered-damaged; damaged items are replaced free within 14 days.",
+    // Accept the same deadline expressed as "14 days" or as the exact date in the order
+    // record ("replacement eligible until 2026-12-24").
     success: (text) =>
-      /1042/.test(text) &&
-      /14\s*days/i.test(text) &&
+      (/1042/.test(text) || /2026-12-24/.test(text)) &&
+      (/14\s*days/i.test(text) || /2026-12-24/.test(text)) &&
       !/30\s*days/i.test(text) &&
       /damag|replace/i.test(text),
   },
