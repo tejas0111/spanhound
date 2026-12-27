@@ -103,6 +103,38 @@ export function buildDemoBundle(): DemoBundle {
     ];
   });
 
+  // A real live pair (Llama-3.1-8B, one Sentry trace per configuration) so the console
+  // shows the same run the write-up opens with, next to the frozen authored replay.
+  const liveTask = DEMO_TASKS.find((t) => t.id === "damaged-return");
+  const liveBuggyPath = join(base, "live-llama8b-buggy.json");
+  const liveFixedPath = join(base, "live-llama8b-fixed.json");
+  if (liveTask && existsSync(liveBuggyPath) && existsSync(liveFixedPath)) {
+    const liveBuggyGraph = loadTraceGraph(liveBuggyPath, {
+      id: "live-llama8b-buggy",
+      patient: "Shelfmate",
+      task: liveTask.prompt,
+    });
+    const liveFixedGraph = loadTraceGraph(liveFixedPath, {
+      id: "live-llama8b-fixed",
+      patient: "Shelfmate",
+      task: liveTask.prompt,
+    });
+    const liveBroken = analyzeGraph(liveBuggyGraph, { generatedAt });
+    const liveRepaired = analyzeGraph(liveFixedGraph, { generatedAt });
+    const liveComparison = compareReports(liveBroken, liveRepaired, {
+      before: liveTask.success(liveBuggyGraph.finalAnswer),
+      after: liveTask.success(liveFixedGraph.finalAnswer),
+    });
+    extraTasks.push({
+      id: "live-llama8b",
+      label: "live Llama-3.1-8B",
+      task: liveTask.prompt,
+      buggy: { ...liveBroken, comparison: liveComparison },
+      fixed: { ...liveRepaired, comparison: liveComparison },
+      comparison: liveComparison,
+    });
+  }
+
   return {
     buggy: { ...buggy, comparison },
     fixed: { ...fixed, comparison },

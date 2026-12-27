@@ -39,14 +39,25 @@ describe("demo bundle", () => {
   });
 
   it("carries a second patient task with the same before/after shape", () => {
-    expect(bundle.extraTasks).toHaveLength(1);
-    const cheapest = bundle.extraTasks![0]!;
-    expect(cheapest.id).toBe("cheapest-book");
-    expect(cheapest.buggy.findings.length).toBeGreaterThan(0);
-    expect(cheapest.fixed.findings).toHaveLength(0);
-    expect(cheapest.comparison.before.taskSuccess).toBe(false);
-    expect(cheapest.comparison.after.taskSuccess).toBe(true);
-    expect(cheapest.comparison.deltas.inputTokens).toBeLessThan(0);
+    const cheapest = bundle.extraTasks!.find((task) => task.id === "cheapest-book");
+    expect(cheapest).toBeDefined();
+    expect(cheapest!.buggy.findings.length).toBeGreaterThan(0);
+    expect(cheapest!.fixed.findings).toHaveLength(0);
+    expect(cheapest!.comparison.before.taskSuccess).toBe(false);
+    expect(cheapest!.comparison.after.taskSuccess).toBe(true);
+    expect(cheapest!.comparison.deltas.inputTokens).toBeLessThan(0);
+  });
+
+  it("carries the live Llama-3.1-8B pair so the console shows the run the post opens with", () => {
+    const live = bundle.extraTasks!.find((task) => task.id === "live-llama8b");
+    expect(live).toBeDefined();
+    expect(live!.label).toBe("live Llama-3.1-8B");
+    expect(live!.buggy.findings.map((finding) => finding.detector)).toEqual(["duplicate_tool_call"]);
+    expect(live!.fixed.findings).toHaveLength(0);
+    expect(live!.comparison.before.taskSuccess).toBe(false);
+    expect(live!.comparison.after.taskSuccess).toBe(true);
+    expect(live!.buggy.run.toolErrors).toBe(1);
+    expect(live!.fixed.run.toolErrors).toBe(0);
   });
 });
 

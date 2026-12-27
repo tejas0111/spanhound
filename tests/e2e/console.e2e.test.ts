@@ -156,6 +156,13 @@ describe.skipIf(CHROME_CANDIDATES.length === 0)("console e2e", () => {
     await page.getByRole("button", { name: /investigator · before/i }).click();
     await visible(page.getByText(/The headline is a retry loop/));
 
+    // The live Llama-3.1-8B pair is bundled: one finding broken, zero fixed.
+    await page.locator("#run-select").selectOption("live-llama8b-buggy");
+    await visible(page.getByText(/duplicate_tool_call|identical arguments/));
+    expect(await page.locator(".side-finding").count()).toBe(1);
+    await page.locator("#run-select").selectOption("live-llama8b-fixed");
+    await visible(page.getByText("No findings"));
+
     // Any trace can be imported, not only the bundled demo pair.
     await page
       .locator('input[type="file"]')
