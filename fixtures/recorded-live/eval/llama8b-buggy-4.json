@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "recordedAt": "2026-12-27T08:49:29.536Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 338,
+          "outputTokens": 17,
+          "cachedInputTokens": 320
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-d0cfa2e26bf88ed396cdf828aedf1ffa"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": 1042}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 433,
+          "outputTokens": 18,
+          "cachedInputTokens": 384
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-e17cb1d131a6a277428f2431d61c1b61"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": \"1042\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 486,
+          "outputTokens": 18,
+          "cachedInputTokens": 448
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-c94b8a3e0ff577ab2c01f630c53390fa"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 8,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 610,
+          "outputTokens": 17,
+          "cachedInputTokens": 576
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-7936ba882acbd47b102bfe50ce2675d1"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 10,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"get_order_history\", \"args\": {\"customerId\": \"C-7\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 705,
+          "outputTokens": 20,
+          "cachedInputTokens": 704
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-3fe2bc0a7657fd8b5ea9e1f4a93b1d89"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 12,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 1183,
+          "outputTokens": 17,
+          "cachedInputTokens": 1152
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-b9321b4bd23c9da5a843d10f8bd7b7f1"
+      }
+    }
+  ]
+}

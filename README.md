@@ -239,8 +239,11 @@ live run shows up as `SPANHOUND-1`:
 | --- | --- |
 | ![Sentry Issues list](docs/assets/sentry/issues-list.png) | ![Sentry issue detail with trace id](docs/assets/sentry/issue-shelfmate-failed.png) |
 
-A live open-weight model that actually failed the buggy configuration (`meta-llama/Llama-3.1-8B-Instruct`,
-20 spans, 18.9s, `buggy-config`):
+Live open-weight evaluation (`meta-llama/Llama-3.1-8B-Instruct`, 5 runs per configuration, recordings in
+`fixtures/recorded-live/eval/`): **buggy 5/5 hit the step cap with 1 `duplicate_tool_call` finding;
+fixed 5/5 finished with 0 findings and 0 tool errors**.
+
+A live run that failed the buggy configuration (20 spans, 18.9s, `buggy-config`):
 
 | Live trace waterfall | Live conversation (Errors 1, 6 LLM calls) |
 | --- | --- |

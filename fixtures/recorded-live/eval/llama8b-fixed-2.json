@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "agent": "Shelfmate",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "recordedAt": "2026-12-27T08:51:30.156Z",
+  "source": "live",
+  "endpoint": "https://api.hub.sybil.com/v1/chat/completions",
+  "turns": [
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 2,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"check_policy\", \"args\": {\"topic\": \"returns\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 350,
+          "outputTokens": 17,
+          "cachedInputTokens": 320
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-6e30eb1df6ba6c38660a85275927fe80"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 4,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"lookup_order\", \"args\": {\"orderId\": \"1042\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 452,
+          "outputTokens": 18,
+          "cachedInputTokens": 448
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-a95490e511911a2d03f73cf9e58daa41"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 6,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"get_order_history\", \"args\": {\"customerId\": \"C-7\"}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 582,
+          "outputTokens": 20,
+          "cachedInputTokens": 576
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-ec9fac2e29eb4ea762ebca6eebd2a333"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 8,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"get_order_history\", \"args\": {\"customerId\": \"C-7\", \"page\": 2}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 954,
+          "outputTokens": 26,
+          "cachedInputTokens": 896
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-300a7849166d2b89c491a7b8ffa0329c"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 10,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"get_order_history\", \"args\": {\"customerId\": \"C-7\", \"page\": 3}}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 1321,
+          "outputTokens": 26,
+          "cachedInputTokens": 1280
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-e984b88f486d489793314594a8b481ad"
+      }
+    },
+    {
+      "request": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "messageCount": 12,
+        "toolNames": []
+      },
+      "response": {
+        "text": "{\"action\": \"final\", \"answer\": \"You have until 2026-12-24 to open a claim for the damaged order 1042. Please do not return the damaged copy. Open a claim from the order page or ask support.\"}",
+        "toolCalls": [],
+        "usage": {
+          "inputTokens": 1478,
+          "outputTokens": 53,
+          "cachedInputTokens": 1472
+        },
+        "finishReason": "stop",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "id": "lease-ce550bf244f0aabbbdd53dc727609525"
+      }
+    }
+  ]
+}

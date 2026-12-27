@@ -1,0 +1,142 @@
+[
+ {
+  "mode": "buggy",
+  "i": 1,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 1,
+  "input": 3755,
+  "output": 107,
+  "findings": [
+   "duplicate_tool_call"
+  ]
+ },
+ {
+  "mode": "buggy",
+  "i": 2,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 1,
+  "input": 3755,
+  "output": 107,
+  "findings": [
+   "duplicate_tool_call"
+  ]
+ },
+ {
+  "mode": "buggy",
+  "i": 3,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 1,
+  "input": 3755,
+  "output": 107,
+  "findings": [
+   "duplicate_tool_call"
+  ]
+ },
+ {
+  "mode": "buggy",
+  "i": 4,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 1,
+  "input": 3755,
+  "output": 107,
+  "findings": [
+   "duplicate_tool_call"
+  ]
+ },
+ {
+  "mode": "buggy",
+  "i": 5,
+  "status": "step_cap",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 6,
+  "toolErrors": 1,
+  "input": 3755,
+  "output": 107,
+  "findings": [
+   "duplicate_tool_call"
+  ]
+ },
+ {
+  "mode": "fixed",
+  "i": 1,
+  "status": "finished",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 5,
+  "toolErrors": 0,
+  "input": 5137,
+  "output": 171,
+  "findings": []
+ },
+ {
+  "mode": "fixed",
+  "i": 2,
+  "status": "finished",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 5,
+  "toolErrors": 0,
+  "input": 5137,
+  "output": 160,
+  "findings": []
+ },
+ {
+  "mode": "fixed",
+  "i": 3,
+  "status": "finished",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 5,
+  "toolErrors": 0,
+  "input": 5137,
+  "output": 160,
+  "findings": []
+ },
+ {
+  "mode": "fixed",
+  "i": 4,
+  "status": "finished",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 5,
+  "toolErrors": 0,
+  "input": 5137,
+  "output": 160,
+  "findings": []
+ },
+ {
+  "mode": "fixed",
+  "i": 5,
+  "status": "finished",
+  "success": false,
+  "steps": 6,
+  "calls": 6,
+  "tools": 5,
+  "toolErrors": 0,
+  "input": 5137,
+  "output": 160,
+  "findings": []
+ }
+]
