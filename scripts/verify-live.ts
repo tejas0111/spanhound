@@ -5,7 +5,8 @@
  */
 import { chromium } from "playwright-core";
 
-const base = process.env.LIVE_URL ?? "http://localhost:3000";
+const base = (process.env.LIVE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+const scope = new URL(`${base}/`);
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH ?? "/usr/bin/chromium",
   args: ["--no-sandbox", "--disable-gpu"],
@@ -25,15 +26,17 @@ for (const path of ["/", "/docs", "/app"]) {
     anchors.map((anchor) => (anchor as HTMLAnchorElement).href),
   );
   for (const href of hrefs) {
-    if (href.startsWith(base) && !href.includes("#")) links.add(href);
+    const url = new URL(href);
+    if (url.origin === scope.origin && url.pathname.startsWith(scope.pathname) && !href.includes("#")) {
+      links.add(url.origin + url.pathname);
+    }
   }
 }
 
 for (const href of [...links].sort()) {
-  const path = new URL(href).pathname;
-  const response = await fetch(`${base}${path}`);
-  if (!response.ok) problems.push(`broken link ${path}: ${response.status}`);
-  else console.log(`link ok ${path}`);
+  const response = await fetch(href);
+  if (!response.ok) problems.push(`broken link ${href}: ${response.status}`);
+  else console.log(`link ok ${href}`);
 }
 
 await browser.close();
